@@ -1,6 +1,6 @@
 {
   "room": "ideas",
-  "title": "아이디어 랩 — 창업 아이디어 34",
+  "title": "아이디어 랩 — 창업 아이디어 35",
   "items": [
     {
       "type": "ideaCard",
@@ -477,6 +477,20 @@
       "img": "assets/photos/ideas-senior-college.webp",
       "url": "senior-neighborhood.html",
       "accent": "#8a5a2b"
+    },
+    {
+      "type": "ideaCard",
+      "wall": "south",
+      "t": 0.15,
+      "y": 3.25,
+      "w": 1.2,
+      "kicker": "35 · 커머스·물류",
+      "title": "오이소 OISO · 매일 100개의 베스트셀러",
+      "text": "시제품 · 매일 100개의 큐레이션",
+      "note": "대학원 시절 구상한 아이디어. 대표 쇼핑몰 10곳의 베스트셀러 10개씩, 매일 100개만 큐레이션하고 온라인과 잠실 플래그십 매장에서 같은 상품을 경험하는 온·오프라인 통합 쇼핑 서비스.",
+      "img": "assets/site/oiso-cover.svg",
+      "url": "oiso.html",
+      "accent": "#2d4a7a"
     }
   ]
 }

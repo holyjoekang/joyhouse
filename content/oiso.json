@@ -1,0 +1,634 @@
+[
+  {
+    "id": "coupang",
+    "name": "쿠팡",
+    "tag": "일상의 실용",
+    "categories": [
+      "생활",
+      "주방",
+      "디지털"
+    ],
+    "url": "https://www.coupang.com/",
+    "description": "생활용품·가전",
+    "products": [
+      {
+        "id": "coupang-1",
+        "slot": 1,
+        "title": "무선 청소기"
+      },
+      {
+        "id": "coupang-2",
+        "slot": 2,
+        "title": "로봇 청소기"
+      },
+      {
+        "id": "coupang-3",
+        "slot": 3,
+        "title": "캡슐 커피머신"
+      },
+      {
+        "id": "coupang-4",
+        "slot": 4,
+        "title": "멀티탭"
+      },
+      {
+        "id": "coupang-5",
+        "slot": 5,
+        "title": "전기포트"
+      },
+      {
+        "id": "coupang-6",
+        "slot": 6,
+        "title": "스테인리스 텀블러"
+      },
+      {
+        "id": "coupang-7",
+        "slot": 7,
+        "title": "세탁세제"
+      },
+      {
+        "id": "coupang-8",
+        "slot": 8,
+        "title": "주방 수납함"
+      },
+      {
+        "id": "coupang-9",
+        "slot": 9,
+        "title": "무선 이어폰"
+      },
+      {
+        "id": "coupang-10",
+        "slot": 10,
+        "title": "공기청정기"
+      }
+    ]
+  },
+  {
+    "id": "naver",
+    "name": "네이버쇼핑",
+    "tag": "발견의 즐거움",
+    "categories": [
+      "생활",
+      "패션",
+      "디지털"
+    ],
+    "url": "https://shopping.naver.com/",
+    "description": "검색 기반 종합 쇼핑",
+    "products": [
+      {
+        "id": "naver-1",
+        "slot": 1,
+        "title": "보조배터리"
+      },
+      {
+        "id": "naver-2",
+        "slot": 2,
+        "title": "스마트폰 거치대"
+      },
+      {
+        "id": "naver-3",
+        "slot": 3,
+        "title": "경량 백팩"
+      },
+      {
+        "id": "naver-4",
+        "slot": 4,
+        "title": "접이식 우산"
+      },
+      {
+        "id": "naver-5",
+        "slot": 5,
+        "title": "노트북 파우치"
+      },
+      {
+        "id": "naver-6",
+        "slot": 6,
+        "title": "디지털 체중계"
+      },
+      {
+        "id": "naver-7",
+        "slot": 7,
+        "title": "아로마 디퓨저"
+      },
+      {
+        "id": "naver-8",
+        "slot": 8,
+        "title": "캠핑 랜턴"
+      },
+      {
+        "id": "naver-9",
+        "slot": 9,
+        "title": "데스크 매트"
+      },
+      {
+        "id": "naver-10",
+        "slot": 10,
+        "title": "여행용 파우치"
+      }
+    ]
+  },
+  {
+    "id": "kurly",
+    "name": "컬리",
+    "tag": "잘 먹는 일상",
+    "categories": [
+      "식품",
+      "주방"
+    ],
+    "url": "https://www.kurly.com/",
+    "description": "프리미엄 식품",
+    "products": [
+      {
+        "id": "kurly-1",
+        "slot": 1,
+        "title": "엑스트라버진 올리브오일"
+      },
+      {
+        "id": "kurly-2",
+        "slot": 2,
+        "title": "드립백 커피"
+      },
+      {
+        "id": "kurly-3",
+        "slot": 3,
+        "title": "그래놀라"
+      },
+      {
+        "id": "kurly-4",
+        "slot": 4,
+        "title": "유기농 잼"
+      },
+      {
+        "id": "kurly-5",
+        "slot": 5,
+        "title": "프리미엄 견과"
+      },
+      {
+        "id": "kurly-6",
+        "slot": 6,
+        "title": "냉동 블루베리"
+      },
+      {
+        "id": "kurly-7",
+        "slot": 7,
+        "title": "수제 파스타 소스"
+      },
+      {
+        "id": "kurly-8",
+        "slot": 8,
+        "title": "통밀 크래커"
+      },
+      {
+        "id": "kurly-9",
+        "slot": 9,
+        "title": "허브티 세트"
+      },
+      {
+        "id": "kurly-10",
+        "slot": 10,
+        "title": "수제 초콜릿"
+      }
+    ]
+  },
+  {
+    "id": "musinsa",
+    "name": "무신사",
+    "tag": "오늘의 스타일",
+    "categories": [
+      "패션"
+    ],
+    "url": "https://www.musinsa.com/",
+    "description": "패션·스트리트웨어",
+    "products": [
+      {
+        "id": "musinsa-1",
+        "slot": 1,
+        "title": "베이직 스니커즈"
+      },
+      {
+        "id": "musinsa-2",
+        "slot": 2,
+        "title": "코튼 티셔츠"
+      },
+      {
+        "id": "musinsa-3",
+        "slot": 3,
+        "title": "데님 팬츠"
+      },
+      {
+        "id": "musinsa-4",
+        "slot": 4,
+        "title": "미니 크로스백"
+      },
+      {
+        "id": "musinsa-5",
+        "slot": 5,
+        "title": "볼캡"
+      },
+      {
+        "id": "musinsa-6",
+        "slot": 6,
+        "title": "니트 카디건"
+      },
+      {
+        "id": "musinsa-7",
+        "slot": 7,
+        "title": "옥스퍼드 셔츠"
+      },
+      {
+        "id": "musinsa-8",
+        "slot": 8,
+        "title": "러닝화"
+      },
+      {
+        "id": "musinsa-9",
+        "slot": 9,
+        "title": "경량 재킷"
+      },
+      {
+        "id": "musinsa-10",
+        "slot": 10,
+        "title": "스포츠 양말"
+      }
+    ]
+  },
+  {
+    "id": "oliveyoung",
+    "name": "올리브영",
+    "tag": "나를 돌보는 시간",
+    "categories": [
+      "뷰티",
+      "생활"
+    ],
+    "url": "https://www.oliveyoung.co.kr/",
+    "description": "뷰티·헬스",
+    "products": [
+      {
+        "id": "oliveyoung-1",
+        "slot": 1,
+        "title": "수분 크림"
+      },
+      {
+        "id": "oliveyoung-2",
+        "slot": 2,
+        "title": "선크림"
+      },
+      {
+        "id": "oliveyoung-3",
+        "slot": 3,
+        "title": "약산성 클렌저"
+      },
+      {
+        "id": "oliveyoung-4",
+        "slot": 4,
+        "title": "립밤"
+      },
+      {
+        "id": "oliveyoung-5",
+        "slot": 5,
+        "title": "핸드크림"
+      },
+      {
+        "id": "oliveyoung-6",
+        "slot": 6,
+        "title": "헤어 에센스"
+      },
+      {
+        "id": "oliveyoung-7",
+        "slot": 7,
+        "title": "보습 마스크팩"
+      },
+      {
+        "id": "oliveyoung-8",
+        "slot": 8,
+        "title": "바디워시"
+      },
+      {
+        "id": "oliveyoung-9",
+        "slot": 9,
+        "title": "톤업 베이스"
+      },
+      {
+        "id": "oliveyoung-10",
+        "slot": 10,
+        "title": "두피 브러시"
+      }
+    ]
+  },
+  {
+    "id": "ohouse",
+    "name": "오늘의집",
+    "tag": "좋아하는 집",
+    "categories": [
+      "리빙",
+      "생활"
+    ],
+    "url": "https://ohou.se/",
+    "description": "인테리어·리빙",
+    "products": [
+      {
+        "id": "ohouse-1",
+        "slot": 1,
+        "title": "무드 조명"
+      },
+      {
+        "id": "ohouse-2",
+        "slot": 2,
+        "title": "모듈 수납 선반"
+      },
+      {
+        "id": "ohouse-3",
+        "slot": 3,
+        "title": "호텔식 수건"
+      },
+      {
+        "id": "ohouse-4",
+        "slot": 4,
+        "title": "린넨 쿠션"
+      },
+      {
+        "id": "ohouse-5",
+        "slot": 5,
+        "title": "원목 트레이"
+      },
+      {
+        "id": "ohouse-6",
+        "slot": 6,
+        "title": "세라믹 머그"
+      },
+      {
+        "id": "ohouse-7",
+        "slot": 7,
+        "title": "탁상 거울"
+      },
+      {
+        "id": "ohouse-8",
+        "slot": 8,
+        "title": "침구 세트"
+      },
+      {
+        "id": "ohouse-9",
+        "slot": 9,
+        "title": "벽시계"
+      },
+      {
+        "id": "ohouse-10",
+        "slot": 10,
+        "title": "미니 화병"
+      }
+    ]
+  },
+  {
+    "id": "29cm",
+    "name": "29CM",
+    "tag": "취향의 발견",
+    "categories": [
+      "패션",
+      "리빙"
+    ],
+    "url": "https://www.29cm.co.kr/",
+    "description": "라이프스타일·디자인",
+    "products": [
+      {
+        "id": "29cm-1",
+        "slot": 1,
+        "title": "디자인 에코백"
+      },
+      {
+        "id": "29cm-2",
+        "slot": 2,
+        "title": "가죽 카드 지갑"
+      },
+      {
+        "id": "29cm-3",
+        "slot": 3,
+        "title": "포스터 액자"
+      },
+      {
+        "id": "29cm-4",
+        "slot": 4,
+        "title": "유리컵 세트"
+      },
+      {
+        "id": "29cm-5",
+        "slot": 5,
+        "title": "테이블 램프"
+      },
+      {
+        "id": "29cm-6",
+        "slot": 6,
+        "title": "울 머플러"
+      },
+      {
+        "id": "29cm-7",
+        "slot": 7,
+        "title": "문구 세트"
+      },
+      {
+        "id": "29cm-8",
+        "slot": 8,
+        "title": "패브릭 파우치"
+      },
+      {
+        "id": "29cm-9",
+        "slot": 9,
+        "title": "북엔드"
+      },
+      {
+        "id": "29cm-10",
+        "slot": 10,
+        "title": "아트 달력"
+      }
+    ]
+  },
+  {
+    "id": "ssg",
+    "name": "SSG.COM",
+    "tag": "품질 좋은 일상",
+    "categories": [
+      "식품",
+      "생활"
+    ],
+    "url": "https://www.ssg.com/",
+    "description": "백화점·마트 종합몰",
+    "products": [
+      {
+        "id": "ssg-1",
+        "slot": 1,
+        "title": "스페셜티 원두"
+      },
+      {
+        "id": "ssg-2",
+        "slot": 2,
+        "title": "프리미엄 참기름"
+      },
+      {
+        "id": "ssg-3",
+        "slot": 3,
+        "title": "식기 세트"
+      },
+      {
+        "id": "ssg-4",
+        "slot": 4,
+        "title": "스테인리스 냄비"
+      },
+      {
+        "id": "ssg-5",
+        "slot": 5,
+        "title": "프라이팬"
+      },
+      {
+        "id": "ssg-6",
+        "slot": 6,
+        "title": "수납 바스켓"
+      },
+      {
+        "id": "ssg-7",
+        "slot": 7,
+        "title": "저당 스낵"
+      },
+      {
+        "id": "ssg-8",
+        "slot": 8,
+        "title": "과일 선물 세트"
+      },
+      {
+        "id": "ssg-9",
+        "slot": 9,
+        "title": "주방 타월"
+      },
+      {
+        "id": "ssg-10",
+        "slot": 10,
+        "title": "핸드 드립 세트"
+      }
+    ]
+  },
+  {
+    "id": "gmarket",
+    "name": "G마켓",
+    "tag": "합리적인 선택",
+    "categories": [
+      "생활",
+      "디지털"
+    ],
+    "url": "https://www.gmarket.co.kr/",
+    "description": "종합 오픈마켓",
+    "products": [
+      {
+        "id": "gmarket-1",
+        "slot": 1,
+        "title": "휴대용 선풍기"
+      },
+      {
+        "id": "gmarket-2",
+        "slot": 2,
+        "title": "블루투스 스피커"
+      },
+      {
+        "id": "gmarket-3",
+        "slot": 3,
+        "title": "기계식 키보드"
+      },
+      {
+        "id": "gmarket-4",
+        "slot": 4,
+        "title": "USB 허브"
+      },
+      {
+        "id": "gmarket-5",
+        "slot": 5,
+        "title": "전자책 거치대"
+      },
+      {
+        "id": "gmarket-6",
+        "slot": 6,
+        "title": "여행용 캐리어"
+      },
+      {
+        "id": "gmarket-7",
+        "slot": 7,
+        "title": "캠핑 의자"
+      },
+      {
+        "id": "gmarket-8",
+        "slot": 8,
+        "title": "전동 칫솔"
+      },
+      {
+        "id": "gmarket-9",
+        "slot": 9,
+        "title": "다용도 정리함"
+      },
+      {
+        "id": "gmarket-10",
+        "slot": 10,
+        "title": "충전 케이블"
+      }
+    ]
+  },
+  {
+    "id": "lotteon",
+    "name": "롯데ON",
+    "tag": "쇼핑의 클래식",
+    "categories": [
+      "패션",
+      "리빙",
+      "뷰티"
+    ],
+    "url": "https://www.lotteon.com/",
+    "description": "백화점·종합 쇼핑",
+    "products": [
+      {
+        "id": "lotteon-1",
+        "slot": 1,
+        "title": "데일리 토트백"
+      },
+      {
+        "id": "lotteon-2",
+        "slot": 2,
+        "title": "향수"
+      },
+      {
+        "id": "lotteon-3",
+        "slot": 3,
+        "title": "머플러"
+      },
+      {
+        "id": "lotteon-4",
+        "slot": 4,
+        "title": "클래식 운동화"
+      },
+      {
+        "id": "lotteon-5",
+        "slot": 5,
+        "title": "가죽 벨트"
+      },
+      {
+        "id": "lotteon-6",
+        "slot": 6,
+        "title": "차 세트"
+      },
+      {
+        "id": "lotteon-7",
+        "slot": 7,
+        "title": "도자기 접시"
+      },
+      {
+        "id": "lotteon-8",
+        "slot": 8,
+        "title": "니트 스웨터"
+      },
+      {
+        "id": "lotteon-9",
+        "slot": 9,
+        "title": "쿠션 파운데이션"
+      },
+      {
+        "id": "lotteon-10",
+        "slot": 10,
+        "title": "여행용 슬리퍼"
+      }
+    ]
+  }
+]
