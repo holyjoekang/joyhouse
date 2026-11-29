@@ -13,154 +13,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site/site.css">
-<style>
-/* Home-only immersive descent */
-body.joy-descent{background:#101b18}
-.joy-descent .site-header{position:fixed;inset:0 0 auto;background:rgba(10,24,21,.75);border-color:#ffffff20;color:#fff}
-.joy-descent .site-header .brand small,.joy-descent .nav a{color:#eee9da}
-.joy-descent .menu-toggle{color:#fff}
-.joy-descent .nav a:hover,.joy-descent .nav a[aria-current]{background:#ffffff20;color:white}
-.joy-descent .nav.open{background:#142720}
-.journey{position:relative}
-.journey-stage{position:relative}
-.j-scene{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;color:#fff;background:#172b23}
-.j-image{position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:saturate(1.25);will-change:transform}
-.j-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,17,.78),rgba(5,20,17,.12) 80%),linear-gradient(0deg,#101b18 0%,transparent 30%,rgba(6,17,14,.15) 80%);pointer-events:none}
-.j-scene[data-place="house"]::after{background:linear-gradient(90deg,#101811dd,transparent),linear-gradient(0deg,#101b18,transparent 35%)}
-.j-scene[data-place="study"]::after{background:linear-gradient(90deg,#180f08ed,#180f0820),linear-gradient(0deg,#101b18,transparent 45%)}
-.j-copy{position:relative;z-index:2;width:min(1180px,86%);margin:auto;padding:110px 120px 100px 0}
-.j-kicker{display:block;font-size:.875rem;letter-spacing:.25em;color:#e5cf94;margin-bottom:25px}
-.j-copy h1,.j-copy h2{font:500 clamp(2.8rem,5.8vw,5.7rem)/1.28 var(--serif);letter-spacing:-.06em;text-shadow:0 4px 40px #0006}
-.j-copy h1 em,.j-copy h2 em{font-style:normal;color:#e9d1a0}
-.j-copy p{max-width:490px;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.9;color:#eee9de;margin:24px 0}
-.j-actions{display:flex;flex-wrap:wrap;gap:12px}
-.j-actions a{display:inline-block;border:1px solid #ffffff66;padding:12px 24px;text-decoration:none;background:#14231f66;backdrop-filter:blur(8px);font-size:1rem}
-.j-actions a:first-child{background:#e6d4aa;color:#1c2c23;border-color:#e6d4aa}
-.j-actions a:hover{background:#fff;color:#172820}
-.j-actions a:focus-visible,.j-controls button:focus-visible,.j-nav a:focus-visible{outline:3px solid #f0cb75;outline-offset:5px}
-.j-word{position:absolute;right:4%;bottom:6%;z-index:1;font:italic clamp(5rem,14vw,14rem)/1 Georgia,serif;color:#ffffff14;pointer-events:none}
-.j-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 72% 25%,#f6ca6e42,transparent 45%)}
-.j-nav{display:none}
-.j-controls{position:fixed;bottom:22px;right:26px;z-index:52;display:flex;gap:8px}
-.j-controls button{border:1px solid #ffffff55;color:#fff;background:#10221ee8;padding:10px 15px;font:inherit;font-size:.875rem;cursor:pointer;border-radius:30px}
-.j-scroll{position:absolute;bottom:36px;left:7%;z-index:4;font-size:.875rem;letter-spacing:.07em;color:#efeadb;display:flex;align-items:center;gap:15px}
-.j-scroll::before{content:"";height:48px;width:1px;background:linear-gradient(transparent,#e5d19f)}
-.j-progress{position:fixed;left:0;top:68px;height:2px;background:#e6ce91;width:100%;transform:scaleX(0);transform-origin:left;z-index:55}
-.j-arrival{padding:80px 24px 64px;color:#e9e4d6;text-align:center;background:radial-gradient(ellipse at top,#34504266,transparent 65%)}
-.j-arrival h2{font-weight:500;font-size:clamp(2rem,4vw,3.3rem)}
-.j-arrival p{color:#bfcabd}
-.j-room-links{display:flex;flex-wrap:wrap;max-width:920px;justify-content:center;gap:12px;margin:30px auto 0}
-.j-room-links a{border:1px solid #ffffff35;padding:12px 22px;text-decoration:none}
-.j-room-links a:hover{background:#dfcea7;color:#14251e}
-.j-archive{background:var(--bg)}
-
-.j-archive .stats{margin-top:24px}
-.j-archive .reveal{opacity:1;transform:none}
-.joy-descent .site-footer{padding-bottom:90px}
-@media(max-width:700px){
-.j-copy{width:86%;padding:110px 0 110px}
-.j-copy h1,.j-copy h2{font-size:clamp(2.5rem,9.5vw,4rem)}
-.j-copy p{max-width:90%;font-size:1rem}
-
-
-.j-scroll{display:none}.j-controls{bottom:14px;right:14px}
-
-.j-actions a{padding:10px 16px}
-.j-image{object-position:60% center}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.j-image{will-change:auto}}
-
-/* A continuous, native vertical scroll: every section remains in document flow. */
-html{scroll-padding-top:84px}
-.j-scene{min-height:100svh}
-.j-scene:first-child{min-height:100svh}
-.j-scene:not(:first-child){min-height:92svh}
-.j-copy{padding-top:130px;padding-bottom:130px}
-.j-scene:nth-child(2) .j-copy{padding-left:24%;padding-right:0}
-.j-scene:nth-child(2)::after{background:linear-gradient(90deg,#101b1840,#101b18ba),linear-gradient(0deg,#101b18,transparent 30%)}
-.j-scene:nth-child(3) .j-copy{max-width:1180px}
-.j-scene:nth-child(3) h2{max-width:1000px}
-.j-image{transform:translateY(var(--drift,0px)) scale(1.04);filter:saturate(1.15)}
-.j-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#101b18,transparent 16%)}
-.j-arrival{padding:110px 24px 100px}
-.j-archive{padding-top:75px;background:linear-gradient(#101b18,#f7f8f4 220px)}
-.j-archive>.wrap{padding-top:120px}
-.j-archive .stats{margin:0;box-shadow:none;border-bottom:1px solid #ccd5cd;background:transparent}
-.j-archive section.block{padding:clamp(80px,10vw,150px) 0}
-.j-archive .house-plate{border:0;outline:0;background:none;max-width:720px;padding:0;margin-bottom:55px}
-.j-archive h2{font-size:clamp(2rem,3.5vw,3.25rem);font-weight:500;line-height:1.4}
-.j-archive .house-figure{border-radius:0;box-shadow:none}
-.j-archive .alt{background:#edf1eb}
-.j-archive .dark{background:#142c23}
-.j-archive .room-card{border-radius:2px}
-.j-archive .sec-head{margin-bottom:48px}
-.joy-descent .reveal{opacity:1;transform:none}
-.scroll-ready .scroll-item{opacity:0;transform:translate3d(0,42px,0);transition:opacity .85s ease,transform 1.05s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
-.scroll-ready .scroll-item.is-visible,.scroll-ready .scroll-item:focus-within{opacity:1;transform:none}
-.motion-off .scroll-item{opacity:1;transform:none;transition:none}
-.motion-off .j-image{transform:none;will-change:auto}
-@media(max-width:700px){
- .j-copy,.j-scene:nth-child(2) .j-copy{padding:110px 0 100px}
- .j-scene:not(:first-child){min-height:88svh}
- .j-arrival{padding:80px 24px}
- .j-archive{padding-top:35px}
- .j-archive>.wrap{padding-top:120px}
- .j-archive .sec-head{gap:20px;align-items:flex-start}
- .j-archive .house-plate{margin-bottom:32px}
- .scroll-ready .scroll-item{transform:translate3d(0,24px,0)}
- .scroll-ready .scroll-item.is-visible{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .scroll-ready .scroll-item{opacity:1;transform:none;transition:none}
- .j-image{transform:none;will-change:auto}
-}
-</style>
 </head>
-<body class="joy-descent">
+<body>
 <main id="main">
 
-
-<div class="j-progress" aria-hidden="true"></div>
-<div class="j-controls"><button id="motion-toggle" type="button" aria-pressed="false">움직임 끄기</button></div>
-<div class="journey" id="journey">
- <div class="journey-stage">
-  <section class="j-scene" id="garden" data-place="garden" aria-labelledby="garden-title">
-   <img class="j-image" src="assets/photos/garden-pond.webp" alt="초록빛 숲과 연못 너머로 보이는 한국의 정원" fetchpriority="high">
-   <div class="j-glow"></div><div class="j-word" aria-hidden="true">Nature</div>
-   <div class="j-copy"><span class="j-kicker">JOYHOUSE · A PLACE TO BELONG</span>
-   <h1 id="garden-title">세상을 거닐다,<br><em>나의 공간으로.</em></h1>
-   <p>화려한 자연을 지나, 이야기가 깃든 집으로.<br>아래로 천천히 내려오며 토리아빠의 공간을 만나보세요.</p>
-   <div class="j-actions"><a href="#residence" data-travel="1">집으로 내려가기</a><a href="#destinations">방 바로 찾기</a></div></div>
-  </section>
-  <section class="j-scene" id="residence" data-place="house" aria-labelledby="residence-title">
-   <img class="j-image" src="assets/photos/palace-roofs.webp" alt="물과 나무 사이에 자리한 우아한 전통 건축" decoding="async">
-   <div class="j-glow"></div><div class="j-word" aria-hidden="true">Joyhouse</div>
-   <div class="j-copy"><span class="j-kicker">THE HOUSE · 삶을 담은 건축</span>
-   <h2 id="residence-title">풍경이 집이 되고,<br><em>삶이 이야기가 되는 곳.</em></h2>
-   <p>석조전의 대리석과 정관헌의 기와에서 영감을 받은 집.<br>배움과 채움, 그리고 나눔의 시간이 한 지붕 아래 이어집니다.</p>
-   <div class="j-actions"><a href="#study" data-travel="2">서재로 들어가기</a><a href="3d.html">3D로 집 둘러보기</a></div></div>
-  </section>
-  <section class="j-scene" id="study" data-place="study" aria-labelledby="study-title">
-   <img class="j-image" src="assets/photos/library-hall.webp" alt="따뜻한 빛과 오래된 책으로 가득한 서재" decoding="async">
-   <div class="j-glow"></div><div class="j-word" aria-hidden="true">My study</div>
-   <div class="j-copy"><span class="j-kicker">THE STUDY · 가장 나다운 공간</span>
-   <h2 id="study-title">책 한 권, 생각 하나.<br><em>다음 이야기가 시작됩니다.</em></h2>
-   <p>30년의 경험을 기록하고, 새로운 가능성을 만들어갑니다.<br>책을 펼치거나 글을 읽고, 직접 만든 AI 작업실에도 들러보세요.</p>
-   <div class="j-actions"><a href="library.html">나의 서재</a><a href="blog.html">블로그 읽기</a><a href="studio.html">AI 작업실</a></div></div>
-  </section>
-
-
- </div>
-</div>
-<section class="j-arrival" id="destinations">
- <span class="j-kicker">MAKE YOURSELF AT HOME</span><h2>어느 방에 머물고 싶으세요?</h2>
- <p>한 공간 안에서 이어지는, 저마다의 이야기.</p>
- <nav class="j-room-links" aria-label="방 바로가기">
- <a href="gallery.html">고흐 갤러리</a><a href="library.html">나의 서재</a><a href="blog.html">블로그</a><a href="travel.html">여행 지도</a><a href="studio.html">AI 작업실</a><a href="china.html">중국관</a><a href="faith.html">신앙</a><a href="vision.html">비전룸</a><a href="ideas.html">아이디어 랩</a><a href="family.html">가족</a>
- </nav>
+<section class="hero">
+  <div class="hero-slides">
+    <img src="assets/photos/garden-pond.webp" alt="창덕궁 부용지와 주합루">
+    <img src="assets/photos/library-hall.webp" alt="오래된 서가">
+    <img src="assets/photos/great-wall.webp" alt="가을의 만리장성">
+    <img src="assets/photos/palace-roofs.webp" alt="경복궁 향원정">
+    <img src="assets/photos/family-sunset.webp" alt="노을 속 가족">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">Joyhouse · Toripapa-house</span>
+    <h1>커리어 30년,<br>걸어온 길과 갈 길을 담다</h1>
+    <p class="lead">꿈으로 만든 나의 공간으로 다시 탄생하는 죠이하우스.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#house">방 둘러보기</a>
+      <a class="btn btn-ghost" href="3d.html">3D로 걸어 보기 →</a>
+    </div>
+  </div>
+  <div class="hero-dots"></div>
+  <div class="photo-credit"></div>
 </section>
-<div class="j-archive" id="archive">
+
 <div class="wrap">
   <div class="stats">
     <div class="stat"><b>30<small style="font-size:.5em">년</small></b><span>1996년 첫 출장부터</span></div>
@@ -440,63 +317,7 @@ html{scroll-padding-top:84px}
     <div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="3d.html">3D 투어 시작</a><a class="btn btn-ghost" href="gallery.html">그랜드 홀부터 보기</a></div>
   </div>
 </section>
-</div>
 </main>
 <script type="module" src="assets/site/site.js"></script>
-<script>
-(() => {
- const toggle=document.getElementById('motion-toggle'),bar=document.querySelector('.j-progress');
- const scenes=[...document.querySelectorAll('.j-scene')];
- const preference=matchMedia('(prefers-reduced-motion: reduce)');
- let reduced=preference.matches,queued=false;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const selector='.j-copy > *, .j-arrival > *, .j-archive .reveal, .j-archive .stat, .j-archive .room-card, .j-archive .posts > *, .j-archive .books > *';
- const seen=new WeakSet();
- const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
-  });
- },{rootMargin:'0px 0px -35px 0px',threshold:0}) : null;
- function register(){
-  document.querySelectorAll(selector).forEach(el=>{
-   if(seen.has(el))return;
-   seen.add(el);el.classList.add('scroll-item');
-   const siblings=[...el.parentElement.children],index=siblings.indexOf(el);
-   el.style.setProperty('--reveal-delay',Math.min(index,3)*80+'ms');
-   if(reduced||!observer||el.getBoundingClientRect().top<innerHeight-35){el.classList.add('is-visible');}
-   else observer.observe(el);
-  });
- }
- function render(){
-  queued=false;
-  const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.transform='scaleX('+clamp(scrollY/Math.max(1,max),0,1)+')';
-  if(reduced)return;
-  scenes.forEach(scene=>{
-   const rect=scene.getBoundingClientRect();
-   if(rect.bottom<0||rect.top>innerHeight)return;
-   const drift=clamp((innerHeight/2-rect.top-rect.height/2)*.12,-65,65);
-   scene.querySelector('.j-image').style.setProperty('--drift',drift+'px');
-  });
- }
- function schedule(){if(!queued){queued=true;requestAnimationFrame(render);}}
- function configure(){
-  document.body.classList.toggle('motion-off',reduced);
-  toggle.textContent=reduced?'공간 움직임 켜기':'움직임 끄기';
-  toggle.setAttribute('aria-pressed',String(reduced));
-  if(reduced)document.querySelectorAll('.scroll-item').forEach(el=>el.classList.add('is-visible'));
-  render();
- }
- if(observer)document.body.classList.add('scroll-ready');
- register();
- new MutationObserver(()=>{register();schedule();}).observe(document.getElementById('main'),{childList:true,subtree:true});
- toggle.addEventListener('click',()=>{reduced=!reduced;configure();});
- preference.addEventListener('change',event=>{reduced=event.matches;configure();});
- addEventListener('scroll',schedule,{passive:true});
- addEventListener('resize',schedule);
- addEventListener('load',schedule);
- configure();
-})();
-</script>
 </body>
 </html>
