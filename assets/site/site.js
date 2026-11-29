@@ -67,7 +67,7 @@ function footer() {
       <li><a href="studio.html">오벌 오피스 · 작업실</a></li></ul></div>
     <div><h4>윙</h4><ul>
       <li><a href="china.html">중국관 · 중국 생활 7년</a></li><li><a href="faith.html">신앙 · 말씀과 일</a></li><li><a href="vision.html">비전룸 · 세 번째 30년</a></li>
-      <li><a href="ideas.html">아이디어 랩 · 창업 아이디어 33</a></li>
+      <li><a href="ideas.html">아이디어 랩 · 창업 아이디어 34</a></li>
       <li><a href="family.html">가족의 방들</a></li><li><a href="3d.html">3D 투어</a></li></ul></div>
     <div><h4>바깥 사이트</h4><ul>
       <li><a href="${LINKS.bookshelf}">나의 서재</a></li><li><a href="${LINKS.travel}">나의 여행 지도</a></li>
@@ -120,7 +120,7 @@ const R = {};
 // 아이디어 랩: 목록(필터 칩 + 카드)과 상세(공통 틀 10블록). 대장은 content/ideas.json
 const photo = name => `assets/photos/${name}.webp`;
 const ideaCard = (it, th) => `
-  <a class="idea-card" href="idea.html?id=${esc(it.id)}" data-theme="${it.theme}" style="--tc:${th.color}">
+  <a class="idea-card" href="${it.page?.direct ? esc(it.page.href) : `idea.html?id=${esc(it.id)}`}" data-theme="${it.theme}" style="--tc:${th.color}">
     <div class="idea-img"><img src="${photo(it.img.hero)}" alt="" loading="lazy"><span class="idea-no">${String(it.no).padStart(2, "0")}</span></div>
     <div class="idea-body">
       <span class="card-kicker" style="color:${th.color}">${esc(th.name)} · ${esc(it.stage)}</span>
