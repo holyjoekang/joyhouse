@@ -63,7 +63,7 @@
    "facing": "west",
    "w": 1.7,
    "title": "AI-Apps 작업실",
-   "text": "뒤쪽 모니터 10대가 직접 만든 앱입니다. 모니터를 누르면 설명과 소스(GitHub)로 이어집니다."
+   "text": "직접 만든 앱을 모니터에 모았습니다. 모니터를 누르면 설명과 앱·소스(GitHub)로 이어집니다."
   },
   {
    "type": "plant",
@@ -76,6 +76,29 @@
    "x": 0.94,
    "z": 0.04,
    "s": 1.2
+  },
+  {
+   "id": "retirement-bridge",
+   "type": "monitor",
+   "x": 0.92,
+   "z": 0.45,
+   "facing": "west",
+   "w": 1.6,
+   "group": "노후·생활 설계",
+   "title": "다음의 시간 · 정년·국민연금",
+   "desc": "출생연도와 만 나이로 현행 제도와 정년연장 중재안을 비교하고, 국민연금 수급 시점·소득 공백·필요 생활자금·조기 및 연기 수령을 계산합니다. 2026.11.29 기준 미확정 중재안 시행 가정입니다.",
+   "tech": "HTML · JavaScript · 개인정보 전송 없음",
+   "links": [
+    {
+     "label": "시뮬레이터 열기",
+     "url": "retirement-bridge.htm"
+    },
+    {
+     "label": "소스 보기",
+     "url": "https://github.com/holyjoekang/joyhouse/blob/main/retirement-bridge.htm"
+    }
+   ],
+   "bg": "#132d43"
   },
   {
    "type": "monitor",
