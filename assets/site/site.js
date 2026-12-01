@@ -120,7 +120,7 @@ const R = {};
 // 아이디어 랩: 목록(필터 칩 + 카드)과 상세(공통 틀 10블록). 대장은 content/ideas.json
 const photo = name => `assets/photos/${name}.webp`;
 const ideaCard = (it, th) => `
-  <a class="idea-card" href="${it.page?.direct ? esc(it.page.href) : `idea.html?id=${esc(it.id)}`}" data-theme="${it.theme}" style="--tc:${th.color}">
+  <a class="idea-card" href="idea.html?id=${esc(it.id)}" data-theme="${it.theme}" style="--tc:${th.color}">
     <div class="idea-img"><img src="${it.cover ? esc(it.cover) : photo(it.img.hero)}" alt="" loading="lazy"><span class="idea-no">${String(it.no).padStart(2, "0")}</span></div>
     <div class="idea-body">
       <span class="card-kicker" style="color:${th.color}">${esc(th.name)} · ${esc(it.stage)}</span>
@@ -166,14 +166,14 @@ R.idea = async el => {
   document.title = `${it.title} — 아이디어 랩 · Joyhouse`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", it.one);
   const hero = document.querySelector(".page-hero");
-  hero.style.backgroundImage = `url('${photo(it.img.hero)}')`;
+  hero.style.backgroundImage = `url('${it.cover || photo(it.img.hero)}')`;
   hero.querySelector(".wrap").innerHTML = `
     <div class="crumbs"><a href="index.html">홈</a> / <a href="ideas.html">아이디어 랩</a> / ${String(it.no).padStart(2, "0")}</div>
     <span class="eyebrow">${esc(th.name)} · ${esc(th.en)}</span>
     <h1>${esc(it.title)}</h1>
     <p>${esc(it.one)}</p>
     <div class="idea-tags"><span>${esc(it.stage)}</span><span>초기자본 ${esc(it.capital)}</span><span>목표 ${esc(it.goal)}</span>${it.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>${it.page ? `
-    <div class="hero-cta"><a class="btn btn-primary" href="${esc(it.page.href)}">${esc(it.page.label)} →</a></div>` : ""}`;
+    <div class="hero-cta"><a class="btn btn-primary" href="${esc(it.page.href)}">${esc(it.page.label)}</a></div>` : ""}`;
   creditFor({ getAttribute: () => photo(it.img.hero) }).then(t => { hero.querySelector(".photo-credit").innerHTML = t; });
   el.style.setProperty("--tc", th.color);
   el.innerHTML = `

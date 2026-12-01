@@ -170,7 +170,8 @@
       },
       "page": {
         "href": "simda.html",
-        "label": "1차 사업방향 제안서 보기"
+        "label": "1차 사업방향 제안서 보기",
+        "direct": false
       },
       "details": [
         {
@@ -356,7 +357,8 @@
       },
       "page": {
         "href": "ieum.html",
-        "label": "사업계획서 전문 보기"
+        "label": "사업계획서 전문 보기",
+        "direct": false
       },
       "details": [
         {
@@ -650,7 +652,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=buyeo-tomato-upcycle",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "daon-pathfinder",
@@ -825,7 +832,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=daon-pathfinder",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "senior-college",
@@ -1005,7 +1017,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=senior-college",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "second-stage-academy",
@@ -1165,7 +1182,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=second-stage-academy",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "retirement-gpt",
@@ -1333,7 +1355,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=retirement-gpt",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "senior-youtube-studio",
@@ -1508,7 +1535,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=senior-youtube-studio",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "under65-outsourcing",
@@ -1677,7 +1709,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=under65-outsourcing",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "sports-totalcare",
@@ -1842,7 +1879,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=sports-totalcare",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "senior-ai-class",
@@ -2023,7 +2065,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=senior-ai-class",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "true-story-65",
@@ -2191,7 +2238,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=true-story-65",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "sea-retirement",
@@ -2363,7 +2415,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=sea-retirement",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "agetech-distribution",
@@ -2523,7 +2580,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=agetech-distribution",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "senior-china-tour",
@@ -2692,7 +2754,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=senior-china-tour",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "china-edu-consulting",
@@ -2857,7 +2924,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=china-edu-consulting",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "k-stay-luggage",
@@ -3027,7 +3099,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=k-stay-luggage",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "ai-travel-platform",
@@ -3191,7 +3268,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=ai-travel-platform",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "kc-investment-link",
@@ -3355,7 +3437,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=kc-investment-link",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "central-asia-students",
@@ -3519,7 +3606,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=central-asia-students",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "china-robot-distribution",
@@ -3683,7 +3775,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=china-robot-distribution",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "poizon-export",
@@ -3851,7 +3948,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=poizon-export",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "kbucks-smart-retail",
@@ -4015,7 +4117,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=kbucks-smart-retail",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "china-import-agency",
@@ -4197,7 +4304,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=china-import-agency",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "nextgen-logistics",
@@ -4367,7 +4479,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=nextgen-logistics",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "sme-export-platform",
@@ -4527,7 +4644,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=sme-export-platform",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "sea-kfashion-commerce",
@@ -4691,7 +4813,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=sea-kfashion-commerce",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "k-mealkit-o4o",
@@ -4851,7 +4978,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=k-mealkit-o4o",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "unmanned-stores",
@@ -5020,7 +5152,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=unmanned-stores",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "sme-ax-consulting",
@@ -5212,7 +5349,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=sme-ax-consulting",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "genai-bootcamp",
@@ -5380,7 +5522,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=genai-bootcamp",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "ai-job-training-saas",
@@ -5544,7 +5691,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=ai-job-training-saas",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "jeju-blueberry-ai",
@@ -5708,7 +5860,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "page": {
+        "href": "idea-service.html?id=jeju-blueberry-ai",
+        "label": "서비스 상세 사이트 보기",
+        "direct": false
+      }
     },
     {
       "id": "senior-neighborhood-3d",
@@ -5817,7 +5974,7 @@
       "page": {
         "href": "senior-neighborhood.html",
         "label": "개인 맞춤 생활 에이전트 실행",
-        "direct": true
+        "direct": false
       }
     },
     {
@@ -5938,7 +6095,7 @@
       "page": {
         "href": "oiso.html",
         "label": "OISO 온라인 쇼룸 실행",
-        "direct": true
+        "direct": false
       },
       "details": [
         {
