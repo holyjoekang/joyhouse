@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://holyjoekang.github.io/joyhouse/'
-PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html'}
+PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html', 'legacy-letter.html'}
 
 def main():
     urls = []
@@ -27,6 +27,10 @@ def main():
             if item.get('id'): urls.append(BASE + 'faith-post.html?id=' + item['id'])
         for item in faith.get('series', []):
             if item.get('id') and item.get('featured'): urls.append(BASE + 'faith-series.html?s=' + item['id'])
+    letters_path = ROOT / 'content/family-letters.json'
+    if letters_path.exists():
+        for item in json.loads(letters_path.read_text(encoding='utf-8')).get('letters', []):
+            urls.append(BASE + 'legacy-letter.html?id=' + item['id'])
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in dict.fromkeys(urls))
     xml += '</urlset>\n'
