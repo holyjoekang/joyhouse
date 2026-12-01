@@ -1,0 +1,1027 @@
+{
+  "groups": [
+    {
+      "id": "welcome",
+      "title": "집의 입구",
+      "intro": "처음 오셨다면, 이곳부터.",
+      "pages": [
+        {
+          "href": "index.html",
+          "title": "Joyhouse 홈",
+          "description": "배움·채움·나눔을 담은 집의 첫 풍경.",
+          "art": 0
+        },
+        {
+          "href": "gallery.html",
+          "title": "그랜드 홀",
+          "description": "커리어의 발자취와 그림을 만나는 갤러리.",
+          "art": 1
+        },
+        {
+          "href": "3d.html",
+          "title": "3D Joyhouse",
+          "description": "정원과 방을 직접 걸어 보는 공간 체험.",
+          "art": 11
+        },
+        {
+          "href": "guide.html",
+          "title": "목적별 이용 안내",
+          "description": "관심사에 따라 방문할 공간을 골라 보세요.",
+          "art": 15
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "title": "삶과 배움의 방",
+      "intro": "책장을 넘기고, 세상을 만나고.",
+      "pages": [
+        {
+          "href": "library.html",
+          "title": "나의 서재",
+          "description": "읽은 책과 독서의 기억이 쌓이는 공간.",
+          "art": 2
+        },
+        {
+          "href": "blog.html",
+          "title": "50플러스 인사이트",
+          "description": "일상·기술·경영에 관한 생각과 글.",
+          "art": 3
+        },
+        {
+          "href": "travel.html",
+          "title": "여행 지도",
+          "description": "도시와 풍경으로 돌아보는 여행의 기록.",
+          "art": 4
+        },
+        {
+          "href": "china.html",
+          "title": "중국관",
+          "description": "중국 생활과 해외사업에서 얻은 경험.",
+          "art": 6
+        },
+        {
+          "href": "china-bukjunghoe.html",
+          "title": "북경회",
+          "description": "중국관에서 이어지는 교류의 기록.",
+          "art": 6
+        },
+        {
+          "href": "faith.html",
+          "title": "말씀과 일",
+          "description": "말씀 묵상과 성경 공부, 일터의 신앙.",
+          "art": 7
+        },
+        {
+          "href": "vision.html",
+          "title": "세 번째 30년",
+          "description": "경험을 나누는 다음 삶의 방향.",
+          "art": 8
+        },
+        {
+          "href": "family.html",
+          "title": "가족의 방들",
+          "description": "가족 공간의 입구와 이용 안내.",
+          "art": 10
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "경험을 나누는 작업실",
+      "intro": "생각을 도구와 실행으로.",
+      "pages": [
+        {
+          "href": "studio.html",
+          "title": "작업실",
+          "description": "직접 만든 앱, 자문과 멘토링의 출발점.",
+          "art": 5
+        },
+        {
+          "href": "making.html",
+          "title": "AI와 지은 집",
+          "description": "Joyhouse 제작 과정과 방법을 살펴봅니다.",
+          "art": 5
+        },
+        {
+          "href": "projects.html",
+          "title": "대표 사업",
+          "description": "Keep50+·Keep121·이음브릿지와 실증 제안.",
+          "art": 13
+        },
+        {
+          "href": "casebook.html",
+          "title": "실행 설계 예시",
+          "description": "고객 발굴·경력 전환·안전 운영 템플릿.",
+          "art": 12
+        },
+        {
+          "href": "mentoring.html",
+          "title": "스타트업 멘토링",
+          "description": "창업의 가설을 질문과 실행 과제로 바꾸는 방법.",
+          "art": 12
+        },
+        {
+          "href": "committee.html",
+          "title": "위원회 활동",
+          "description": "평가·심사 활동 페이지의 입구.",
+          "art": 12
+        },
+        {
+          "href": "consulting-hella.html",
+          "title": "헬라 컨설팅",
+          "description": "컨설팅 공간 입구. 기록은 잠금 해제 후 열람.",
+          "art": 13
+        },
+        {
+          "href": "consulting-museo.html",
+          "title": "무세오 컨설팅",
+          "description": "컨설팅 공간 입구. 기록은 잠금 해제 후 열람.",
+          "art": 13
+        },
+        {
+          "href": "retirement-bridge.htm",
+          "title": "나의 정년 시뮬레이션",
+          "description": "은퇴 전후 공백과 준비자금을 가정해 보는 도구.",
+          "art": 8
+        }
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "아이디어의 정원",
+      "intro": "구상을 살피고, 작은 실험을 시작하고.",
+      "pages": [
+        {
+          "href": "ideas.html",
+          "title": "아이디어 랩",
+          "description": "36개 아이디어를 표준 사업 캔버스로 비교.",
+          "art": 9
+        },
+        {
+          "href": "validation.html",
+          "title": "아이디어 검증 대장",
+          "description": "가설·실험·근거를 살펴보고 개인 메모를 기록.",
+          "art": 15
+        },
+        {
+          "href": "keep50plus.html",
+          "title": "Keep50+",
+          "description": "다음 30년을 위한 중장년 서비스 시제품.",
+          "art": 8
+        },
+        {
+          "href": "senior-neighborhood.html",
+          "title": "라이프온 50+",
+          "description": "취향과 위치에 맞춘 생활 활동 탐색 시제품.",
+          "art": 0
+        },
+        {
+          "href": "oiso.html",
+          "title": "오이소 OISO",
+          "description": "매일 100개의 인기 상품을 고르는 쇼핑 구상.",
+          "art": 14
+        },
+        {
+          "href": "ieum.html",
+          "title": "이음브릿지",
+          "description": "기술기업의 고객 발견과 사업화 프로그램 구상.",
+          "art": 13
+        },
+        {
+          "href": "simda.html",
+          "title": "심다 파트너스",
+          "description": "경험과 네트워크를 다음 세대에 연결하는 구상.",
+          "art": 9
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "title": "이용 안내",
+      "intro": "길을 찾는 작은 표지판.",
+      "pages": [
+        {
+          "href": "sitemap.html",
+          "title": "수채화 사이트맵",
+          "description": "모든 공간과 세부 페이지를 찾는 현재 지도.",
+          "art": 15
+        },
+        {
+          "href": "credits.html",
+          "title": "사진·그림 출처",
+          "description": "사이트에서 사용한 시각 자료의 출처.",
+          "art": 1
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "simda-partners",
+      "title": "심다 파트너스",
+      "description": "고려대 심리학과 89학번 동기들의 30년 경험과 네트워크를 청년 창업가에게 물려주는 투자·멘토링 파트너십. 마음을 심고, 열매는 다음 세대에게.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=simda-partners",
+      "detail": "simda.html"
+    },
+    {
+      "id": "ieum-bridge",
+      "title": "이음브릿지 · 다음성장",
+      "description": "대기업 출신 전문가들의 기술·기획·마케팅·해외사업 경험으로 B2B 기술기업의 고객 확보와 사업화를 돕는 창업지원 프로그램 회사. 공동 수행으로 출발해 직접 수주로 넓힌다.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=ieum-bridge",
+      "detail": "ieum.html"
+    },
+    {
+      "id": "buyeo-tomato-upcycle",
+      "title": "부여 스마트팜 토마토 업사이클 가공",
+      "description": "규격외과와 작기 종료 미숙과를 원료로, 국내에 공급자가 거의 없는 유럽·미국형 프리미엄 토마토 가공식품을 만드는 사업입니다.",
+      "theme": "농업·로컬",
+      "art": 9,
+      "href": "idea.html?id=buyeo-tomato-upcycle",
+      "detail": "idea-service.html?id=buyeo-tomato-upcycle"
+    },
+    {
+      "id": "daon-pathfinder",
+      "title": "다온 라이프 패스파인더",
+      "description": "재정·건강·경력 데이터를 넣으면 AI가 은퇴 후 삶과 재취업 경로 세 가지를 설계해 주는 라이프 플래닝 서비스.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=daon-pathfinder",
+      "detail": "idea-service.html?id=daon-pathfinder"
+    },
+    {
+      "id": "senior-college",
+      "title": "다온 시니어 칼리지",
+      "description": "60세 이상을 위한 3개월·6개월·1년 과정의 오프라인 평생학습 칼리지. 일본 '세컨드 스테이지 칼리지'를 한국에 맞게 옮긴다.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=senior-college",
+      "detail": "idea-service.html?id=senior-college"
+    },
+    {
+      "id": "second-stage-academy",
+      "title": "세컨드스테이지 아카데미",
+      "description": "자산과 학습 의욕을 갖춘 시니어를 위한 프리미엄 교육법인. 인문·글로벌·과학기술·경영을 1년 전문 과정까지 잇는다.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=second-stage-academy",
+      "detail": "idea-service.html?id=second-stage-academy"
+    },
+    {
+      "id": "retirement-gpt",
+      "title": "Retirement Path Finder GPT",
+      "description": "50대 이상에게 프로필 질문 10개로 맞는 일·활동 10가지를 추천하고, 1:1 대화로 3가지까지 좁혀 주는 AI 상담 챗봇.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=retirement-gpt",
+      "detail": "idea-service.html?id=retirement-gpt"
+    },
+    {
+      "id": "senior-youtube-studio",
+      "title": "시니어 AI 유튜브 자동화 스튜디오",
+      "description": "촬영·편집을 몰라도 대본, AI 음성, 자동 편집, 썸네일까지 버튼 몇 번으로 끝내는 50+ 전용 영상 제작 도구.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=senior-youtube-studio",
+      "detail": "idea-service.html?id=senior-youtube-studio"
+    },
+    {
+      "id": "under65-outsourcing",
+      "title": "언더65 사무 아웃소싱 플랫폼",
+      "description": "55~65세 퇴직 사무직에게 문서 처리·데이터 정제·AI 라벨링 업무를 쪼개 공급하고, 직장가입자 자격도 이어 주는 일자리 플랫폼.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=under65-outsourcing",
+      "detail": "idea-service.html?id=under65-outsourcing"
+    },
+    {
+      "id": "sports-totalcare",
+      "title": "5060 스포츠 토탈케어",
+      "description": "50~60대를 위한 건강 진단·운동 코칭·영양 관리를 한 번에. 은퇴 선수·트레이너와 함께 온·오프라인으로 운영한다.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=sports-totalcare",
+      "detail": "idea-service.html?id=sports-totalcare"
+    },
+    {
+      "id": "senior-ai-class",
+      "title": "시니어 AI 아침데미",
+      "description": "\"AI를 쉽게, 즐겁게\" — 60~80대가 아침 1시간, 스마트폰 하나로 생성형 AI를 생활에 쓰도록 돕는 4주 실습 교실과 따라 하기 웹사이트.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=senior-ai-class",
+      "detail": "idea-service.html?id=senior-ai-class"
+    },
+    {
+      "id": "true-story-65",
+      "title": "실화탐사 65+ 유튜브 채널",
+      "description": "이산가족, 파독 간호사, 산업화 세대의 실화를 따뜻한 다큐로 담는 65+ 시청자용 유튜브 채널.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=true-story-65",
+      "detail": "idea-service.html?id=true-story-65"
+    },
+    {
+      "id": "sea-retirement",
+      "title": "50+ 동남아 은퇴살이 컨설팅",
+      "description": "세부·쿠알라룸푸르·페낭에서 '한 달 살아 보기'부터 장기 체류까지 설계하고 현지 커뮤니티에 연결해 주는 서비스.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=sea-retirement",
+      "detail": "idea-service.html?id=sea-retirement"
+    },
+    {
+      "id": "agetech-distribution",
+      "title": "한중일 에이지테크 유통·케어 컨설팅",
+      "description": "검증된 중국산 돌봄 로봇(이승 보조·낙상 감지 등)을 들여와 요양시설에 공급하고, 한국어 케어 소프트웨어와 시니어 '로봇 관리사'로 운영까지 맡는다.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=agetech-distribution",
+      "detail": "idea-service.html?id=agetech-distribution"
+    },
+    {
+      "id": "senior-china-tour",
+      "title": "시니어 중국 체험 여행",
+      "description": "베이징·핑야오·윈난·차 산지를 '지식 공유형'으로 걷는 56+ 프리미엄 소그룹 여행. 쇼핑 없는 깊은 중국 이해가 목표다.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=senior-china-tour",
+      "detail": "idea-service.html?id=senior-china-tour"
+    },
+    {
+      "id": "china-edu-consulting",
+      "title": "프리미엄 중국 여행·교육 컨설팅",
+      "description": "50+ 프리미엄 중국 여행, 중국 명문대 진학 컨설팅, 한중 비즈니스 교류 프로그램을 한 회사에서 묶는 하이브리드 모델.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=china-edu-consulting",
+      "detail": "idea-service.html?id=china-edu-consulting"
+    },
+    {
+      "id": "k-stay-luggage",
+      "title": "K-스테이 수하물 플랫폼",
+      "description": "외국인 개별 여행객의 짐을 공항–숙소–관광지 사이에서 보관·배송해 주는 플랫폼. 2028년 3천만 관광객 시대의 인프라.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=k-stay-luggage",
+      "detail": "idea-service.html?id=k-stay-luggage"
+    },
+    {
+      "id": "ai-travel-platform",
+      "title": "AI 글로벌 여행 플랫폼",
+      "description": "과거 여행 기록과 실시간 위치로 경로를 짜고, 현지 문화·예절·대화 문장까지 알려 주는 AI 여행 동반자.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=ai-travel-platform",
+      "detail": "idea-service.html?id=ai-travel-platform"
+    },
+    {
+      "id": "kc-investment-link",
+      "title": "한중 스타트업 투자 유치 프로그램",
+      "description": "중국 투자자와 기업가를 한국으로 초청해 유망 스타트업과 3박 4일 1:1 매칭·MOU까지 잇는 '역방향 로드쇼'.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=kc-investment-link",
+      "detail": "idea-service.html?id=kc-investment-link"
+    },
+    {
+      "id": "central-asia-students",
+      "title": "중앙아시아 유학생 한국 연계",
+      "description": "우즈베키스탄·카자흐스탄 등의 학생을 현지 어학원과 함께 모집해 한국 대학 입학·정착까지 돕는 유학 연계 서비스.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=central-asia-students",
+      "detail": "idea-service.html?id=central-asia-students"
+    },
+    {
+      "id": "china-robot-distribution",
+      "title": "중국 서비스로봇 한국 총판",
+      "description": "급성장하는 중국 서비스로봇(안내·서빙·청소)을 들여와 한국어로 현지화하고, 화이트라벨로 다른 나라까지 판매하는 총판 사업.",
+      "theme": "중국·여행·교류",
+      "art": 6,
+      "href": "idea.html?id=china-robot-distribution",
+      "detail": "idea-service.html?id=china-robot-distribution"
+    },
+    {
+      "id": "poizon-export",
+      "title": "POIZON 활용 해외 수출",
+      "description": "한국에서 확보한 스니커즈·한정판·K-브랜드 정품을 중국 최대 정품 검수 플랫폼 POIZON에 올려 수출하는 1인 무역.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=poizon-export",
+      "detail": "idea-service.html?id=poizon-export"
+    },
+    {
+      "id": "kbucks-smart-retail",
+      "title": "kbucks 스마트 유통",
+      "description": "라쿠텐 랭킹과 국내 검색량을 AI로 교차 분석해 카테고리별 TOP 10만 고르고, 풀필먼트에 맡겨 하루 3~4시간으로 굴리는 유통 자동화.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=kbucks-smart-retail",
+      "detail": "idea-service.html?id=kbucks-smart-retail"
+    },
+    {
+      "id": "china-import-agency",
+      "title": "중국 구매대행 + 수입 판매",
+      "description": "1688·타오바오 상품 링크만 보내면 한국어로 주문·결제·현지 검수·합포장·통관까지 대행하고, 데이터로 검증된 품목은 직수입해 자체 판매하는 2단 소싱 사업.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=china-import-agency",
+      "detail": "idea-service.html?id=china-import-agency"
+    },
+    {
+      "id": "nextgen-logistics",
+      "title": "NextGen 크로스보더 물류 컨설팅",
+      "description": "한·중·일 전자상거래 중소기업을 위해 통관 리스크 예측, 물류 경로 최적화, 재고 관리 SaaS와 컨설팅을 제공한다.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=nextgen-logistics",
+      "detail": "idea-service.html?id=nextgen-logistics"
+    },
+    {
+      "id": "sme-export-platform",
+      "title": "중소기업 소비재 수출 플랫폼",
+      "description": "경쟁력 있는 한국 중소기업 소비재를 골라 미국·유럽·일본 소비자에게 직접 파는 큐레이션형 크로스보더 커머스.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=sme-export-platform",
+      "detail": "idea-service.html?id=sme-export-platform"
+    },
+    {
+      "id": "sea-kfashion-commerce",
+      "title": "동남아 K-패션 크로스보더 커머스",
+      "description": "동남아 소비자에게 한국 패션·라이프스타일 브랜드를 팔고, 현지 결제·물류까지 묶어 제공하는 커머스·물류 솔루션.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=sea-kfashion-commerce",
+      "detail": "idea-service.html?id=sea-kfashion-commerce"
+    },
+    {
+      "id": "k-mealkit-o4o",
+      "title": "K-밀키트 O4O 플랫폼",
+      "description": "지역별 새벽배송 한식 밀키트 플랫폼과 오프라인 픽업 매장을 결합한 O4O(Online for Offline) 서비스.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=k-mealkit-o4o",
+      "detail": "idea-service.html?id=k-mealkit-o4o"
+    },
+    {
+      "id": "unmanned-stores",
+      "title": "무인매장 체인",
+      "description": "무인 문구점·아이스크림 할인점·밀키트점 등 무인 매장을 상권 데이터로 골라 다점포로 운영하는 '오토 창업' 모델.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=unmanned-stores",
+      "detail": "idea-service.html?id=unmanned-stores"
+    },
+    {
+      "id": "sme-ax-consulting",
+      "title": "중소기업 AX 교육·전환 컨설팅",
+      "description": "임직원의 AI 활용 수준을 먼저 진단하고, 수준별 교육과 '업무 1~2개 실제 자동화'까지 8주 안에 끝내는 중소기업 AX(AI 전환) 동반 컨설팅.",
+      "theme": "AI·교육",
+      "art": 5,
+      "href": "idea.html?id=sme-ax-consulting",
+      "detail": "idea-service.html?id=sme-ax-consulting"
+    },
+    {
+      "id": "genai-bootcamp",
+      "title": "생성형 AI 스타트업 8시간 실습 교육",
+      "description": "창업센터 입주 스타트업을 위한 하루 8시간 집중 실습. 끝나면 자기 사업의 AI 기능 프로토타입이 손에 남는다.",
+      "theme": "AI·교육",
+      "art": 5,
+      "href": "idea.html?id=genai-bootcamp",
+      "detail": "idea-service.html?id=genai-bootcamp"
+    },
+    {
+      "id": "ai-job-training-saas",
+      "title": "AI 맞춤형 직무·직급 교육 SaaS",
+      "description": "산업·직무·직급에 맞춘 교육 콘텐츠를 AI가 설계하고, 사내 자료로 퀴즈·사례를 자동 생성하는 기업 교육 SaaS.",
+      "theme": "AI·교육",
+      "art": 5,
+      "href": "idea.html?id=ai-job-training-saas",
+      "detail": "idea-service.html?id=ai-job-training-saas"
+    },
+    {
+      "id": "jeju-blueberry-ai",
+      "title": "AI 블루베리 팜 컨설팅(제주)",
+      "description": "제주 블루베리 농가의 월별 재배 관리, 체험 프로그램, 직거래 판매를 AI와 데이터로 돕는 농가 동반 컨설팅.",
+      "theme": "농업·로컬",
+      "art": 9,
+      "href": "idea.html?id=jeju-blueberry-ai",
+      "detail": "idea-service.html?id=jeju-blueberry-ai"
+    },
+    {
+      "id": "senior-neighborhood-3d",
+      "title": "라이프온 50+ · 개인 맞춤 생활 에이전트",
+      "description": "내 위치와 관심사, 취미, 경력, 가용 시간을 바탕으로 나에게 맞는 활동을 추천하고 하루·일주일·한 달의 생활 캘린더를 설계하는 50플러스 개인 맞춤 생활 에이전트.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=senior-neighborhood-3d",
+      "detail": "senior-neighborhood.html"
+    },
+    {
+      "id": "oiso-daily100",
+      "title": "오이소 OISO · 매일 100개의 베스트셀러",
+      "description": "대학원 시절 구상한 아이디어. 대표 쇼핑몰 10곳의 베스트셀러 10개씩, 매일 100개만 큐레이션하고 온라인과 잠실 플래그십 매장에서 같은 상품을 경험하는 온·오프라인 통합 쇼핑 서비스.",
+      "theme": "커머스·물류",
+      "art": 14,
+      "href": "idea.html?id=oiso-daily100",
+      "detail": "oiso.html"
+    },
+    {
+      "id": "keep50plus",
+      "title": "Keep50+ · My Next 30 Years",
+      "description": "50대 경험을 다음 30년의 기회로. 정년·연금, 경력 분석, 창업, 정부지원, AI 교육, 프로젝트, 전문가 네트워크, 사회공헌을 연결하는 중장년 AI 플랫폼.",
+      "theme": "시니어·라이프",
+      "art": 8,
+      "href": "idea.html?id=keep50plus",
+      "detail": "keep50plus.html"
+    }
+  ],
+  "faith": [
+    {
+      "title": "말씀 노트",
+      "description": "주일예배와 새벽기도에서 들은 말씀을 붙들고, 한 주를 살며 남긴 나의 묵상입니다.",
+      "href": "faith-series.html?s=notes",
+      "art": 7
+    },
+    {
+      "title": "쉽게 읽는 성경",
+      "description": "개역개정 성경에서 자주 막히는 옛말과 한자어, 흔히 오해하는 구절, 유대인의 생활 관용구를 주제별로 묶어 오늘의 말로 풀어 봅니다.",
+      "href": "faith-series.html?s=bible",
+      "art": 7
+    },
+    {
+      "title": "성경 이야기",
+      "description": "창조에서 부활까지, 그리고 요나서 네 장. 누구나 한 번쯤 들어 본 성경의 대표 장면을 이야기로 다시 따라가며 오늘의 질문을 남깁니다.",
+      "href": "faith-series.html?s=story",
+      "art": 7
+    },
+    {
+      "title": "일과 신앙",
+      "description": "직장 생활의 자리에서 일과 예배가 어떻게 하나가 되는지 배우고 정리한 노트입니다.",
+      "href": "faith-series.html?s=work",
+      "art": 7
+    },
+    {
+      "title": "지킬 수 없을 때, 맡기는 믿음",
+      "description": "끝까지 최선을 다한 요게벳, 그리고 더는 숨길 수 없을 때 갈대 상자에 아기를 담아 강에 띄운 손.",
+      "href": "faith-post.html?id=entrust",
+      "art": 7
+    },
+    {
+      "title": "갇힌 자리에서, 부르짖으라",
+      "description": "듣기 좋은 말만 들려주는 시대에, 갇힌 선지자에게 두 번째로 임한 말씀.",
+      "href": "faith-post.html?id=call-to-me",
+      "art": 7
+    },
+    {
+      "title": "'예'만 되시는 하나님",
+      "description": "약속을 지키지 못해 오해받은 바울이 붙든 것은 자기 변명이 아니라 하나님의 미쁘심이었다.",
+      "href": "faith-post.html?id=yes-in-christ",
+      "art": 7
+    },
+    {
+      "title": "기가 막힐 웅덩이에서 건지시는 분",
+      "description": "기다리고 또 기다린 다윗, 수렁에서 반석으로, 탄식에서 새 노래로.",
+      "href": "faith-post.html?id=out-of-the-pit",
+      "art": 7
+    },
+    {
+      "title": "'미쁘다'는 무슨 뜻일까",
+      "description": "성경에서 자주 만나지만 일상에서는 거의 쓰지 않는 말, '미쁘다'.",
+      "href": "faith-post.html?id=mippeum",
+      "art": 7
+    },
+    {
+      "title": "'강퍅하다' — 굳어 버린 마음",
+      "description": "바로의 마음은 왜 '강퍅해졌을까'. 한자어 하나로 읽는 출애굽기.",
+      "href": "faith-post.html?id=hardened",
+      "art": 7
+    },
+    {
+      "title": "'외식하는 자'는 밖에서 밥 먹는 사람이 아니다",
+      "description": "예수님이 가장 날카롭게 꾸짖으신 사람들 — '외식하는 자'의 진짜 뜻.",
+      "href": "faith-post.html?id=hypocrite",
+      "art": 7
+    },
+    {
+      "title": "'긍휼' — 어머니의 태에서 나온 말",
+      "description": "'불쌍히 여기다'보다 훨씬 깊은 말, 히브리어 '라함'과 헬라어 '스플랑크니조마이'.",
+      "href": "faith-post.html?id=compassion",
+      "art": 7
+    },
+    {
+      "title": "'기묘자라, 모사라' — 이상한 사람도, 꾀쟁이도 아니다",
+      "description": "성탄절마다 듣는 메시아의 다섯 이름. '정사', '기묘자', '모사', '영존'을 오늘 말로 풀어 본다.",
+      "href": "faith-post.html?id=counselor",
+      "art": 7
+    },
+    {
+      "title": "시편 23편의 옛말 — 초장, 음침한, 안위",
+      "description": "가장 많이 외우는 시편, 그러나 뜻을 물으면 막히는 낱말들. '초장', '소생', '음침한', '안위'.",
+      "href": "faith-post.html?id=psalm23",
+      "art": 7
+    },
+    {
+      "title": "'앙망'과 '곤비' — 독수리처럼 다시 날아오르는 힘",
+      "description": "지친 사람에게 가장 많이 건네는 구절. 그 안의 '앙망'과 '곤비'에는 생각보다 깊은 그림이 있다.",
+      "href": "faith-post.html?id=eagle",
+      "art": 7
+    },
+    {
+      "title": "'대속물'과 '화목제물' — 몸값을 치르고, 관계를 되찾다",
+      "description": "십자가를 설명하는 두 한자어. 노예 시장과 성전의 언어로 다시 읽어 본다.",
+      "href": "faith-post.html?id=ransom",
+      "art": 7
+    },
+    {
+      "title": "'정죄', '의인', '이르지 못하더니' — 법정의 언어",
+      "description": "로마서는 법정 드라마다. 피고석에 선 인간과 판결을 뒤집는 한마디.",
+      "href": "faith-post.html?id=justified",
+      "art": 7
+    },
+    {
+      "title": "'가라사대', '말미암아', '~지어다' — 성경의 옛 문법",
+      "description": "개역개정을 읽기 어렵게 만드는 것은 낱말보다 문법일 때가 많다. 자주 막히는 어미 몇 가지.",
+      "href": "faith-post.html?id=grammar",
+      "art": 7
+    },
+    {
+      "title": "'장사', '부인', '제비' — 소리는 같고 뜻은 다른 말",
+      "description": "성경의 동음이의어는 웃음을 주기도 하고 오해를 낳기도 한다. 자주 헷갈리는 네 낱말.",
+      "href": "faith-post.html?id=homonym",
+      "art": 7
+    },
+    {
+      "title": "'명철', '범사', '지도하시리라' — 잠언의 한자어",
+      "description": "새해 표어로 가장 많이 쓰이는 잠언 3장. 한자어 셋을 풀면 '인생 내비게이션'이 보인다.",
+      "href": "faith-post.html?id=proverbs",
+      "art": 7
+    },
+    {
+      "title": "'보혜사', '독생자', '피조물' — 대신할 수 없는 신앙의 단어",
+      "description": "쉬운 말로 바꾸기 어려운 단어들이 있다. 그럴수록 그 속에 담긴 그림을 알아야 한다.",
+      "href": "faith-post.html?id=paraclete",
+      "art": 7
+    },
+    {
+      "title": "'몽학선생'과 '초등학문' — 율법은 초등학교 선생님?",
+      "description": "로마 귀족 집안의 '보호자 노예'를 알면 율법의 역할이 선명해진다.",
+      "href": "faith-post.html?id=pedagogue",
+      "art": 7
+    },
+    {
+      "title": "'간고'와 '질고' — 슬픔과 아픔을 아는 메시아",
+      "description": "고난주간마다 읽는 이사야 53장. '간고', '질고', '담당'이라는 낱말이 그리는 메시아의 얼굴.",
+      "href": "faith-post.html?id=servant",
+      "art": 7
+    },
+    {
+      "title": "'희락', '양선', '온유' — 성령의 열매를 오늘 말로",
+      "description": "아홉 가지 열매 가운데 오늘 우리말에서 사라진 낱말들. 그리고 '열매'가 단수인 이유.",
+      "href": "faith-post.html?id=fruit",
+      "art": 7
+    },
+    {
+      "title": "'인자'와 '진멸' — 아침마다 새로운 헤세드",
+      "description": "구약에서 가장 아름다운 단어 '헤세드'. 개역개정은 이것을 '인자'라고 옮겼다.",
+      "href": "faith-post.html?id=hesed",
+      "art": 7
+    },
+    {
+      "title": "'권고', '근신', '분부' — 돌보심과 깨어 있음",
+      "description": "'권하다'가 아니라 '돌보다'였던 권고, 몸을 삼가라는 근신, 윗사람의 당부인 분부.",
+      "href": "faith-post.html?id=watchful",
+      "art": 7
+    },
+    {
+      "title": "'실상', '증거', '확증' — 믿음은 막연한 기대가 아니다",
+      "description": "믿음 장의 첫 구절과 사랑의 증명. 법률 문서와 땅문서의 언어로 읽는 믿음.",
+      "href": "faith-post.html?id=substance",
+      "art": 7
+    },
+    {
+      "title": "'환난', '피난처', '담대' — 좁은 곳에서 넓은 곳으로",
+      "description": "환난은 '좁은 곳'이고 담대는 '간이 큰 것'이다. 한자와 히브리어가 함께 그리는 그림.",
+      "href": "faith-post.html?id=refuge",
+      "art": 7
+    },
+    {
+      "title": "'꾀', '주야', '묵상' — 시편 1편, 복 있는 사람의 하루",
+      "description": "시편 전체의 대문 같은 1편. '묵상'은 조용히 생각하는 것이 아니라 소리 내어 읊조리는 것이었다.",
+      "href": "faith-post.html?id=psalm1",
+      "art": 7
+    },
+    {
+      "title": "'권세', '권능', '증인' — 자격과 힘과 삶",
+      "description": "비슷해 보이지만 다른 두 낱말 '권세'와 '권능'. 그리고 법정의 언어인 '증인'.",
+      "href": "faith-post.html?id=power",
+      "art": 7
+    },
+    {
+      "title": "'간구', '쉬지 말고', '범사에' — 기도의 세 가지 결",
+      "description": "24시간 중얼거리라는 말일까? 기도에 관한 두 구절의 낱말을 풀어 본다.",
+      "href": "faith-post.html?id=pray-always",
+      "art": 7
+    },
+    {
+      "title": "'임마누엘'과 70인역 — 히브리어에서 헬라어로 건너간 구약",
+      "description": "신약이 인용하는 구약은 대부분 히브리어 원문이 아니라 헬라어 번역본이었다.",
+      "href": "faith-post.html?id=immanuel",
+      "art": 7
+    },
+    {
+      "title": "빌립보서 4:13과 예레미야 29:11 — 축복 구절의 원래 자리",
+      "description": "가장 사랑받는 두 구절은 감옥과 포로지에서 쓰였다. 성공의 주문이 아니라 견딤의 고백이다.",
+      "href": "faith-post.html?id=can-do-all",
+      "art": 7
+    },
+    {
+      "title": "\"네 시작은 미약하였으나\" — 욥의 친구가 한 말",
+      "description": "개업 축하 화환에 가장 많이 쓰이는 이 구절은 하나님이 아니라 빌닷이 욥을 몰아붙이며 한 말이다.",
+      "href": "faith-post.html?id=job-friend",
+      "art": 7
+    },
+    {
+      "title": "\"두세 사람이 모인 곳\"과 \"비판하지 말라\"",
+      "description": "소그룹 기도회의 구호가 된 구절과, 모든 판단을 금지하는 말로 오해되는 구절.",
+      "href": "faith-post.html?id=two-or-three",
+      "art": 7
+    },
+    {
+      "title": "\"문 밖에 서서 두드리노니\"와 \"미지근하다\" — 라오디게아 교회",
+      "description": "전도지에 실리는 그림과 '신앙의 열심'을 다그치는 구절. 둘 다 이미 교회 안에 있는 사람들에게 한 말이다.",
+      "href": "faith-post.html?id=laodicea",
+      "art": 7
+    },
+    {
+      "title": "666과 144,000 — 요한계시록의 숫자 읽기",
+      "description": "바코드도, 백신도 아니다. 숫자로 말하던 묵시 문학의 방식으로 읽으면 두려움이 소망으로 바뀐다.",
+      "href": "faith-post.html?id=numbers",
+      "art": 7
+    },
+    {
+      "title": "\"돈은 일만 악의 뿌리\"?와 과부의 두 렙돈",
+      "description": "성경은 돈이 악하다고 말하지 않는다. 그리고 과부의 헌금 이야기는 앞 구절과 함께 읽어야 한다.",
+      "href": "faith-post.html?id=money",
+      "art": 7
+    },
+    {
+      "title": "\"너희가 하나님의 성전\"과 \"감당치 못할 시험\"",
+      "description": "술·담배 금지 구절로 쓰이는 3장 16절, 그리고 '하나님은 감당할 만큼의 고난만 주신다'로 오해되는 10장 13절.",
+      "href": "faith-post.html?id=temple-body",
+      "art": 7
+    },
+    {
+      "title": "120년, 계명성, 바위에 메어치는 자 — 구약의 어려운 구절 셋",
+      "description": "인간 수명의 상한선? 사탄의 이름? 잔인한 저주? 오해받는 세 구절을 문맥으로 읽는다.",
+      "href": "faith-post.html?id=hard-ot",
+      "art": 7
+    },
+    {
+      "title": "\"중언부언\", \"일용할 양식\", \"새벽에 도우시리로다\"",
+      "description": "기도에 관해 자주 오해되는 세 구절. 반복이 문제인가, 하루치 밥만 구하라는가, 새벽기도의 근거인가.",
+      "href": "faith-post.html?id=daily-bread",
+      "art": 7
+    },
+    {
+      "title": "\"내 이름으로 구하라\"와 \"내 이름으로 일컫는 내 백성\"",
+      "description": "기도 끝의 '예수님 이름으로'는 주문이 아니다. 이름에 담긴 뜻, 그리고 공동체의 기도.",
+      "href": "faith-post.html?id=in-my-name",
+      "art": 7
+    },
+    {
+      "title": "\"모든 물건을 서로 통용\", \"강권하여\", \"입으로 시인\"",
+      "description": "초대교회는 공산주의였을까? 강제로 데려와 전도하라는 말일까? 한 번의 영접 기도면 될까?",
+      "href": "faith-post.html?id=gospel-share",
+      "art": 7
+    },
+    {
+      "title": "\"신을 벗으라\", \"판벽한 집\", \"죽도록 충성하라\"",
+      "description": "교회 봉사와 건축 헌금을 독려하는 구절로 쓰이는 말씀들. 원래 그 말을 들은 사람들은 누구였을까.",
+      "href": "faith-post.html?id=take-off-shoes",
+      "art": 7
+    },
+    {
+      "title": "'쉐마'와 '귀 있는 자는 들을지어다' — 듣는 것이 곧 행하는 것",
+      "description": "히브리어에는 '순종하다'라는 별도의 단어가 없다. '듣다'가 곧 순종이었다.",
+      "href": "faith-post.html?id=shema",
+      "art": 7
+    },
+    {
+      "title": "'눈에는 눈'은 복수법이 아니었다",
+      "description": "잔인한 보복의 상징처럼 쓰이는 이 말은 사실 복수를 제한하는 법이었다. 그리고 히브리어 '아인(눈)' 이야기.",
+      "href": "faith-post.html?id=eye-for-eye",
+      "art": 7
+    },
+    {
+      "title": "쉬운 멍에와 바람에 나는 겨 — 들판의 언어",
+      "description": "농부들이 매일 보던 멍에와 타작마당. 예수님과 시편 기자는 그 풍경으로 말씀하셨다.",
+      "href": "faith-post.html?id=yoke",
+      "art": 7
+    },
+    {
+      "title": "맷돌, 소금, 가죽 부대 — 부엌에서 나온 비유",
+      "description": "유대 가정의 부엌과 창고에 있던 세 가지 물건. 그 쓰임새를 알면 비유가 생생해진다.",
+      "href": "faith-post.html?id=salt",
+      "art": 7
+    },
+    {
+      "title": "낙타가 바늘귀로 — 유대식 과장법",
+      "description": "예루살렘의 작은 문? 밧줄의 오역? 가장 큰 짐승과 가장 작은 구멍의 대비가 말하려던 것.",
+      "href": "faith-post.html?id=camel",
+      "art": 7
+    },
+    {
+      "title": "겟세마네, 가버나움, 마라 — 이름에 담긴 이야기",
+      "description": "히브리 사람들에게 이름은 꼬리표가 아니라 존재의 이야기였다. 지명과 인명 속 짧은 설교들.",
+      "href": "faith-post.html?id=names",
+      "art": 7
+    },
+    {
+      "title": "성경의 큰 흐름 — 66권을 한 줄로 꿰는 법",
+      "description": "창조에서 새 하늘과 새 땅까지. 연도 몇 개와 한 사람의 이름이면 성경 전체의 지도가 그려진다.",
+      "href": "faith-post.html?id=big-picture",
+      "art": 7
+    },
+    {
+      "title": "천지창조 — 혼돈에서 질서로, 그리고 안식",
+      "description": "성경의 첫 장면은 과학 교과서가 아니라 고백이다. 이 세상은 우연이 아니라 선하게 지어졌다는.",
+      "href": "faith-post.html?id=creation",
+      "art": 7
+    },
+    {
+      "title": "에덴과 타락 — \"네가 어디 있느냐\"",
+      "description": "선악과 이야기는 '왜 세상이 이렇게 아픈가'에 대한 성경의 대답이다. 그리고 곧바로 찾아오시는 하나님.",
+      "href": "faith-post.html?id=fall",
+      "art": 7
+    },
+    {
+      "title": "노아의 방주 — 심판의 물결 위에 뜬 은혜",
+      "description": "동물들이 줄지어 들어가는 귀여운 그림 뒤에는 무거운 심판과 더 큰 약속이 있다. 그리고 무지개.",
+      "href": "faith-post.html?id=noah",
+      "art": 7
+    },
+    {
+      "title": "아브라함의 부르심 — 별을 세어 보라",
+      "description": "75세에 지도 없이 떠난 사람. 믿음의 조상은 완벽한 사람이 아니라 별을 바라본 사람이었다.",
+      "href": "faith-post.html?id=abraham",
+      "art": 7
+    },
+    {
+      "title": "요셉의 채색옷 — 악을 선으로 바꾸시는 하나님",
+      "description": "구덩이와 감옥을 지나 총리가 되기까지 13년. 요셉 이야기에는 '하나님이 함께하셨다'는 말이 반복된다.",
+      "href": "faith-post.html?id=joseph",
+      "art": 7
+    },
+    {
+      "title": "야곱의 하나님 — 할아버지의 하나님, 아버지의 하나님, 그리고 나의 하나님",
+      "description": "속이고 도망치던 사람이 '나를 기르신 하나님'을 고백하기까지. 믿음은 세대를 건너 이어진다.",
+      "href": "faith-post.html?id=jacob",
+      "art": 7
+    },
+    {
+      "title": "모세와 불타는 떨기나무 — 여든 살에 받은 부르심",
+      "description": "왕궁에서 40년, 광야에서 40년. 하나님은 가장 실패한 자리에서 모세를 부르셨다.",
+      "href": "faith-post.html?id=burning-bush",
+      "art": 7
+    },
+    {
+      "title": "홍해를 건너다 — 앞은 바다, 뒤는 군대",
+      "description": "길이 없는 곳에서 길을 내시는 하나님. 이스라엘이 두고두고 노래한 구원의 원형.",
+      "href": "faith-post.html?id=red-sea",
+      "art": 7
+    },
+    {
+      "title": "시내산의 십계명 — 자유를 지키는 울타리",
+      "description": "십계명은 '하지 말라'의 목록이기 전에 '나는 너를 해방시킨 하나님'이라는 선언으로 시작한다.",
+      "href": "faith-post.html?id=sinai",
+      "art": 7
+    },
+    {
+      "title": "다윗과 골리앗 — 전쟁은 여호와께 속한 것",
+      "description": "약자가 강자를 이기는 통쾌한 이야기이기 전에, 누구를 바라보느냐에 관한 이야기.",
+      "href": "faith-post.html?id=david",
+      "art": 7
+    },
+    {
+      "title": "다니엘과 사자 굴 — 창문을 열고 하루 세 번",
+      "description": "사자 굴의 기적보다 먼저 봐야 할 것은 '전에 하던 대로'라는 한마디다.",
+      "href": "faith-post.html?id=daniel",
+      "art": 7
+    },
+    {
+      "title": "구유에 누인 아기 — 가장 낮은 곳으로 오신 왕",
+      "description": "황제의 명령으로 시작된 여행, 방이 없던 여관, 그리고 한밤의 목자들. 성탄의 첫 장면.",
+      "href": "faith-post.html?id=nativity",
+      "art": 7
+    },
+    {
+      "title": "요단강의 세례와 광야의 시험",
+      "description": "아무 일도 하시기 전에 들으신 '사랑하는 아들'이라는 음성. 그 정체성이 광야의 시험을 이기게 했다.",
+      "href": "faith-post.html?id=baptism",
+      "art": 7
+    },
+    {
+      "title": "산상수훈과 팔복 — 뒤집힌 행복의 목록",
+      "description": "가난한 자, 애통하는 자, 온유한 자가 복이 있다니. 하나님 나라의 행복은 세상의 행복과 거꾸로다.",
+      "href": "faith-post.html?id=beatitudes",
+      "art": 7
+    },
+    {
+      "title": "선한 사마리아인 — \"누가 나의 이웃입니까\"",
+      "description": "율법교사의 질문은 '누가 내 이웃인가'였고, 예수님의 질문은 '누가 이웃이 되었는가'였다.",
+      "href": "faith-post.html?id=samaritan",
+      "art": 7
+    },
+    {
+      "title": "오병이어 — 한 아이의 도시락으로 시작된 기적",
+      "description": "사복음서 모두에 기록된 유일한 기적. 계산하던 제자와 내어놓은 아이의 차이.",
+      "href": "faith-post.html?id=loaves",
+      "art": 7
+    },
+    {
+      "title": "탕자의 비유 — 멀리서 달려오는 아버지",
+      "description": "이 비유의 주인공은 집 나간 아들일까, 집에 있던 형일까, 아니면 기다린 아버지일까.",
+      "href": "faith-post.html?id=prodigal",
+      "art": 7
+    },
+    {
+      "title": "삭개오 — 뽕나무 위의 세리장을 부르신 이름",
+      "description": "모두가 손가락질하던 사람의 이름을 먼저 불러 주신 예수님. 회개는 그 부름에 대한 응답이었다.",
+      "href": "faith-post.html?id=zacchaeus",
+      "art": 7
+    },
+    {
+      "title": "최후의 만찬 — 떡과 잔, 그리고 대야와 수건",
+      "description": "유월절 식탁에서 세워진 새 언약. 그 밤 예수님은 제자들의 발을 씻기셨다.",
+      "href": "faith-post.html?id=last-supper",
+      "art": 7
+    },
+    {
+      "title": "십자가 — \"다 이루었다\"",
+      "description": "로마의 가장 잔인한 처형 도구가 사랑의 상징이 되기까지. 금요일 오후 세 시의 마지막 한마디.",
+      "href": "faith-post.html?id=cross",
+      "art": 7
+    },
+    {
+      "title": "빈 무덤 — 죽음 너머의 아침",
+      "description": "부활의 첫 증인은 무덤을 찾아간 여인들이었다. 기독교 신앙은 이 한 아침 위에 서 있다.",
+      "href": "faith-post.html?id=resurrection",
+      "art": 7
+    },
+    {
+      "title": "요나 1장 — 다시스로 가는 배",
+      "description": "동쪽 니느웨로 가라 하셨는데 서쪽 끝 다시스로 떠난 선지자. 폭풍 속에서 잠든 사람.",
+      "href": "faith-post.html?id=jonah-1",
+      "art": 7
+    },
+    {
+      "title": "요나 2장 — 물고기 뱃속의 기도",
+      "description": "가장 깊은 곳에서 드린 가장 정직한 기도. 사흘 밤낮의 어둠은 예수님의 부활을 가리키는 표적이 되었다.",
+      "href": "faith-post.html?id=jonah-2",
+      "art": 7
+    },
+    {
+      "title": "요나 3장 — 니느웨가 베옷을 입다",
+      "description": "다섯 단어짜리 설교에 온 성이 무너졌다. 왕부터 가축까지 금식한 도시, 그리고 뜻을 돌이키신 하나님.",
+      "href": "faith-post.html?id=jonah-3",
+      "art": 7
+    },
+    {
+      "title": "요나 4장 — 박넝쿨과 하나님의 질문",
+      "description": "도시가 구원받자 화를 낸 선지자. 요나서는 대답 없는 질문으로 끝난다. 그 대답은 독자의 몫이다.",
+      "href": "faith-post.html?id=jonah-4",
+      "art": 7
+    },
+    {
+      "title": "아보다 — 일과 예배는 한 단어였다",
+      "description": "주일의 예배와 월요일의 일은 정말 다른 것일까. 히브리어 한 단어가 주는 답.",
+      "href": "faith-post.html?id=avodah",
+      "art": 7
+    },
+    {
+      "title": "한 치도 예외 없는 — 월요일의 신앙",
+      "description": "\"그리스도께서 '내 것이다'라고 외치지 않는 영역은 한 치도 없다\" — 아브라함 카이퍼.",
+      "href": "faith-post.html?id=square-inch",
+      "art": 7
+    },
+    {
+      "title": "루터의 구두 수선공 — 소명과 그 함정",
+      "description": "\"구두 수선공도 사제와 똑같이 하나님 앞에 선다.\" 그러나 소명은 운명이 아니다.",
+      "href": "faith-post.html?id=vocation",
+      "art": 7
+    },
+    {
+      "title": "AI가 대신할 수 없는 일터의 영성",
+      "description": "기술은 바뀌어도 일터의 본질은 바뀌지 않는다. 머무름(abide)과 보냄(go).",
+      "href": "faith-post.html?id=ai-and-work",
+      "art": 7
+    }
+  ]
+}

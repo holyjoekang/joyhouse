@@ -13,6 +13,7 @@ const NAV = [
   ["vision.html", "비전"],
   ["ideas.html", "아이디어"],
   ["family.html", "가족"],
+  ["sitemap.html", "사이트맵"],
 ];
 
 const LINKS = {
@@ -100,7 +101,7 @@ function footer() {
       <li><a href="${LINKS.keep121}">Keep121</a></li></ul></div>
   </div>
   <div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
-    <span><a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div>
+    <span><a href="sitemap.html">사이트맵</a> · <a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div>
 </div></footer>
 <dialog class="lightbox" aria-label="작품 크게 보기"><button type="button" class="lightbox-close" aria-label="크게 보기 닫기">닫기</button><img alt=""><p></p></dialog>`);
 }
