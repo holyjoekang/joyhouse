@@ -45,6 +45,9 @@ async function boot() {
   const p = profiles[idea.theme] || profiles.A;
   const theme = data.themes[idea.theme];
   const canvasHref = `idea.html?id=${encodeURIComponent(idea.id)}`;
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
+  canonical.href = `https://holyjoekang.github.io/joyhouse/idea-service.html?id=${encodeURIComponent(idea.id)}`;
   document.title = `${idea.title} · 서비스 쇼룸 · Joyhouse`;
   document.querySelector('meta[name="description"]').content = idea.one;
   document.body.style.setProperty('--svc-accent', p.accent);

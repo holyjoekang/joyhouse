@@ -37,6 +37,7 @@ const family = isFamily();
 const boot = msg => { window.__joyBoot?.(msg); return new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); };
 await boot('집 도면을 펼치는 중');
 const house = await data('content/house.json');
+if (!house || !Array.isArray(house.rooms) || !Array.isArray(house.outdoor)) throw new Error('집 도면을 불러오지 못했습니다.');
 const clickables = [], tickers = [];
 const blocks = [];   // 본채·정원·가구가 들어오면 여기에 더해진다 (충돌 판정이 같은 배열을 본다)
 const site = buildSite(scene, renderer, house, { shadows: renderer.shadowMap.enabled, phone: engine.phone }, { blocks, clickables });
@@ -472,3 +473,4 @@ renderer.setAnimationLoop(() => {
   if (++frameNo === 1) requestAnimationFrame(afterFirstFrame);
 });
 window.__joyhouse = { walker, goRoom, get travelRing() { return travelRing; }, get building() { return building; }, hud, panel, menu, renderer, scene, camera, actionsFor, overlay, clickables };   // 점검용
+

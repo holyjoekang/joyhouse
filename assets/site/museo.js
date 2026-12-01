@@ -6,10 +6,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const KEY = "museo-pw";
 const store = {
-  get: () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch { return null; } },
-  set: (pw, keep) => { try { sessionStorage.setItem(KEY, pw); if (keep) localStorage.setItem(KEY, pw); } catch {} },
-  clear: () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {} },
+  clear: () => {
+    try { sessionStorage.removeItem(KEY); } catch {}
+    try { localStorage.removeItem(KEY); } catch {}
+  },
 };
+store.clear(); // Clear legacy saved passwords without reading them.
+store.clear(); // Clear legacy saved passwords without reading them.
 
 async function open(vault, pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -28,7 +31,7 @@ function lock(vault, msg = "") {
   <p class="muted">고객 자료가 있는 공간입니다. 암호를 입력하세요.</p>
   <label class="mv-sr" for="mv-pw">암호</label>
   <input id="mv-pw" type="password" autocomplete="current-password" placeholder="암호" required>
-  <label class="mv-keep"><input type="checkbox" id="mv-keep"> 이 기기에서 기억</label>
+  <p class="muted">암호는 이 사이트의 브라우저 저장소에 보관하지 않습니다. 새로 열면 다시 입력합니다.</p>
   <button class="btn btn-primary" type="submit">들어가기</button>
   <p class="mv-err" role="alert">${esc(msg)}</p>
 </form>`;
@@ -40,7 +43,7 @@ function lock(vault, msg = "") {
     form.querySelector("button").disabled = true;
     try {
       const data = await open(vault, pw);
-      store.set(pw, form.querySelector("#mv-keep").checked);
+      form.querySelector("#mv-pw").value = "";
       show(data);
     } catch {
       lock(vault, "암호가 맞지 않습니다.");
@@ -299,9 +302,10 @@ ${[company, conclusion, workshop, debate, ranking, growth, first, roadmap, voice
     root.innerHTML = `<p class="muted">자료를 불러오지 못했습니다.</p>`;
     return;
   }
-  const saved = store.get();
-  if (saved) {
-    try { return show(await open(vault, saved)); } catch { store.clear(); }
-  }
   lock(vault);
 })();
+
+
+// Relock pages restored from the back-forward cache.
+window.addEventListener("pagehide", () => { root.replaceChildren(); });
+window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });

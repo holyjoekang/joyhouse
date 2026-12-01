@@ -20,6 +20,7 @@
   #boot .bar i { display: block; height: 100%; width: 30%; background: #b08d57; border-radius: 4px; animation: boot 1.4s ease-in-out infinite; }
   #boot small { color: #5a6275; }
   @keyframes boot { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+  @media(prefers-reduced-motion:reduce){#boot{transition:none}#boot .bar i{animation:none;width:100%}}
   noscript { position: fixed; inset: 0; display: grid; place-items: center; font: 18px sans-serif; }
 </style>
 <script type="importmap">
@@ -33,6 +34,9 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js" crossorigin>
 <link rel="modulepreload" href="src/main.js">
+<link rel="canonical" href="https://holyjoekang.github.io/joyhouse/3d.html">
+<meta property="og:url" content="https://holyjoekang.github.io/joyhouse/3d.html">
+<meta property="og:type" content="website">
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="box">
@@ -48,16 +52,27 @@
     help.innerHTML = '<a href="3d.html?q=low" style="color:#14213d">가벼운 화질로 다시 열기</a> · <a href="index.html" style="color:#14213d">2D 홈페이지 보기</a>';
     boot.querySelector('.box').append(help);
   }, 20000);
+  window.__joyBootFail = function () {
+    clearTimeout(bootTimer);
+    var el = document.getElementById('boot');
+    if (!el) { el = document.createElement('div'); el.id = 'boot'; el.innerHTML = '<div class="box"></div>'; document.body.append(el); }
+    el.classList.remove('done'); el.setAttribute('role', 'alert');
+    el.querySelector('.box').innerHTML = '<b>3D 화면을 준비하지 못했습니다</b><p>연결 상태나 브라우저의 그래픽 지원을 확인한 뒤 다시 열어 주세요.</p><p><a href="3d.html?q=low">가벼운 화질로 다시 열기</a> · <a href="index.html">2D 홈페이지 보기</a></p>';
+  };
   window.__joyBoot = function (msg) {
     var el = document.getElementById('boot');
     if (!el) return;
     if (msg === null) { clearTimeout(bootTimer); el.classList.add('done'); setTimeout(function () { el.remove(); }, 700); return; }
-    document.getElementById('bootMsg').textContent = msg;
+    var text = document.getElementById('bootMsg'); if (text) text.textContent = msg;
   };
 </script>
 <a class="home-link" href="index.html">← 2D 홈</a>
 <canvas id="world" tabindex="0" aria-label="Joyhouse 3D 집. 끌어서 둘러보고, 바닥을 눌러 걷습니다."></canvas>
-<noscript>Joyhouse는 자바스크립트와 WebGL이 필요합니다.</noscript>
-<script type="module" src="src/main.js"></script>
+<script>document.getElementById('world').addEventListener('webglcontextlost', function (event) { event.preventDefault(); window.__joyBootFail?.(); });</script>
+<noscript><p>3D 투어에는 자바스크립트와 WebGL이 필요합니다. <a href="index.html">2D 홈페이지에서 둘러보기</a></p></noscript>
+<script type="module">
+import('./src/main.js').catch(error => { console.error('3D startup failed', error); window.__joyBootFail?.(); });
+</script>
 </body>
 </html>
+

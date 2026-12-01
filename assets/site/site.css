@@ -4,7 +4,7 @@
   --paper: #ffffff;
   --ink: #1b2233;
   --ink-2: #4a5263;
-  --muted: #7b8191;
+  --muted: #626b7d;
   --line: #e6e0d4;
   --navy: #14213d;
   --gold: #b08d57;
@@ -534,3 +534,20 @@ section.house { padding-top: 72px; }
 .faith-more h3 { font-size: 1.1rem; margin: .5em 0 .3em; }
 .faith-more p { font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
 .faith-more-go { display: inline-block; padding: 7px 18px; border-radius: 999px; background: var(--tc); color: #fff; font-size: .88rem; font-weight: 700; }
+
+/* Shared accessibility and recovery upgrade */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid #236aa4; outline-offset: 4px; }
+.site-header .nav a[aria-current="location"] { color: var(--navy); font-weight: 700; background: #efe9dd; }
+.site-header .menu-toggle { min-height: 44px; }
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; overflow: auto; }
+.lightbox:not([open]) { display: none; }
+.lightbox::backdrop { background: rgba(8, 12, 24, .92); }
+.lightbox img { object-fit: contain; max-height: calc(100dvh - 150px); }
+.lightbox-close { position: absolute; top: 16px; right: 20px; padding: 10px 20px; min-height: 44px; border: 1px solid #cfd5e2; border-radius: 8px; background: #fff; color: #14213d; cursor: pointer; font: 600 1rem var(--sans); }
+.hero-dots button.hero-playback { width: auto; height: auto; min-height: 36px; padding: 6px 12px; border-radius: 6px; background: #14213de6; color: #fff; font: 500 .875rem var(--sans); border: 1px solid #ffffff80; }
+.load-error { margin: 24px auto; max-width: 720px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 1rem/1.75 var(--sans); }
+.load-error p { margin-bottom: 16px; }
+.load-retry { padding: 10px 18px; min-height: 44px; border: 0; border-radius: 7px; background: var(--navy); color: white; font: 600 1rem var(--sans); cursor: pointer; margin-right: 20px; }
+[aria-busy="true"] > .load-error .load-retry { opacity: .6; pointer-events: none; }
+@media (max-width: 1080px) { .site-header .nav { max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

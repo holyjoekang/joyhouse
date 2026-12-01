@@ -21,14 +21,17 @@ function myId() {
 export function createPresence({ bounds, onPeer, onLeave, onStatus: report, onDirect = () => {} }) {
   const id = myId();
   const onStatus = s => { if (window.JH_DEBUG) console.info('[presence]', id, s); report(s); };
-  let client = null;
+  let client = null, pending = null, retry = null;
+  let enabled = false, generation = 0;
+  const knownPeers = new Set();
   const direct = createDirect(id, (who, packet) => new Promise((resolve, reject) => {
-    if (!client?.connected) return reject(Error('연결이 끊겼습니다. 다시 연결된 뒤 보내 주세요.'));
+    if (!enabled || !client?.connected) return reject(Error('연결이 끊겼습니다. 다시 연결된 뒤 보내 주세요.'));
     client.publish(`${TOPIC}/dm/${who}`, JSON.stringify(packet), { qos: 0, retain: false }, error => error ? reject(error) : resolve());
   }), onDirect);
 
   let got = 0;
   function onMessage(topic, buf) {
+    if (!enabled) return;
     if (window.JH_DEBUG && ++got % 5 === 1) console.info('[presence] recv', id, got, topic);
     if (buf.length > 9000) return;
     let m;
@@ -40,41 +43,80 @@ export function createPresence({ bounds, onPeer, onLeave, onStatus: report, onDi
     if (!who || who === id) return;
     const x = num(m.x, bounds.x0, bounds.x1), z = num(m.z, bounds.z1, bounds.z0);
     if (x == null || z == null) return;
+    knownPeers.add(who);
     direct.remember(who, m.k);
     try { onPeer({ id: who, label: clean(m.l, 12) || '방문러', x, z, yaw: num(m.y, -10, 10) ?? 0, say: clean(m.s, 40), sid: num(m.n, 0, 1e9) ?? 0 }); } catch (e) { if (window.JH_DEBUG) console.warn('[presence] peer', e); }
   }
 
-  async function connect() {
+  async function connect(token) {
     let mqtt;
-    try { mqtt = (await import(LIB)).default; } catch { onStatus('off'); return; }
+    try { mqtt = (await import(LIB)).default; }
+    catch { if (enabled && token === generation) onStatus('off'); return; }
+    if (!enabled || token !== generation) return;
     for (const url of BROKERS) {
-      client = await new Promise(res => {
+      if (!enabled || token !== generation) return;
+      const candidate = await new Promise(resolve => {
         const c = mqtt.connect(url, {
-          clientId: `jh_${id}_${Math.random().toString(36).slice(2, 6)}`, clean: true, keepalive: 60, connectTimeout: 6000, reconnectPeriod: 0,
+          clientId: `jh_${id}_${Math.random().toString(36).slice(2, 6)}`,
+          clean: true, keepalive: 60, connectTimeout: 6000, reconnectPeriod: 0,
           will: { topic: `${TOPIC}/bye`, payload: JSON.stringify({ i: id }), qos: 0, retain: false },
         });
-        const t = setTimeout(() => { c.end(true); res(null); }, 8000);
-        c.once('connect', () => { clearTimeout(t); res(c); });
-        c.once('error', () => { clearTimeout(t); c.end(true); res(null); });
+        let settled = false, timer;
+        const finish = ok => {
+          if (settled) return;
+          settled = true; clearTimeout(timer); pending = null;
+          if (!ok) c.end(true);
+          resolve(ok ? c : null);
+        };
+        pending = () => finish(false);
+        timer = setTimeout(() => finish(false), 8000);
+        c.once('connect', () => finish(true));
+        c.once('error', () => finish(false));
       });
-      if (client) break;
+      if (!enabled || token !== generation) { candidate?.end(true); return; }
+      if (candidate) { client = candidate; break; }
     }
-    if (!client) { onStatus('off'); setTimeout(connect, 30000); return; }
-    client.options.reconnectPeriod = 5000;   // 연결된 뒤에는 끊겨도 다시 붙는다
-    client.on('message', onMessage);
-    client.on('connect', () => { client.subscribe([`${TOPIC}/p`, `${TOPIC}/bye`, `${TOPIC}/dm/${id}`]); onStatus('on'); });
-    client.on('offline', () => onStatus('off'));
-    client.subscribe([`${TOPIC}/p`, `${TOPIC}/bye`, `${TOPIC}/dm/${id}`]);
-    onStatus('on');
+    if (!client) {
+      onStatus('off');
+      retry = setTimeout(() => { if (enabled && token === generation) connect(token); }, 30000);
+      return;
+    }
+    const live = client;
+    live.options.reconnectPeriod = 5000;
+    live.on('message', onMessage);
+    const subscribe = () => {
+      if (!enabled || token !== generation) return;
+      live.subscribe([`${TOPIC}/p`, `${TOPIC}/bye`, `${TOPIC}/dm/${id}`]);
+      onStatus('on');
+    };
+    live.on('connect', subscribe);
+    live.on('offline', () => { if (enabled && token === generation) onStatus('off'); });
+    subscribe();
+  }
+  function start() {
+    if (enabled) return;
+    enabled = true;
+    connect(++generation);
+  }
+  function stop() {
+    enabled = false; generation++;
+    clearTimeout(retry); retry = null;
+    pending?.(); pending = null;
+    if (client) {
+      try { if (client.connected) client.publish(`${TOPIC}/bye`, JSON.stringify({ i: id })); } catch {}
+      client.options.reconnectPeriod = 0;
+      client.removeAllListeners(); client.end(true); client = null;
+    }
+    for (const who of knownPeers) { direct.forget(who); onLeave(who); }
+    knownPeers.clear(); onStatus('off');
   }
 
   function send(s) {
-    if (!client?.connected) return;
+    if (!enabled || !client?.connected) return;
     client.publish(`${TOPIC}/p`, JSON.stringify({ v: 1, i: id, k: direct.publicKey, l: s.label, x: +s.x.toFixed(2), z: +s.z.toFixed(2), y: +s.yaw.toFixed(2), s: s.say || undefined, n: s.sid || undefined }));
   }
-  const bye = () => { try { client?.connected && client.publish(`${TOPIC}/bye`, JSON.stringify({ i: id })); } catch {} };
-  addEventListener('pagehide', bye);
-
-  setTimeout(connect, 3000);   // 첫 화면이 자리 잡은 뒤에 붙는다
-  return { id, send, sendDirect: direct.send, canChat: direct.available, get online() { return !!client?.connected; } };
+  addEventListener('pagehide', stop);
+  // Offline by default. Only the informed visitor choice calls start().
+  return { id, start, stop, send, sendDirect: direct.send, canChat: direct.available,
+    get enabled() { return enabled; }, get online() { return enabled && !!client?.connected; } };
 }

@@ -36,6 +36,11 @@ jobs:
             git commit -m "데이터 자동 갱신 $(date -u +%F)"
             git push
           fi
+      - name: 사이트 경로와 아이디어 연결 검증
+        run: |
+          python scripts/upgrade_site_discovery.py
+          python scripts/audit_site.py
+          python tests/check_idea_journeys.py
       # 배포마다 코드 폴더 이름을 바꿔 브라우저가 예전 모듈을 캐시에서 꺼내 쓰지 않게 한다
       - name: 캐시 무효화
         run: |
@@ -43,7 +48,7 @@ jobs:
           mv src "src-$V"
           sed -i "s#src/main.js#src-$V/main.js#" 3d.html
           grep -q "src-$V/main.js" 3d.html
-          sed -i -E "s#assets/site/(site|hella|museo|mentoring|meetings)\.(css|js)\"#assets/site/\1.\2?v=$V\"#" *.html
+          python scripts/version_site_assets.py --version "$V"
           grep -q "site.js?v=$V" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -58,3 +63,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+

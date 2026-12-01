@@ -173,7 +173,7 @@ function lockForm(v, msg = "") {
 <span class="eyebrow">${esc(root.dataset.eyebrow || "Private")}</span><h2>${esc(root.dataset.title || "비공개 기록")}</h2>
 <p class="muted">비공개 기록입니다. 암호를 입력하세요.</p>
 <input type="password" inputmode="numeric" autocomplete="current-password" placeholder="암호" aria-label="암호" required>
-<label class="mtg-keep"><input type="checkbox"> 이 기기에서 기억</label>
+<p class="muted">암호는 브라우저 저장소에 보관하지 않습니다. 새로 열면 다시 입력합니다.</p>
 <button class="btn btn-primary" type="submit">들어가기</button><p class="mtg-err" role="alert">${esc(msg)}</p></form>`;
   const f = root.querySelector("form"), pw = f.querySelector("input[type=password]");
   pw.focus();
@@ -182,8 +182,13 @@ function lockForm(v, msg = "") {
     f.querySelector("button").disabled = true;
     try {
       const d = await unlock(v, pw.value);
-      try { f.querySelector(".mtg-keep input").checked ? localStorage.setItem(KEEP, pw.value) : localStorage.removeItem(KEEP); } catch {}
+      pw.value = "";
       render(d);
+      const relock = document.createElement("button");
+      relock.className = "btn btn-ghost-dark";
+      relock.type = "button"; relock.textContent = "잠그기";
+      relock.addEventListener("click", () => location.reload());
+      root.prepend(relock);
     } catch { lockForm(v, "암호가 맞지 않습니다."); }
   });
 }
@@ -194,8 +199,14 @@ function lockForm(v, msg = "") {
   try { d = await fetch(src, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject()); }
   catch { root.innerHTML = `<p class="muted">기록을 불러오지 못했습니다.</p>`; return; }
   if (!root.dataset.vault) return render(d);
-  let saved = null;
-  try { saved = localStorage.getItem(KEEP); } catch {}
-  if (saved) { try { return render(await unlock(d, saved)); } catch { try { localStorage.removeItem(KEEP); } catch {} } }
+  try { localStorage.removeItem(KEEP); } catch {}
+  try { sessionStorage.removeItem(KEEP); } catch {}
   lockForm(d);
 })();
+
+
+// Relock private pages restored from the back-forward cache.
+if (root.dataset.vault) {
+  window.addEventListener("pagehide", () => { root.replaceChildren(); });
+  window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+}

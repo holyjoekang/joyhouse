@@ -1,5 +1,5 @@
 // 접속자의 동네 이름표("잠실러", "판교러")를 정한다.
-// 1) 이 기기에 저장된 이름표  2) IP 기준 도시(권한 요청 없음)  3) 사용자가 원하면 위치 허용 → 동 단위
+// 1) 이 기기에 저장된 이름표  2) 기본 방문러  3) 사용자가 원하면 위치 허용 → 동 단위
 // 좌표는 동 이름을 찾는 데만 쓰고 저장하지 않는다. 저장하는 것은 이름표 글자뿐이다.
 
 const KEY = 'joyhouse.hometown';
@@ -37,23 +37,6 @@ export function townOf(name) {
 const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const getJSON = (url, ms = 4000) => timeout(fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject(r.status))), ms);
 
-async function byIP() {
-  const tries = [
-    () => getJSON('https://ipwho.is/').then(j => j.success === false ? null : { city: j.city, region: j.region, cc: j.country_code }),
-    () => getJSON('https://ipapi.co/json/').then(j => ({ city: j.city, region: j.region, cc: j.country_code })),
-  ];
-  for (const t of tries) {
-    try {
-      const r = await t();
-      if (!r) continue;
-      if (r.cc && r.cc !== 'KR') return COUNTRY[r.cc] || '지구';
-      const name = ko(r.city) || ko(r.region);
-      if (name) return name;
-    } catch {}
-  }
-  return '';
-}
-
 // 위치 허용 → 동 이름 (OpenStreetMap Nominatim 역지오코딩, 한국어)
 export async function byPosition() {
   const pos = await new Promise((ok, no) => navigator.geolocation
@@ -72,10 +55,11 @@ export function setTown(town) {
   return t ? save({ town: t, label: `${t}러`, src: 'manual', t: Date.now() }) : null;
 }
 
-// 저장된 이름표가 있으면 그대로, 없으면 IP 기준. 실패하면 '방문러'
+// 저장된 이름표만 재사용하며, 처음 방문하면 위치 조회 없이 방문러로 시작한다.
 export async function hometown() {
   const saved = read();
   if (saved?.label) return saved;
-  const town = await byIP().catch(() => '');
-  return town ? save({ town, label: `${town}러`, src: 'ip', t: Date.now() }) : { town: '', label: '방문러', src: 'none' };
+  // Browsing does not trigger an external IP-location lookup.
+  return { town: '', label: '방문러', src: 'none' };
 }
+

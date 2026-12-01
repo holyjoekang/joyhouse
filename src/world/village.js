@@ -225,21 +225,21 @@ function lookFrom(seed) {
 }
 
 // 화면 아래 작은 띠: 내 이름표, 동네 맞추기, 이름 바꾸기
-function chip(onLocate, onRename, onToggle, onSay) {
+function chip(onLocate, onRename, onToggle, onSay, onPresence) {
   const css = document.createElement('style');
-  css.textContent = `#jh-me{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(20,33,61,.82);color:#fff;font:600 13px/1.2 ${FONT};box-shadow:0 4px 18px rgba(0,0,0,.2);backdrop-filter:blur(6px);max-width:calc(100vw - 24px)}
+  css.textContent = `#jh-me{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(20,33,61,.82);color:#fff;font:600 13px/1.2 ${FONT};box-shadow:0 4px 18px rgba(0,0,0,.2);backdrop-filter:blur(6px);max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:wrap;justify-content:center}
 #jh-me b{color:#ffe08a;white-space:nowrap}#jh-me span{opacity:.75;font-weight:500;white-space:nowrap}
 #jh-me button{font:inherit;font-size:12px;border:0;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}#jh-me button:hover{background:rgba(255,255,255,.26)}
 @media (max-width:520px){#jh-me span{display:none}#jh-me{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:12px;transform:none}}`;
   document.head.append(css);
   const el = document.createElement('div'); el.id = 'jh-me'; el.setAttribute('role', 'status');
-  el.innerHTML = `<span>🙂 나는</span><b>…</b><span class="n"></span><button type="button" data-a="loc" title="위치를 허용하면 동 이름으로 바꿉니다">📍 동네 맞추기</button><button type="button" data-a="say" title="한마디 하기">💬</button><button type="button" data-a="name" title="동네 이름 바꾸기">✏️</button><button type="button" data-a="hide" title="내 캐릭터 숨기기/보이기">👤</button>`;
+  el.innerHTML = `<span>🙂 나는</span><b>…</b><span class="n"></span><button type="button" data-a="presence">함께 보기</button><button type="button" data-a="loc" title="위치를 허용하면 동 이름으로 바꿉니다">📍 동네 맞추기</button><button type="button" data-a="say" title="한마디 하기">💬</button><button type="button" data-a="name" title="동네 이름 바꾸기">✏️</button><button type="button" data-a="hide" title="내 화면에서 캐릭터 숨기기/보이기 (공유 중지는 함께 보기 끄기)">👤</button>`;
   document.body.append(el);
   el.addEventListener('click', e => {
     const a = e.target.closest('button')?.dataset.a;
-    if (a === 'loc') onLocate(); else if (a === 'name') onRename(); else if (a === 'hide') onToggle(); else if (a === 'say') onSay();
+    if (a === 'presence') onPresence(); else if (a === 'loc') onLocate(); else if (a === 'name') onRename(); else if (a === 'hide') onToggle(); else if (a === 'say') onSay();
   });
-  return { set(label, count, online, live) { el.querySelector('b').textContent = label; el.querySelector('.n').textContent = online ? `· 지금 ${live}명 접속 · 주민 ${count}명` : `· 주민 ${count}명과 함께`; } };
+  return { set(label, count, online, live, sharing) { el.querySelector('[data-a=presence]').textContent = sharing ? '함께 보기 끄기' : '함께 보기'; el.querySelector('[data-a=presence]').setAttribute('aria-pressed', String(!!sharing)); el.querySelector('b').textContent = label; el.querySelector('.n').textContent = online ? `· 지금 ${live}명 접속 · 주민 ${count}명` : `· 주민 ${count}명과 함께`; } };
 }
 
 export function createVillage(scene, { ground, collider, camera, walker, data, renderer }) {
@@ -253,7 +253,7 @@ export function createVillage(scene, { ground, collider, camera, walker, data, r
   const peers = new Map();           // 실시간 접속자: id → 캐릭터
   let online = false, said = { text: '', sid: 0, until: 0 }, sentAt = 0, lastSent = null, force = true;
   const spread = { f: Math.random() * 1.6, s: (Math.random() - 0.5) * 2.4 };   // 접속자들이 같은 자리에 겹치지 않게
-  const refresh = () => ui?.set(home?.label || '…', people.length, online, peers.size + 1);
+  const refresh = () => ui?.set(home?.label || '…', people.length, online, peers.size + 1, presence.enabled);
   const rand = (a, b) => a + Math.random() * (b - a);
   const place = c => { const p = collider.resolve({ x: rand(area.x0, area.x1), z: rand(area.z0, area.z1) }); c.tx = p.x; c.tz = p.z; };
 
@@ -331,8 +331,19 @@ export function createVillage(scene, { ground, collider, camera, walker, data, r
     },
   });
 
+  const shareDialog = document.createElement('dialog');
+  shareDialog.id = 'jh-presence-choice';
+  shareDialog.setAttribute('aria-labelledby', 'jh-presence-title');
+  shareDialog.style.cssText = 'width:min(430px,calc(100vw - 32px));box-sizing:border-box;padding:24px;border:1px solid #bba376;border-radius:16px;background:#faf7f0;color:#23313b;font:16px/1.7 system-ui';
+  shareDialog.innerHTML = `<h2 id="jh-presence-title">다른 방문자와 함께 보기</h2><p>켜면 현재 이름표와 3D 공간 속 위치, 공개 한마디가 외부 공개 연결 서비스(EMQX 또는 HiveMQ)를 통해 다른 방문자에게 전송됩니다. 실제 GPS 좌표는 공유하지 않습니다.</p><p>이름표에는 실명·연락처 등 개인정보를 쓰지 마세요. 언제든 <b>함께 보기 끄기</b>로 전송을 중지할 수 있습니다. 혼자 보기에서도 모든 공간과 안내 캐릭터를 이용할 수 있습니다.</p><form method="dialog" style="display:flex;gap:12px;flex-wrap:wrap"><button value="cancel" style="font:inherit;padding:10px">혼자 둘러보기</button><button value="share" style="font:inherit;padding:10px">공유하고 함께 보기</button></form>`;
+  document.body.append(shareDialog);
+  for (const type of ['keydown','keyup','pointerdown','pointerup','click','wheel']) shareDialog.addEventListener(type, event => event.stopPropagation());
+  shareDialog.addEventListener('close', () => {
+    if (shareDialog.returnValue === 'share') { presence.start(); refresh(); }
+  });
   ui = chip(
     async () => {
+      if (!confirm('현재 위치 좌표를 OpenStreetMap Nominatim에 보내 동네 이름을 찾습니다. 좌표는 저장하지 않습니다. 계속할까요?')) return;
       me?.say('동네를 찾는 중…', 3);
       try { spawnMe(await byPosition()); }
       catch { me?.say('위치를 못 찾았어요. ✏️로 직접 적어 주세요', 4); }
@@ -346,6 +357,11 @@ export function createVillage(scene, { ground, collider, camera, walker, data, r
       const t = prompt('한마디 (40자까지, 접속한 모두에게 보입니다)', '');
       const s = String(t || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
       if (s) speak(s, 5);
+    },
+    () => {
+      if (presence.enabled) { presence.stop(); refresh(); return; }
+      walker.keys.clear(); walker.goal.x = walker.view.x; walker.goal.z = walker.view.z;
+      shareDialog.returnValue = 'cancel'; shareDialog.showModal();
     },
   );
   Promise.all([hometown(), warm]).then(([h]) => spawnMe(h));
@@ -442,3 +458,4 @@ export function createVillage(scene, { ground, collider, camera, walker, data, r
     get targets() { return [...people, ...peers.values()].filter(c => c.group.visible && Math.hypot(camera.position.x - c.x, camera.position.z - c.z) < 25).map(c => c.rig); },
   };
 }
+

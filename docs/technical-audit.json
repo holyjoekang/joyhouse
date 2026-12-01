@@ -1,0 +1,17 @@
+{
+  "scope": {
+    "source_files": 118,
+    "html_pages": 31,
+    "inventory_files": 504,
+    "references_checked": 378,
+    "references_skipped": 238
+  },
+  "missing_local_targets": [],
+  "metadata_gaps": [],
+  "duplicate_html_ids": [],
+  "limits": [
+    "External URL availability not requested.",
+    "Dynamic template strings, runtime DOM, keyboard interaction and query-specific content require browser checks.",
+    "Metadata warnings are not search-indexing guarantees."
+  ]
+}

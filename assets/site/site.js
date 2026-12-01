@@ -33,24 +33,49 @@ const MARK = `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cache = {};
 // content/*.json 은 자주 바뀌므로 매번 서버에 재확인한다(바뀌지 않았으면 304라 가볍다)
-const json = path => (cache[path] ||= fetch(path, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error(path))));
+const json = path => (cache[path] ||= (async () => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(path, { cache: "no-cache", signal: controller.signal });
+    if (!response.ok) throw new Error(`Unable to load ${path}: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    delete cache[path]; // A failed request must not poison the retry.
+    throw error;
+  } finally { clearTimeout(timeout); }
+})());
 const here = (location.pathname.split("/").pop() || "index.html");
 
+function setCanonical(path) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.append(link); }
+  link.href = new URL(path, "https://holyjoekang.github.io/joyhouse/").href;
+}
+
 function header() {
+  const parent = {"idea.html":"ideas.html", "idea-service.html":"ideas.html", "faith-post.html":"faith.html", "faith-series.html":"faith.html", "mentoring.html":"studio.html", "committee.html":"studio.html", "consulting-hella.html":"studio.html", "consulting-museo.html":"studio.html", "china-bukjunghoe.html":"china.html"}[here];
   const nav = NAV.map(([href, label]) =>
-    `<a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a>`).join("");
+    `<a href="${href}"${href === here ? ' aria-current="page"' : href === parent ? ' aria-current="location"' : ""}>${label}</a>`).join("");
   document.body.insertAdjacentHTML("afterbegin", `
 <a class="skip" href="#main">본문으로</a>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Toripapa-house</small></span></a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
-  <nav class="nav" id="nav">${nav}<a class="btn-3d" href="3d.html">3D 투어</a></nav>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
+  <nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="btn-3d" href="3d.html">3D 투어</a></nav>
 </div></header>`);
   const btn = document.querySelector(".menu-toggle"), navEl = document.getElementById("nav");
-  btn.addEventListener("click", () => {
-    const open = navEl.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open);
+  const setOpen = open => {
+    navEl.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+  navEl.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navEl.classList.contains("open")) { setOpen(false); btn.focus(); }
   });
+  document.addEventListener("click", e => { if (!e.target.closest(".site-header")) setOpen(false); });
+  document.addEventListener("focusin", e => { if (!e.target.closest(".site-header")) setOpen(false); });
 }
 
 function footer() {
@@ -75,34 +100,48 @@ function footer() {
       <li><a href="${LINKS.keep121}">Keep121</a></li></ul></div>
   </div>
   <div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
-    <a href="credits.html">사진·그림 출처</a></div>
+    <span><a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div>
 </div></footer>
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="크게 보기"><img alt=""><p></p></div>`);
+<dialog class="lightbox" aria-label="작품 크게 보기"><button type="button" class="lightbox-close" aria-label="크게 보기 닫기">닫기</button><img alt=""><p></p></dialog>`);
 }
 
 /* ── 히어로 슬라이드 ── */
 function heroSlides() {
   const box = document.querySelector(".hero-slides");
   if (!box) return;
-  const imgs = [...box.querySelectorAll("img")], credit = document.querySelector(".hero .photo-credit");
-  const dots = document.querySelector(".hero-dots");
-  let i = 0, timer;
+  const imgs = [...box.querySelectorAll("img")];
+  if (!imgs.length) return;
+  const credit = document.querySelector(".hero .photo-credit"), dots = document.querySelector(".hero-dots");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let i = 0, timer, playing = !reduced.matches;
+  const buttons = [];
   const show = n => {
-    imgs[i].classList.remove("on"); dots?.children[i]?.classList.remove("on");
     i = (n + imgs.length) % imgs.length;
-    imgs[i].classList.add("on"); dots?.children[i]?.classList.add("on");
-    if (credit) creditFor(imgs[i]).then(t => credit.innerHTML = t);
+    imgs.forEach((img, k) => { img.classList.toggle("on", k === i); img.setAttribute("aria-hidden", String(k !== i)); });
+    buttons.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
+    const currentImage = imgs[i];
+    if (credit) creditFor(currentImage).then(t => { if (currentImage.classList.contains("on")) credit.innerHTML = t; });
   };
-  if (dots) imgs.forEach((_, n) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", `사진 ${n + 1}`);
-    b.addEventListener("click", () => { show(n); clearInterval(timer); });
-    dots.append(b);
-  });
-  imgs[0].classList.add("on"); dots?.children[0]?.classList.add("on");
-  if (credit) creditFor(imgs[0]).then(t => credit.innerHTML = t);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && imgs.length > 1)
-    timer = setInterval(() => show(i + 1), 6500);
+  const pause = document.createElement("button");
+  pause.type = "button"; pause.className = "hero-playback";
+  const sync = () => {
+    clearInterval(timer);
+    pause.textContent = playing ? "슬라이드 멈춤" : "슬라이드 재생";
+    pause.setAttribute("aria-label", playing ? "배경 사진 자동 전환 멈춤" : "배경 사진 자동 전환 재생");
+    if (playing && !document.hidden && imgs.length > 1) timer = setInterval(() => show(i + 1), 6500);
+  };
+  if (dots) {
+    imgs.forEach((_, n) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.setAttribute("aria-label", `사진 ${n + 1} / ${imgs.length}`);
+      b.addEventListener("click", () => { playing = false; show(n); sync(); });
+      dots.append(b); buttons.push(b);
+    });
+    if (imgs.length > 1) { dots.append(pause); pause.addEventListener("click", () => { playing = !playing; sync(); }); }
+  }
+  show(0); sync();
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", () => { if (reduced.matches) { playing = false; sync(); } });
 }
 
 async function creditFor(img) {
@@ -158,6 +197,7 @@ R.idea = async el => {
     return;
   }
   const it = ideas[k], th = themes[it.theme];
+  setCanonical(`idea.html?id=${encodeURIComponent(it.id)}`);
   const same = ideas.filter(i => i.theme === it.theme), s = same.indexOf(it);
   const prev = same[(s - 1 + same.length) % same.length], next = same[(s + 1) % same.length];
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
@@ -310,6 +350,7 @@ R.faithSeries = async el => {
   const sid = new URLSearchParams(location.search).get("s");
   const se = series.find(x => x.id === sid) || series.find(x => x.featured);
   const list = posts.filter(p => p.series === se.id);
+  setCanonical(`faith-series.html?s=${encodeURIComponent(se.id)}`);
   document.title = `${se.name} — 신앙 · Joyhouse`;
   const hero = document.querySelector(".page-hero");
   hero.style.backgroundImage = `url('${photo(se.img)}')`;
@@ -332,6 +373,7 @@ R.faithPost = async el => {
   const { series, posts } = await json("content/faith.json");
   const id = new URLSearchParams(location.search).get("id");
   const p = posts.find(x => x.id === id) || posts[0], se = series.find(x => x.id === p.series);
+  setCanonical(`faith-post.html?id=${encodeURIComponent(p.id)}`);
   const same = posts.filter(x => x.series === p.series), s = same.indexOf(p);
   const prev = same[(s - 1 + same.length) % same.length], next = same[(s + 1) % same.length];
   document.title = `${p.title} — 신앙 · Joyhouse`;
@@ -569,15 +611,25 @@ R.credits = async el => {
 
 function lightbox() {
   const box = document.querySelector(".lightbox");
+  if (!box) return;
+  let opener, previousOverflow;
+  const close = () => { if (box.open) box.close(); };
+  box.querySelector(".lightbox-close").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  box.addEventListener("close", () => {
+    box.classList.remove("on"); document.body.style.overflow = previousOverflow || "";
+    if (opener?.isConnected) opener.focus();
+  });
   document.addEventListener("click", e => {
     const art = e.target.closest(".art");
-    if (art) {
-      box.querySelector("img").src = art.dataset.full;
-      box.querySelector("p").textContent = art.dataset.cap;
-      box.classList.add("on");
-    } else if (e.target.closest(".lightbox")) box.classList.remove("on");
+    if (!art || !art.dataset.full) return;
+    opener = art; previousOverflow = document.body.style.overflow;
+    box.querySelector("img").src = art.dataset.full;
+    box.querySelector("img").alt = art.dataset.cap || art.querySelector("img")?.alt || "작품";
+    box.querySelector("p").textContent = art.dataset.cap || "";
+    box.showModal(); box.classList.add("on"); document.body.style.overflow = "hidden";
+    box.querySelector(".lightbox-close").focus();
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("on"); });
 }
 
 function houseMap() {
@@ -594,7 +646,7 @@ function houseMap() {
 
 function reveal() {
   const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) return els.forEach(e => e.classList.add("in"));
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return els.forEach(e => e.classList.add("in"));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
@@ -649,5 +701,18 @@ R.keepmentor = async el => {
   <span class="card-kicker">${esc(s.when)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}</ol>`;
 };
 
-document.querySelectorAll("[data-render]").forEach(el =>
-  R[el.dataset.render](el).catch(err => { console.error(err); el.innerHTML = '<p class="muted">자료를 불러오지 못했습니다.</p>'; }));
+// Isolate failures so one unavailable source never stops the other sections.
+async function renderSection(el) {
+  el.setAttribute("aria-busy", "true");
+  try {
+    const renderer = R[el.dataset.render];
+    if (typeof renderer !== "function") throw new Error(`Unknown renderer: ${el.dataset.render}`);
+    await renderer(el);
+    reveal();
+  } catch (error) {
+    console.error(error);
+    el.innerHTML = '<div class="load-error" role="status"><p>자료를 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.</p><button type="button" class="load-retry">다시 불러오기</button><a href="index.html">홈으로</a></div>';
+    el.querySelector(".load-retry").addEventListener("click", () => renderSection(el));
+  } finally { el.setAttribute("aria-busy", "false"); }
+}
+document.querySelectorAll("[data-render]").forEach(renderSection);
