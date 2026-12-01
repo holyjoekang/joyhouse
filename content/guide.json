@@ -9,16 +9,16 @@
       "image": "assets/photos/coworking.webp",
       "links": [
         {
-          "href": "gallery.html#career",
-          "label": "커리어"
+          "href": "projects.html",
+          "label": "대표 사업"
         },
         {
-          "href": "mentoring.html",
-          "label": "멘토링"
+          "href": "casebook.html",
+          "label": "실행 예시"
         },
         {
-          "href": "ideas.html",
-          "label": "사업 아이디어"
+          "href": "validation.html",
+          "label": "검증 대장"
         }
       ]
     },
@@ -64,6 +64,30 @@
     }
   ],
   "entries": [
+    [
+      "projects.html",
+      "대표 사업 포트폴리오",
+      "work",
+      "사업 제안",
+      "Keep50+·Keep121·이음브릿지의 대상 고객, 제공 범위와 파일럿 설계를 비교합니다.",
+      "대표 사업 협업 파일럿 제안"
+    ],
+    [
+      "casebook.html",
+      "실행 예시와 실무 템플릿",
+      "work",
+      "설계 예시",
+      "고객 발굴, 경력 전환, 단체 이동 안전의 실행 흐름과 결과물 예시. 실제 고객 성과와 구분합니다.",
+      "사례 템플릿 인터뷰 실행"
+    ],
+    [
+      "validation.html",
+      "아이디어 검증 대장",
+      "work",
+      "검증 계획",
+      "36개 아이디어의 가설·실험·필요 증거를 검토하고 이 브라우저에 실행 메모를 남깁니다.",
+      "검증 실험 증거 가설 대장"
+    ],
     [
       "gallery.html",
       "커리어와 갤러리",

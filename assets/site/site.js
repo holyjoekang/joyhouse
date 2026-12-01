@@ -213,7 +213,7 @@ R.idea = async el => {
     <h1>${esc(it.title)}</h1>
     <p>${esc(it.one)}</p>
     <div class="idea-tags"><span>${esc(it.stage)}</span><span>초기자본 ${esc(it.capital)}</span><span>목표 ${esc(it.goal)}</span>${it.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>${it.page ? `
-    <div class="hero-cta"><a class="btn btn-primary" href="${esc(it.page.href)}">${esc(it.page.label)}</a></div>` : ""}`;
+    <div class="hero-cta"><a class="btn btn-primary" href="${esc(it.page.href)}">${esc(it.page.label)}</a><a class="btn btn-line" href="validation.html?id=${encodeURIComponent(it.id)}">이 아이디어 검증하기</a></div>` : ""}`;
   creditFor({ getAttribute: () => photo(it.img.hero) }).then(t => { hero.querySelector(".photo-credit").innerHTML = t; });
   el.style.setProperty("--tc", th.color);
   el.innerHTML = `
