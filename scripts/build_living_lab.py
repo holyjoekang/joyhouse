@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 import re
+import site_chrome
 from courtyard_home import garden_hero, home_footer, home_header, identity_strip, menu_groups
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
@@ -98,19 +99,7 @@ def generate_navigation(registry):
  s=s.replace('<nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="btn-3d"', '<nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="nav-search" href="search.html" aria-label="Joyhouse 통합 검색">검색</a><a class="btn-3d"')
  footer='''function footer() {
  document.body.insertAdjacentHTML("beforeend", \x60
-<footer class="site-footer"><div class="wrap"><div class="cols">
-<div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>토리아빠의 집</small></span></a>
-<p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지.<br>배움 · 채움 · 나눔</p>
-<p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
-<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="about.html">소개</a></li><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
-<li><a href="work.html">작업실</a></li><li><a href="faith.html">신앙·가족</a></li><li><a href="lab.html">AI 실험실</a></li></ul></div>
-<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="contact.html">연락·협업 제안</a></li><li><a href="about.html#english">English introduction</a></li>
-<li><a href="vision.html">다음 30년 비전</a></li><li><a href="gallery.html#career">커리어 일곱 장면</a></li></ul></div>
-<div><h2 class="footer-h">다른 길로</h2><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
-<li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
-<li><a href="https://github.com/holyjoekang/joyhouse" target="_blank" rel="noopener noreferrer">공개 소스 ↗</a></li></ul></div></div>
-<div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
-<span><a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div></div></footer>
+'''+site_chrome.footer_html()+'''
 <dialog class="lightbox" aria-label="작품 크게 보기"><button type="button" class="lightbox-close" aria-label="크게 보기 닫기">닫기</button><img alt=""><p></p></dialog>\x60);
 }
 '''
@@ -259,6 +248,7 @@ def main():
  generate_pages(data,registry); generate_navigation(registry); generate_downloads(data)
  update_discovery(registry); update_making()
  build_idea_search_index()
+ site_chrome.apply()  # one footer and font set on every page
  print(f"Built {len(PAGES)} pages, shared navigation, {len(data['lessons'])} lessons and discovery data.")
 if __name__=="__main__": main()
 

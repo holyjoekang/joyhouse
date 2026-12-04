@@ -42,10 +42,10 @@ async function home() {
   // Personal numbers and lists come from the daily-synced data; a missing file only hides its section.
   const optional = path => getJSON(path).catch(() => null);
   root.innerHTML = frontPage(data, roomCard, {registry});
-  const [timeline, cities, books, posts] = await Promise.all(["data/timeline.json","data/cities.json","data/books_top20.json","data/blog_latest.json"].map(optional));
-  if (timeline || cities || books || posts) {
+  const [timeline, cities, books] = await Promise.all(["data/timeline.json","data/cities.json","data/books_top20.json"].map(optional));
+  if (timeline || cities || books) {
     const y = scrollY;
-    root.innerHTML = frontPage(data, roomCard, {registry, timeline, cities, books, posts});
+    root.innerHTML = frontPage(data, roomCard, {registry, timeline, cities, books});
     scrollTo(0, y);
   }
 }

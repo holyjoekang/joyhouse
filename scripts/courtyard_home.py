@@ -98,5 +98,5 @@ def garden_hero(stops,registry,data):
 
 
 def home_footer():
-    return '''<footer class="garden-footer"><div><a class="brand" href="index.html">Joyhouse</a><p>토리아빠(<span lang="en">Joe Kang</span>)의 개인 홈페이지 · <a href="https://blog.naver.com/joekang" rel="noopener">네이버 블로그 ↗</a> · <a href="https://github.com/holyjoekang/joyhouse" rel="noopener">공개 소스 ↗</a></p></div>
-<nav aria-label="추가 안내"><a href="about.html">소개</a><a href="contact.html">연락·협업</a><a href="updates.html">변경 기록</a><a href="sitemap.html">사이트맵</a><a href="credits.html">사진·그림 출처</a><a href="3d.html">기존 3D 투어</a></nav></footer>'''
+    import site_chrome  # the same footer as every other page
+    return site_chrome.footer_html()
