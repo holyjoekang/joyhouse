@@ -5,7 +5,8 @@ export const houses = [
   {id:"work",name:"작업실",href:"work.html",x:3.6,z:-2.25,w:3.25,d:2.2,roof:"#59726d",accent:"#446e68"},
   {id:"library",name:"서재",href:"library.html",x:-4.4,z:2.05,w:2.65,d:1.8,roof:"#655e62",accent:"#a17549"}
 ];
-export const spawn = {x:0.35,z:1.07};
+export const spawn = {x:0.35,z:2.45};
+export const dogScale = 2.45;
 
 function tint(hex, k) {
   const n=parseInt(hex.slice(1),16);
@@ -107,13 +108,38 @@ export function makeGarden(){
   return b.faces;
 }
 
-export function makeTori(){
-  const {faces,block,crown}=builder();
-  block(0,.14,0,.38,.30,.52,"#f4e7c8");
-  for(const x of [-.135,.135])for(const z of [-.16,.16])block(x,.04,z,.108,.16,.12,"#caa276");
-  crown(0,.34,.21,.24,.42,"#e8bf89");crown(-.21,.31,.22,.11,.31,"#b88961");crown(.21,.31,.22,.11,.31,"#b88961");
-  block(0,.43,.41,.18,.13,.11,"#e6c59d");block(0,.52,.47,.09,.065,.05,"#41473f");
-  for(const x of [-.112,.112])block(x,.58,.387,.04,.053,.035,"#38443b");
-  crown(0,.37,-.23,.12,.22,"#f2dfb3");block(0,.37,.14,.4,.065,.14,"#bd5d3f");
-  return faces;
+export function makeTori() {
+  const b = builder();
+  const {crown, block, face} = b;
+  const fur = "#d89953", cream = "#f0c488", dark = "#342820";
+  // Mark rigid parts so the live figure can wag and trot; the poster uses the resting pose.
+  crown(0,.16,-.06,.225,.39,fur);
+  crown(0,.19,.09,.218,.37,cream,.3);
+  for (const [side,x] of [["L",-.14],["R",.14]]) {
+    for (const [end,z] of [["back",-.17],["front",.16]]) {
+      b.setZone(end+side);
+      block(x,.075,z,.092,.18,.104,fur);
+      crown(x,.018,z+.016,.084,.135,cream);
+    }
+  }
+  b.setZone("tail");
+  crown(0,.36,-.257,.080,.16,fur);
+  crown(0,.458,-.294,.105,.16,cream,.4);
+  b.setZone("");
+  crown(0,.38,.20,.24,.40,cream,.1);
+  for (const x of [-.19,.19]) {
+    crown(x,.33,.195,.103,.286,"#b87742");
+    crown(x,.32,.22,.093,.14,"#c98b50",.2);
+  }
+  crown(0,.63,.20,.187,.17,"#edbc79");
+  crown(0,.45,.386,.129,.159,"#f5d29e",.1);
+  block(0,.545,.496,.084,.056,.047,dark);
+  for (const x of [-.102,.102]) {
+    block(x,.588,.377,.049,.055,.043,dark);
+    block(x+.009,.622,.401,.013,.013,.009,"#fff7e6");
+  }
+  block(0,.466,.434,.051,.046,.026,"#d78179");
+  block(0,.389,.103,.429,.09,.117,"#178879");
+  face([[-.128,.411,.291],[.138,.411,.291],[.022,.226,.318]],"#078d85");
+  return b.faces;
 }

@@ -1,0 +1,16 @@
+.site-header .nav-group{position:relative;margin:0;padding:0;border:0;background:none}
+.site-header .nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 11px;border-radius:5px;font:600 .9rem/1.4 var(--sans);color:#263f37;list-style:none;cursor:pointer}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nav-group[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.site-header .nav-group[open]>summary,.site-header .nav-group summary:hover,.site-header .current-group>summary{background:#e2ebe1;color:#145442}
+.site-header .nav-group summary:focus-visible{outline:3px solid #ac5726;outline-offset:1px}
+.nav-children{position:absolute;top:100%;left:0;z-index:2;min-width:190px;padding:6px;background:#fffef6;border:1px solid #c8d4c8;border-radius:10px;box-shadow:0 9px 24px #1b37241e}
+.site-header .nav-children a{display:flex;align-items:center;white-space:nowrap;min-height:44px;padding:8px 12px;border-radius:5px;font-size:.9rem;color:#204438;text-decoration:none}
+.site-header .nav-children a:hover,.site-header .nav-children a:focus-visible{background:#e8ede2}
+@media(max-width:1080px){
+.site-header .nav.open{display:flex;flex-direction:column;align-items:stretch;max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain}
+.site-header .nav-group{width:100%}.site-header .nav-group summary{font-size:1rem;padding:10px 14px}
+.site-header .nav-children{position:static;min-width:0;box-shadow:none;border:0;border-left:2px solid #a5bfaa;border-radius:0;margin:0 0 7px 17px;padding:0 6px;background:transparent}
+}
+@media(min-width:901px) and (max-width:1080px){body[data-lab-page=home] .menu-toggle{display:block}body[data-lab-page=home] .nav{display:none;position:absolute;top:74px;left:0;right:0;background:#f7f5ef;padding:10px 18px}body[data-lab-page=home] .nav.open{display:flex}}

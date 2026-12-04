@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 module = (ROOT / "assets/site/garden-model.js").as_uri()
-code = f'import {{view,houses,spawn,makeGarden,makeTori}} from {json.dumps(module)};console.log(JSON.stringify({{view,houses,spawn,world:makeGarden(),dog:makeTori()}}));'
+code = f'import {{view,houses,spawn,dogScale,makeGarden,makeTori}} from {json.dumps(module)};console.log(JSON.stringify({{view,houses,spawn,dogScale,world:makeGarden(),dog:makeTori()}}));'
 world = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", code], encoding="utf-8"))
 view = world["view"]
 width, height = 1458, 900
@@ -45,7 +45,8 @@ def triangle(a,b,c,color):
     buffer[y:yy+1,x:xx+1][mask]=color
 for face in world["dog"]:
     for pt in face["points"]:
-        pt[0]+=world["spawn"]["x"];pt[2]+=world["spawn"]["z"];pt[1]+=.09
+        pt[:] = [v * world["dogScale"] for v in pt]
+        pt[0]+=world["spawn"]["x"];pt[2]+=world["spawn"]["z"];pt[1]+=.08
 for face in [*world["world"],*world["dog"]]:
     pts=project(face["points"])
     for i in range(1,len(pts)-1):

@@ -16,3 +16,14 @@ body[data-lab-page=home] .site-header .brand{display:block;line-height:1}.garden
 @media(max-width:900px){.garden-cover{grid-template-columns:1fr;gap:18px}.garden-copy{max-width:660px}.garden-cover h1{font-size:2.5rem;margin:8px 0}.garden-cover h1 br{display:none}.garden-cover h1 br:after{content:" "}.garden-copy>p{margin:8px 0}.garden-stage{max-height:none}.garden-author,.garden-copy>p{font-size:.96rem}}
 @media(max-width:560px){.garden-cover{padding:18px 0 24px;gap:14px}.garden-cover h1{font-size:2.22rem}.garden-copy>p{line-height:1.65}.garden-pin{padding:5px 7px;font-size:.72rem}.garden-pin:before{content:"";position:absolute;inset:-9px -3px}.garden-controls{padding:10px;gap:10px;align-items:flex-start}.garden-controls button{padding:8px 10px;font-size:.8rem}.garden-controls p,.garden-controls [role=status]{font-size:.73rem}.garden-frame{margin-inline:-4px}.garden-shortcuts a{font-size:.8rem}}
 @media print{.garden-controls,.garden-stage canvas{display:none}.garden-poster{visibility:visible!important}}
+
+.garden-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.garden-controls{align-items:flex-start;flex-direction:column;gap:7px}
+.garden-actions button,.garden-actions a{border-radius:22px;padding:9px 16px;line-height:1.35}
+.garden-actions #garden-start{background:#fffdf4;color:#345445;border:1px solid #94a897}
+.garden-actions #garden-enter{display:inline-flex;align-items:center;min-height:44px;background:#855027;color:white;font-weight:700;font-size:.9rem;text-decoration:none}
+.garden-pin[aria-current="true"]{background:#255543;color:#fff!important}
+.garden-frame{border-radius:16px;box-shadow:0 10px 28px #45573a12}
+.garden-controls{background:#f7f6e9}.garden-controls [role=status]{font-size:.85rem}
+@media(max-width:900px){.garden-cover{padding-top:18px}.garden-cover h1{margin:4px 0}.garden-copy>p{max-width:39em}.garden-stage{aspect-ratio:1.62}}
+@media(max-width:560px){.garden-cover{gap:10px}.garden-copy>p{font-size:.92rem}.garden-actions button,.garden-actions a{font-size:.82rem;padding:8px 12px}.garden-shortcuts a{min-height:28px}.garden-controls{padding:9px 11px}.garden-cover h1{font-size:clamp(1.75rem,7.4vw,2.4rem)}}
