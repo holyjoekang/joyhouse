@@ -45,6 +45,21 @@ try:
         page.keyboard.up("ArrowDown")
         assert frame()!=before, "Arrow keys must visibly move Tori"
         canvas.click(position={"x":int(canvas.bounding_box()["width"]*.54),"y":int(canvas.bounding_box()["height"]*.64)})
+        for name,href in [("서재","library.html"),("AI 실험실","lab.html"),("작업실","work.html")]:
+            page.locator(".garden-pin",has_text=name).click()
+            entry=page.locator("#garden-enter")
+            expect(entry).to_be_visible(timeout=18000)
+            expect(entry).to_have_attribute("href",href)
+            expect(entry).to_contain_text(name)
+            expect(page).to_have_url(base)
+        page.get_by_role("button",name="토리가 골라줘").click()
+        expect(page.locator("#garden-enter")).to_be_visible(timeout=18000)
+        chosen=page.locator("#garden-enter").get_attribute("href")
+        page.locator("#garden-enter").click()
+        expect(page).to_have_url(base+chosen)
+        page.goto(base)
+        page.get_by_role("button",name="3D 산책 시작").click()
+        expect(page.locator("#garden-stage")).to_have_attribute("data-state","live")
         page.get_by_role("button",name="지도로 보기").click()
         expect(canvas).to_have_count(0)
         page.route("**/garden-scene.js*",lambda r:r.abort())
@@ -63,9 +78,19 @@ try:
         desktop.goto(base)
         expect(desktop.locator("#garden-stage")).to_have_attribute("data-state","live",timeout=30000)
         desktop.screenshot(path=str(OUT/"courtyard-desktop.png"))
+        phone=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="no-preference")
+        auto=phone.new_page()
+        auto.goto(base)
+        expect(auto.locator("#garden-stage")).to_have_attribute("data-state","live",timeout=30000)
+        auto_canvas=auto.locator("#garden-stage canvas")
+        before=auto_canvas.screenshot()
+        auto.wait_for_timeout(450)
+        assert before!=auto_canvas.screenshot(),"Tori should move on the first mobile screen without input"
+        auto.screenshot(path=str(OUT/"courtyard-auto-mobile.png"))
+        phone.close()
         # Record separate size for deferred rendering, including both upstream modules.
         engine=sum(len(gzip.compress((ROOT/p).read_bytes())) for p in ["assets/three-r180/three.core.min.js","assets/three-r180/three.module.min.js","assets/site/garden-model.js","assets/site/garden-scene.js"])
-        result={"mobileScenario":"390px, first visit, HTTP localhost, 10 Mbps, 40ms latency, uncompressed static server","posterBytes":(ROOT/"assets/site/courtyard.webp").stat().st_size,"threeBytesBeforeInteractionMobile":0,"deferred3DGzipBytes":engine,**first}
+        result={"mobileScenario":"390px, reduced motion, first visit, HTTP localhost, 10 Mbps, 40ms latency, uncompressed static server","posterBytes":(ROOT/"assets/site/courtyard.webp").stat().st_size,"threeBytesBeforeInteractionReducedMotion":0,"deferred3DGzipBytes":engine,**first}
         print("COURTYARD_MEASUREMENT "+json.dumps(result,ensure_ascii=False))
         (OUT/"courtyard-performance.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
         assert not errors,errors

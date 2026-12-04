@@ -1,28 +1,8 @@
+import {wireNavigation} from "./nav-disclosures.js";
 // Joyhouse 2D — 머리·꼬리를 붙이고, data-render 자리를 content/·data/ JSON으로 채운다.
 // 데이터는 scripts/sync_sources.py 가 매일 새로 만든다. 그래서 목록을 HTML에 박지 않고 여기서 읽는다.
 
-const NAV = [
-  [
-    "about.html",
-    "소개"
-  ],
-  [
-    "lab.html",
-    "AI 실험실"
-  ],
-  [
-    "work.html",
-    "프로젝트"
-  ],
-  [
-    "learn.html",
-    "배움"
-  ],
-  [
-    "journal.html",
-    "기록"
-  ]
-];
+const NAV_HTML = "<details class=\"nav-group\" name=\"joyhouse-menu\" data-parent=\"about.html\"><summary>소개</summary><div class=\"nav-children\"><a href=\"about.html\">소개 전체 보기</a><a href=\"vision.html\">다음 30년</a><a href=\"guide.html\">처음 오신 분께</a><a href=\"about.html#english\">English introduction</a></div></details><details class=\"nav-group\" name=\"joyhouse-menu\" data-parent=\"lab.html\"><summary>AI 실험실</summary><div class=\"nav-children\"><a href=\"lab.html\">AI 실험실 전체 보기</a><a href=\"experiment.html?id=weekly-ranking\">주간 순위 실험</a><a href=\"experiment.html?id=living-lab\">홈페이지 제작 실험</a><a href=\"updates.html\">업데이트 기록</a></div></details><details class=\"nav-group\" name=\"joyhouse-menu\" data-parent=\"work.html\"><summary>프로젝트</summary><div class=\"nav-children\"><a href=\"work.html\">프로젝트 전체 보기</a><a href=\"studio.html\">직접 만든 앱</a><a href=\"ideas.html\">사업 아이디어</a><a href=\"oiso.html\">OISO 주간 순위</a></div></details><details class=\"nav-group\" name=\"joyhouse-menu\" data-parent=\"learn.html\"><summary>배움</summary><div class=\"nav-children\"><a href=\"learn.html\">배움 전체 보기</a><a href=\"lesson.html?id=my-first-lab\">내 사이트 개선하기</a><a href=\"lesson.html?id=evidence-first\">근거 있는 AI 요약</a><a href=\"lesson.html?id=weekly-data\">주간 데이터 비교</a></div></details><details class=\"nav-group\" name=\"joyhouse-menu\" data-parent=\"journal.html\"><summary>기록</summary><div class=\"nav-children\"><a href=\"journal.html\">기록 전체 보기</a><a href=\"library.html\">서재</a><a href=\"blog.html\">블로그</a><a href=\"china.html\">중국관</a><a href=\"family.html\">가족의 방</a><a href=\"sitemap.html\">전체 지도</a></div></details>";
 
 const LINKS = {
   bookshelf: "https://holyjoekang.github.io/mybookshelf/app/",
@@ -64,8 +44,7 @@ function setCanonical(path) {
 
 function header() {
   const parent = {"index.html": "home.html", "about.html": "about.html", "lab.html": "lab.html", "work.html": "work.html", "learn.html": "learn.html", "journal.html": "journal.html", "updates.html": "lab.html", "search.html": "search.html", "studio.html": "work.html", "making.html": "learn.html", "projects.html": "work.html", "ideas.html": "work.html", "validation.html": "work.html", "casebook.html": "learn.html", "mentoring.html": "work.html", "vision.html": "about.html", "sitemap.html": "journal.html", "3d.html": "journal.html", "guide.html": "about.html", "credits.html": "journal.html", "library.html": "journal.html", "blog.html": "journal.html", "travel.html": "journal.html", "china.html": "journal.html", "faith.html": "journal.html", "family.html": "journal.html", "gallery.html": "journal.html", "legacy.html": "journal.html", "idea.html": "work.html", "idea-service.html": "work.html", "faith-post.html": "journal.html", "faith-series.html": "journal.html", "legacy-letter.html": "journal.html", "china-bukjunghoe.html": "journal.html", "committee.html": "work.html", "consulting-hella.html": "work.html", "consulting-museo.html": "work.html", "experiment.html": "lab.html", "lesson.html": "learn.html", "oiso.html": "work.html", "keep50plus.html": "work.html", "senior-neighborhood.html": "work.html", "retirement-bridge.htm": "work.html"}[here];
-  const nav = NAV.map(([href, label]) =>
-    `<a href="${href}"${href === here ? ' aria-current="page"' : href === parent ? ' aria-current="location"' : ""}>${label}</a>`).join("");
+  const nav = NAV_HTML;
   document.body.insertAdjacentHTML("afterbegin", `
 <a class="skip" href="#main">본문으로</a>
 <header class="site-header"><div class="wrap">
@@ -73,18 +52,7 @@ function header() {
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
   <nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="nav-search" href="search.html" aria-label="Joyhouse 통합 검색">검색</a><a class="btn-3d" href="3d.html">3D 투어</a></nav>
 </div></header>`);
-  const btn = document.querySelector(".menu-toggle"), navEl = document.getElementById("nav");
-  const setOpen = open => {
-    navEl.classList.toggle("open", open);
-    btn.setAttribute("aria-expanded", String(open));
-  };
-  btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
-  navEl.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && navEl.classList.contains("open")) { setOpen(false); btn.focus(); }
-  });
-  document.addEventListener("click", e => { if (!e.target.closest(".site-header")) setOpen(false); });
-  document.addEventListener("focusin", e => { if (!e.target.closest(".site-header")) setOpen(false); });
+  wireNavigation(here, parent);
 }
 
 function footer() {

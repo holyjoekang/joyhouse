@@ -208,6 +208,85 @@
     "keep50plus.html": "work",
     "senior-neighborhood.html": "work",
     "retirement-bridge.htm": "work"
+  },
+  "subnavigation": {
+    "about.html": [
+      [
+        "vision.html",
+        "다음 30년"
+      ],
+      [
+        "guide.html",
+        "처음 오신 분께"
+      ],
+      [
+        "about.html#english",
+        "English introduction"
+      ]
+    ],
+    "lab.html": [
+      [
+        "experiment.html?id=weekly-ranking",
+        "주간 순위 실험"
+      ],
+      [
+        "experiment.html?id=living-lab",
+        "홈페이지 제작 실험"
+      ],
+      [
+        "updates.html",
+        "업데이트 기록"
+      ]
+    ],
+    "work.html": [
+      [
+        "studio.html",
+        "직접 만든 앱"
+      ],
+      [
+        "ideas.html",
+        "사업 아이디어"
+      ],
+      [
+        "oiso.html",
+        "OISO 주간 순위"
+      ]
+    ],
+    "learn.html": [
+      [
+        "lesson.html?id=my-first-lab",
+        "내 사이트 개선하기"
+      ],
+      [
+        "lesson.html?id=evidence-first",
+        "근거 있는 AI 요약"
+      ],
+      [
+        "lesson.html?id=weekly-data",
+        "주간 데이터 비교"
+      ]
+    ],
+    "journal.html": [
+      [
+        "library.html",
+        "서재"
+      ],
+      [
+        "blog.html",
+        "블로그"
+      ],
+      [
+        "china.html",
+        "중국관"
+      ],
+      [
+        "family.html",
+        "가족의 방"
+      ],
+      [
+        "sitemap.html",
+        "전체 지도"
+      ]
+    ]
   }
 }
-
