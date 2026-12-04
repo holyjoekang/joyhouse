@@ -101,15 +101,13 @@ try:
   pp.locator("[data-step]").first.check()
   expect(pp.locator("#storage-note")).to_contain_text("현재 화면")
   go("index.html")
-  picks=page.locator(".field-tools")
-  expect(picks.get_by_role("heading",name="KeepMentor")).to_be_visible()
-  expect(picks.get_by_role("heading",name="바로타")).to_have_count(0)
+  expect(page.locator("#featured")).to_have_count(0)  # the featured-projects section was retired
   work_menu=page.locator("#room-work")
   expect(work_menu.locator('a[href*="barota-five"]')).to_have_count(0)
-  for label,url in [("여행 지도 열기","https://holyjoekang.github.io/my-travel-map/"),("서재 둘러보기","https://holyjoekang.github.io/mybookshelf/app/")]:
-   expect(picks.get_by_role("link",name=label+" →")).to_have_attribute("href",url)
+  for url in ["https://holyjoekang.github.io/my-travel-map/","https://holyjoekang.github.io/mybookshelf/app/"]:
    expect(work_menu.locator(f'a[href="{url}"]')).to_have_count(1)
-  page.get_by_role("link",name="대표 실험 읽기 →").click()
+  expect(page.locator("#ai-lab, #projects, .home-cities, .home-list")).to_have_count(0)  # rooms are not repeated below
+  go("experiment.html?id=weekly-ranking")
   expect(page.locator(".field-table")).to_contain_text("컴팩트 전자레인지")
   expect(page.locator(".lab-reading")).to_contain_text("상승 48개")
   page.locator(".lab-evidence a[href*=weekly-data]").click()
