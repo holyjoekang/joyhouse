@@ -1,6 +1,6 @@
 """Give each menu's Tori tour its own world, in the home garden's cinematic style.
 
-about = 달맞이 뜰 (moonlit night)   lab = 별빛 관측소 (starry observatory)
+about = 달맞이 문 (moonlit night)   lab = 별빛 관측소 (starry observatory)
 work  = 노을 공방 마을 (sunset workshops)  learn = 물빛 교실 (morning lake)
 journal = 단풍 서재 (autumn library)
 
@@ -21,7 +21,7 @@ def write(p, s): (ROOT / p).write_text(s, encoding="utf-8", newline="\n")
 
 
 THEMES = {
-    "about": {"theme": "moon", "place": "달맞이 뜰", "accent": "#f2c46d",
+    "about": {"theme": "moon", "place": "달맞이 문", "accent": "#f2c46d",
               "subtitle": "달빛 아래 토리가 집주인 토리아빠의 이야기로 안내해요."},
     "lab": {"theme": "star", "place": "별빛 관측소", "accent": "#7fe3e0",
             "subtitle": "별이 쏟아지는 관측소에서 AI 실험의 질문과 결과를 만나요."},

@@ -5,7 +5,9 @@ from urllib.parse import urlsplit, parse_qs
 from bs4 import BeautifulSoup, Comment
 
 ROOT = Path(__file__).resolve().parents[1]
+from anonymize_children import anonymize  # children appear only as 아들 and 딸
 def write(path, text):
+    text=anonymize(text)
     p=ROOT/path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text, encoding='utf-8')
 def clean_html(raw):
     soup=BeautifulSoup(raw,'html.parser')

@@ -6,28 +6,32 @@
       "소개"
     ],
     [
-      "lab.html",
-      "AI 실험실"
+      "journal.html",
+      "서재와 글"
+    ],
+    [
+      "travel.html",
+      "여행·중국"
     ],
     [
       "work.html",
-      "프로젝트"
+      "작업실"
     ],
     [
-      "learn.html",
-      "배움"
+      "faith.html",
+      "신앙·가족"
     ],
     [
-      "journal.html",
-      "기록"
+      "lab.html",
+      "AI 실험실"
     ]
   ],
   "pages": [
     {
       "href": "index.html",
-      "title": "Joyhouse · Living AI Lab",
+      "title": "Joyhouse · 토리아빠의 집",
       "group": "home",
-      "summary": "ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 개인 AI 실험장"
+      "summary": "커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지"
     },
     {
       "href": "about.html",
@@ -56,24 +60,24 @@
     {
       "href": "learn.html",
       "title": "배움과 실습",
-      "group": "learn",
+      "group": "lab",
       "summary": "AI 교육 요청문 프롬프트 30분 실습 강의"
     },
     {
       "href": "global-sales-book.html",
       "title": "AI 플러스 해외영업 · 책 준비",
-      "group": "learn",
+      "group": "journal",
       "summary": "해외영업 수출 대리상 AI 책 요약 장별 실습 프롬프트"
     },
     {
       "href": "journal.html",
-      "title": "삶의 기록",
+      "title": "서재와 글",
       "group": "journal",
-      "summary": "서재 블로그 여행 중국 신앙 가족 갤러리"
+      "summary": "서재의 책, 블로그, 그림, 준비 중인 책"
     },
     {
       "href": "updates.html",
-      "title": "변화의 기록",
+      "title": "업데이트 기록",
       "group": "lab",
       "summary": "업데이트 릴리스 개선 이력"
     },
@@ -92,7 +96,7 @@
     {
       "href": "making.html",
       "title": "이 집을 처음 지은 방법",
-      "group": "learn",
+      "group": "lab",
       "summary": "Claude Code 초기 제작 과정"
     },
     {
@@ -116,7 +120,7 @@
     {
       "href": "casebook.html",
       "title": "실행 예시와 템플릿",
-      "group": "learn",
+      "group": "work",
       "summary": "실무 사례 업무 템플릿"
     },
     {
@@ -134,13 +138,13 @@
     {
       "href": "sitemap.html",
       "title": "수채화 사이트맵",
-      "group": "journal",
+      "group": "about",
       "summary": "전체 방 지도"
     },
     {
       "href": "3d.html",
       "title": "3D Joyhouse",
-      "group": "journal",
+      "group": "about",
       "summary": "공간 체험 정원 집 둘러보기"
     },
     {
@@ -152,7 +156,7 @@
     {
       "href": "credits.html",
       "title": "사진·그림 출처",
-      "group": "journal",
+      "group": "about",
       "summary": "사진 라이선스 출처"
     },
     {
@@ -170,25 +174,25 @@
     {
       "href": "travel.html",
       "title": "여행",
-      "group": "journal",
+      "group": "travel",
       "summary": "도시와 사람을 만나며 넓어진 시선."
     },
     {
       "href": "china.html",
       "title": "중국관",
-      "group": "journal",
+      "group": "travel",
       "summary": "일곱 해의 생활과 해외사업에서 얻은 경험."
     },
     {
       "href": "faith.html",
       "title": "신앙",
-      "group": "journal",
+      "group": "faith",
       "summary": "말씀과 일터, 매일의 삶을 잇는 기록."
     },
     {
       "href": "family.html",
       "title": "가족",
-      "group": "journal",
+      "group": "faith",
       "summary": "고향과 가족, 다음 세대에 남기는 이야기."
     },
     {
@@ -200,33 +204,39 @@
     {
       "href": "legacy.html",
       "title": "자녀에게 쓰는 편지",
-      "group": "journal",
+      "group": "faith",
       "summary": "시간을 건너 전하고 싶은 마음."
     }
   ],
   "groups": {
     "idea.html": "work",
     "idea-service.html": "work",
-    "faith-post.html": "journal",
-    "faith-series.html": "journal",
-    "legacy-letter.html": "journal",
-    "china-bukjunghoe.html": "journal",
+    "faith-post.html": "faith",
+    "faith-series.html": "faith",
+    "legacy-letter.html": "faith",
+    "china-bukjunghoe.html": "travel",
     "committee.html": "work",
     "consulting-hella.html": "work",
     "consulting-museo.html": "work",
     "experiment.html": "lab",
-    "lesson.html": "learn",
-    "oiso.html": "work",
+    "lesson.html": "lab",
+    "oiso.html": "lab",
     "keep50plus.html": "work",
     "senior-neighborhood.html": "work",
     "retirement-bridge.htm": "work",
-    "global-sales-chapter.html": "learn"
+    "global-sales-chapter.html": "journal",
+    "ieum.html": "work",
+    "simda.html": "work"
   },
   "subnavigation": {
     "about.html": [
       [
         "vision.html",
-        "다음 30년"
+        "다음 30년 비전"
+      ],
+      [
+        "gallery.html#career",
+        "커리어 일곱 장면"
       ],
       [
         "contact.html",
@@ -237,11 +247,111 @@
         "처음 오신 분께"
       ],
       [
+        "sitemap.html",
+        "사이트맵"
+      ],
+      [
         "about.html#english",
         "English introduction"
       ]
     ],
+    "journal.html": [
+      [
+        "library.html",
+        "나의 서재"
+      ],
+      [
+        "blog.html",
+        "블로그"
+      ],
+      [
+        "gallery.html",
+        "그랜드 홀 갤러리"
+      ],
+      [
+        "global-sales-book.html",
+        "책 준비 · AI 플러스 해외영업"
+      ],
+      [
+        "https://holyjoekang.github.io/mybookshelf/app/",
+        "3D 서고 앱"
+      ]
+    ],
+    "travel.html": [
+      [
+        "china.html",
+        "중국관"
+      ],
+      [
+        "china-bukjunghoe.html",
+        "북정회 포토 에세이"
+      ],
+      [
+        "https://holyjoekang.github.io/my-travel-map/",
+        "나의 여행 지도 앱"
+      ]
+    ],
+    "work.html": [
+      [
+        "studio.html",
+        "만든 앱과 경력"
+      ],
+      [
+        "projects.html",
+        "대표 사업"
+      ],
+      [
+        "ideas.html",
+        "사업 아이디어"
+      ],
+      [
+        "validation.html",
+        "아이디어 검증 대장"
+      ],
+      [
+        "mentoring.html",
+        "스타트업 멘토링"
+      ],
+      [
+        "casebook.html",
+        "실행 예시와 템플릿"
+      ],
+      [
+        "keep50plus.html",
+        "Keep50+"
+      ],
+      [
+        "senior-neighborhood.html",
+        "라이프온 50+"
+      ],
+      [
+        "retirement-bridge.htm",
+        "다음의 시간"
+      ],
+      [
+        "https://keep121.co.kr/",
+        "Keep121"
+      ],
+      [
+        "https://keepmentor.vercel.app/",
+        "KeepMentor"
+      ]
+    ],
+    "faith.html": [
+      [
+        "family.html",
+        "가족의 방"
+      ],
+      [
+        "legacy.html",
+        "자녀에게 쓰는 편지"
+      ]
+    ],
     "lab.html": [
+      [
+        "learn.html",
+        "배움과 실습"
+      ],
       [
         "experiment.html?id=weekly-ranking",
         "주간 순위 실험"
@@ -251,29 +361,19 @@
         "홈페이지 제작 실험"
       ],
       [
+        "oiso.html",
+        "OISO 주간 순위"
+      ],
+      [
+        "making.html",
+        "이 집을 지은 방법"
+      ],
+      [
         "updates.html",
         "업데이트 기록"
       ]
     ],
-    "work.html": [
-      [
-        "studio.html",
-        "직접 만든 앱"
-      ],
-      [
-        "ideas.html",
-        "사업 아이디어"
-      ],
-      [
-        "oiso.html",
-        "OISO 주간 순위"
-      ]
-    ],
     "learn.html": [
-      [
-        "global-sales-book.html",
-        "해외영업 책 준비"
-      ],
       [
         "lesson.html?id=my-first-lab",
         "내 사이트 개선하기"
@@ -286,28 +386,44 @@
         "lesson.html?id=weekly-data",
         "주간 데이터 비교"
       ]
-    ],
-    "journal.html": [
-      [
-        "library.html",
-        "서재"
-      ],
-      [
-        "blog.html",
-        "블로그"
-      ],
-      [
-        "china.html",
-        "중국관"
-      ],
-      [
-        "family.html",
-        "가족의 방"
-      ],
-      [
-        "sitemap.html",
-        "전체 지도"
-      ]
     ]
+  },
+  "menuGuide": {
+    "about.html": {
+      "title": "소개",
+      "lead": "토리아빠 Joe Kang",
+      "text": "삼성 30년, 베이징과 중국에서 13년. 걸어온 길과 세 번째 30년의 비전을 소개합니다.",
+      "image": "assets/photos/desk-notebook.webp"
+    },
+    "journal.html": {
+      "title": "서재와 글",
+      "lead": "읽고 쓰며 쌓은 배움",
+      "text": "서재의 책과 독후감, 2003년부터 써 온 블로그, 좋아하는 그림, 준비 중인 책.",
+      "image": "assets/photos/library-hall.webp"
+    },
+    "travel.html": {
+      "title": "여행·중국",
+      "lead": "도시와 사람, 중국 13년",
+      "text": "다녀간 도시들의 지도와 베이징·중국에서 일하고 살며 남긴 이야기.",
+      "image": "assets/photos/great-wall.webp"
+    },
+    "work.html": {
+      "title": "작업실",
+      "lead": "직접 만든 것과 만들 것",
+      "text": "직접 만든 앱과 대표 사업, 사업 아이디어, 스타트업 멘토링과 자문의 기록.",
+      "image": "assets/photos/coworking.webp"
+    },
+    "faith.html": {
+      "title": "신앙·가족",
+      "lead": "다음 세대에게 남기는 것",
+      "text": "말씀과 일터를 잇는 신앙의 기록, 가족과 자녀에게 쓴 편지.",
+      "image": "assets/photos/family-sunset.webp"
+    },
+    "lab.html": {
+      "title": "AI 실험실",
+      "lead": "ChatGPT·Claude와 함께",
+      "text": "이 집을 짓고 가꾸며 시험한 AI 실험과, 따라 할 수 있는 AI 실습.",
+      "image": "assets/photos/ai-render.webp"
+    }
   }
 }
