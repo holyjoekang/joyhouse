@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
 PAGES = {
- "index.html": ("home", "Joyhouse · Living AI Lab", "ChatGPT·Claude와 함께, 삶과 일을 계속 업그레이드합니다."),
+ "index.html": ("home", "강신조의 AI 실험 노트 · Joyhouse", "강신조가 ChatGPT·Claude와 만든 도구, 검산 기록, 직접 따라 하는 AI 수업."),
  "about.html": ("about", "강신조 소개 · Joyhouse", "배움·채움·나눔. 경험에서 질문을 찾고 AI와 함께 답을 만드는 강신조의 개인 실험장."),
  "lab.html": ("lab", "AI 실험실 · Joyhouse", "ChatGPT·Claude를 활용한 실험의 문제, 방법, 결과와 다음 질문을 기록합니다."),
  "work.html": ("work", "직접 만든 프로젝트 · Joyhouse", "직접 만든 서비스와 시제품을 체험하고 만드는 과정을 배웁니다."),
@@ -38,14 +38,15 @@ def generate_pages(data,registry):
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{BASE}{filename}">
 <meta property="og:image" content="{BASE}assets/photos/garden-pond.webp">{robot}
 <link rel="stylesheet" href="assets/site/site.css"><link rel="stylesheet" href="assets/site/living-lab.css">
+<link rel="stylesheet" href="assets/site/fieldnotes.css">
 <script type="module" src="assets/site/site.js"></script><script type="module" src="assets/site/living-lab.js"></script>
 </head><body class="living-lab" data-lab-page="{page}">
 <main id="main" class="lab-container" tabindex="-1"><div id="lab-app">
 <section class="lab-fallback"><p class="lab-eyebrow">JOE KANG’S LIVING AI LAB</p>
-<h1>{escape(description if page=="home" else title.split(" · ")[0])}</h1>
-<p>{escape(data["description"] if page=="home" else description)}</p>
-<nav aria-label="콘텐츠 바로가기">{links}</nav><p>자료를 불러오는 중입니다.</p></section></div>
-<noscript><p>실험 기록과 실습 기능은 JavaScript가 필요합니다. <a href="downloads/workshop-guide.md">오프라인 교육 가이드</a> 또는 <a href="studio.html">기존 작업실</a>을 이용하세요.</p></noscript>
+<h1>{escape(data["front"]["title"] if page=="home" else title.split(" · ")[0])}</h1>
+<p>{escape(data["front"]["intro"] if page=="home" else description)}</p>
+<nav aria-label="콘텐츠 바로가기">{links}</nav></section></div>
+<noscript><p>브라우저에서 JavaScript를 켜면 실험과 비교 노트를 이용할 수 있습니다. <a href="downloads/weekly-data.md">주간 순위 실습 자료</a>와 <a href="downloads/workshop-guide.md">워크숍 가이드</a>는 바로 읽을 수 있습니다.</p></noscript>
 </main></body></html>
 """)
 

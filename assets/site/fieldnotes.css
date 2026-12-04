@@ -1,0 +1,50 @@
+/* Editorial layout for the public notebook and the reading hubs. */
+.living-lab{--field-rule:#9ba99d;--field-accent:#915026;--field-serif:"Nanum Myeongjo","Noto Serif KR",Batang,Georgia,serif}
+.field-cover{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(28px,5vw,80px);padding:clamp(36px,5vw,78px) 0 40px}
+.field-author{font-weight:700;color:var(--lab-ink);display:flex;align-items:center;gap:12px}
+.field-author span{font:italic 1.03rem Georgia,serif;padding-left:12px;border-left:1px solid var(--field-rule)}
+.field-cover h1,.field-chapter h2,.field-feature h2,.field-workshop h2,.living-lab .lab-page-heading h1{font-family:var(--field-serif);letter-spacing:-.055em}
+.field-cover h1{font-size:clamp(2.25rem,4.2vw,4rem);line-height:1.23;max-width:12em}
+.field-deck{font-size:clamp(1rem,1.25vw,1.2rem);margin:22px 0 27px!important;line-height:1.85;max-width:32em}
+.field-en{display:inline-block;margin-top:24px;font:italic .9rem Georgia,serif;text-underline-offset:4px}
+.field-photo{margin:0;min-width:0}
+.field-photo img{display:block;width:100%;height:auto;aspect-ratio:1.4;object-fit:cover;border-radius:3px}
+.field-photo figcaption,.field-imprint{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.79rem;color:var(--lab-muted);margin-top:10px}
+.field-photo a,.field-imprint a{text-underline-offset:4px}
+.field-feature{border-block:1px solid var(--field-rule);padding:clamp(26px,3.4vw,50px) 0;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(24px,5vw,80px)}
+.field-kicker{font-size:.85rem;font-weight:700;color:var(--field-accent);margin:0 0 10px!important}
+.field-feature-copy>p:not(.field-kicker),.field-workshop p:not(.field-kicker){color:var(--lab-muted);margin:14px 0 20px;max-width:36em}
+.field-table{margin:0;background:#e9eee6;padding:clamp(14px,2.4vw,32px);border-radius:3px}
+.field-table figcaption{font-size:.86rem;color:#344e43;margin-bottom:12px;font-weight:600}
+.field-table table{width:100%;border-collapse:collapse;background:transparent;table-layout:auto;font-variant-numeric:tabular-nums;font-size:.94rem}
+.field-table th,.field-table td{color:#22392e;background:transparent;border:0;border-bottom:1px solid #bccabd;text-align:right;padding:10px 3px;white-space:nowrap}
+.field-table th:first-child{text-align:left;white-space:normal}
+.field-table thead th{font-size:.78rem;color:#4a5c50}
+.field-section{margin-top:clamp(40px,5vw,74px)}
+.field-chapter{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.field-tools{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field-tool{display:grid;grid-template-columns:1fr 34%;border-block:1px solid var(--lab-line);padding-block:19px;gap:15px;align-items:center}
+.field-tool img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.field-tool p:not(.field-kicker){margin:8px 0;font-size:.96rem;color:var(--lab-muted)}
+.field-workshop{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;padding:clamp(24px,3vw,46px);background:#173f39;color:#fff;border-radius:4px}
+.field-workshop .field-kicker,.field-workshop p:not(.field-kicker){color:#d2e7dc}
+.field-workshop>div:last-child{display:grid;justify-items:center;gap:12px}
+.field-workshop .lab-button{background:#f7f4e9!important;color:#143a31!important}
+.field-workshop .lab-link{color:#fff!important}
+.field-imprint{border-top:1px solid var(--field-rule);margin:38px 0 0!important;padding-top:18px}
+.living-lab .lab-page-heading{border-bottom:1px solid var(--field-rule);margin:0 0 28px;max-width:none;padding-bottom:26px}
+.living-lab .lab-page-heading .lab-lead{max-width:42em}
+.living-lab .lab-experiment,.living-lab .lab-lesson-card{border-radius:4px}
+.living-lab .lab-project,.living-lab .lab-experiment,.living-lab .lab-lesson-card{box-shadow:none}
+.lab-project[id],#english,#compare,.lab-english,#house,#projects{scroll-margin-top:95px}
+.sheet-form label{display:grid;font-weight:650;gap:7px;margin:15px 0;color:var(--lab-ink)}
+.sheet-form textarea{font:400 1rem/1.6 var(--sans);color:var(--lab-ink);width:100%;min-width:0;padding:12px;border:1px solid #839188;border-radius:4px;background:#fff;resize:vertical}
+.sheet-form textarea:focus-visible{outline:3px solid #995421;outline-offset:2px}
+.sheet-form .sheet-answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sheet-form .sheet-disclosure,.sheet-form .sheet-status{font-size:.88rem;color:var(--lab-muted);margin:14px 0}
+.lab-copy-status:empty{display:none}
+@media(max-width:800px){.field-cover,.field-feature{grid-template-columns:1fr}.field-cover{gap:20px;padding-top:26px}.field-photo img{aspect-ratio:2.65}.field-feature{gap:18px}.field-tools{grid-template-columns:1fr}.field-workshop{grid-template-columns:1fr}.field-workshop>div:last-child{display:flex;gap:18px;flex-wrap:wrap}.field-deck{margin:14px 0 18px!important}.field-en{margin-top:16px}.field-tool{grid-template-columns:1fr 120px}}
+@media(max-width:560px){.field-chapter{display:block}.field-chapter .lab-link{display:inline-block;margin-top:8px}.field-cover h1{font-size:2.18rem}.field-photo figcaption{font-size:.71rem}.field-table th,.field-table td{font-size:.82rem}.field-table thead th{font-size:.73rem}.field-workshop{padding:20px}.field-tool{grid-template-columns:1fr 90px}.sheet-form .sheet-answers{grid-template-columns:1fr;gap:0}}
+@media print{.comparison-sheet{break-before:page}.sheet-form textarea{border:1px solid #aaa}.sheet-form button,.sheet-status{display:none!important}}
+
+.teaching-actions{margin-bottom:25px}
