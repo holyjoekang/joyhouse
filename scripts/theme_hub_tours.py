@@ -21,7 +21,7 @@ def write(p, s): (ROOT / p).write_text(s, encoding="utf-8", newline="\n")
 
 
 THEMES = {
-    "about": {"theme": "moon", "place": "달맞이 문", "accent": "#f2c46d",
+    "about": {"theme": "moon", "place": "사랑채 달빛 뜰", "accent": "#f2c46d",
               "subtitle": "달빛 아래 토리가 집주인 토리아빠의 이야기로 안내해요."},
     "lab": {"theme": "star", "place": "별빛 관측소", "accent": "#7fe3e0",
             "subtitle": "별이 쏟아지는 관측소에서 AI 실험의 질문과 결과를 만나요."},

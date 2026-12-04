@@ -65,7 +65,7 @@ export function nightGarden(scene, stops) {
     }
     attribute.needsUpdate=true;
     haloRing.visible=Boolean(room);
-    if(room){haloRing.position.set(room.gate[0],room.id==="learn" ? .36 : .095,room.gate[1]);haloRing.scale.setScalar(1.18+.13*Math.sin(t*2.5));}
+    if(room){haloRing.position.set(room.gate[0],room.id==="lab" ? .36 : .095,room.gate[1]);haloRing.scale.setScalar(1.18+.13*Math.sin(t*2.5));}
   }
   function dispose(){backdrop.dispose();glow.dispose();motes.geometry.dispose();motes.material.dispose();}
   return {resize,update,dispose};

@@ -51,7 +51,7 @@ function pathTo(from,to) {
   return [];
 }
 
-const tourOrder = ["welcome","lab","work","learn","library"];
+const tourOrder = ["about","library","travel","work","lab"];  // menu order, AI last
 const joints = {frontL:[-.14,.24,.16],frontR:[.14,.24,.16],backL:[-.14,.24,-.17],backR:[.14,.24,-.17],tail:[0,.36,-.257]};
 
 function makePoodle() {

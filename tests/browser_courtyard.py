@@ -59,7 +59,7 @@ try:
         page.locator("#garden-expand").click()
         expect(page.locator("#garden-expand")).to_have_attribute("aria-pressed","true")
         page.get_by_role("button",name="정원 전체",exact=True).click()
-        for name,href in [("서재","library.html"),("AI 실험실","lab.html"),("작업실","work.html"),("달맞이 문","about.html"),("물빛 교실","learn.html")]:
+        for name,href in [("소개","about.html"),("서재와 글","journal.html"),("여행·중국","travel.html"),("작업실","work.html"),("AI 실험실","lab.html")]:
             page.locator(".garden-pin",has_text=name).click()
             entry=page.locator("#garden-enter")
             expect(entry).to_be_visible(timeout=18000)
@@ -69,7 +69,7 @@ try:
             expect(page.locator("#garden-whisper")).to_be_visible()
             expect(page.locator("#garden-whisper p")).not_to_be_empty()
         page.get_by_role("button",name="세부 메뉴 모두 보기").click()
-        expect(guide.locator("#room-learn")).to_have_attribute("open","")
+        expect(guide.locator("#room-lab")).to_have_attribute("open","")
         course=guide.get_by_role("link",name="주간 데이터 비교",exact=True)
         expect(course).to_be_visible()
         course.click()
@@ -95,8 +95,8 @@ try:
         nojs=browser.new_context(java_script_enabled=False,viewport={"width":390,"height":844})
         html=nojs.new_page()
         html.goto(base)
-        html.locator(".garden-pin",has_text="서재").click()
-        expect(html).to_have_url(base+"library.html")
+        html.locator(".garden-pin",has_text="서재와 글").click()
+        expect(html).to_have_url(base+"journal.html")
         nojs.close()
         desktop=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
         desktop.goto(base)

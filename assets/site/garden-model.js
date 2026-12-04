@@ -1,15 +1,15 @@
 // Coordinates are in garden metres. Both the poster and WebGL use this model.
 export const view = {eye:[11,13,17],target:[0,0.95,0],width:19.8,aspect:1.62,sky:"#243957"};
 export const houses = [
-  {id:"lab", name:"AI 실험실", href:"lab.html", x:-2.9,z:-2.35,w:4.2,d:2.5,roof:"#425a62",accent:"#bc6044"},
+  {id:"about", name:"소개 · 사랑채", href:"about.html", x:-2.9,z:-2.35,w:4.2,d:2.5,roof:"#425a62",accent:"#bc6044"},
   {id:"work",name:"작업실",href:"work.html",x:3.6,z:-2.25,w:3.25,d:2.2,roof:"#59726d",accent:"#446e68"},
-  {id:"library",name:"서재",href:"library.html",x:-4.4,z:2.05,w:2.65,d:1.8,roof:"#655e62",accent:"#a17549"}
+  {id:"library",name:"서재와 글",href:"journal.html",x:-4.4,z:2.05,w:2.65,d:1.8,roof:"#655e62",accent:"#a17549"}
 ];
 // Each stop has a visible landmark, an approach point on the footpath and a pin above it.
 export const stops = [
   ...houses.map(h=>({...h,gate:[h.x,h.z+h.d/2+.64],pinHeight:2.55})),
-  {id:"welcome",name:"달맞이 문",href:"about.html",x:-1.55,z:3.76,gate:[-1.52,3.35],pinHeight:1.67},
-  {id:"learn",name:"물빛 교실",href:"learn.html",x:4.62,z:2.65,gate:[2.65,2.15],pinHeight:2.05}
+  {id:"travel",name:"여행·중국",href:"travel.html",x:-1.55,z:3.76,gate:[-1.52,3.35],pinHeight:1.67},
+  {id:"lab",name:"AI 실험실",href:"lab.html",x:4.62,z:2.65,gate:[2.65,2.15],pinHeight:2.05}
 ];
 export const spawn = {x:0.35,z:2.45};
 export const dogScale = 2.45;
@@ -122,7 +122,7 @@ export function makeGarden(){
   for(const [x,z,r] of [[4.8,-.75,.2],[5.28,-.65,.27],[5.01,-.31,.19]]){crown(x,.04,z,r,r*1.85,"#8e6953");oval(x,.04+r*1.7,z,r*.65,r*.65,"#6d5143",.05);}
   // A moon gate frames the path. Each stone is a separate visible facet.
   const gx=-1.55,gz=3.76;
-  b.setZone("welcome");
+  b.setZone("travel");
   oval(gx,.03,gz,.84,.44,"#8e9e97",.12,12);
   for(let j=0;j<16;j++){
     const a=(j/16)*2*Math.PI,c=((j+1)/16)*2*Math.PI;
@@ -133,7 +133,7 @@ export function makeGarden(){
     face([p(a,.61,front),p(c,.61,front),p(c,.61,back),p(a,.61,back)],"#b09578");
   }
   // An open book and a lantern on a small timber deck over the pond.
-  b.setZone("learn");
+  b.setZone("lab");
   const px=4.62,pz=2.65;
   for(let j=0;j<8;j++)block(px-.88+j*.25,.18,pz,.24,.13,1.55,"#ab7859");
   for(const x of [px-.77,px+.77])for(const z of [pz-.59,pz+.59])block(x,.07,z,.14,.24,.14,"#815d53");
