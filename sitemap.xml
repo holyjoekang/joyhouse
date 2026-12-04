@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://holyjoekang.github.io/joyhouse/3d.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/about.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/blog.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/casebook.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/china-bukjunghoe.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/china.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/contact.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/credits.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/faith.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/family.html</loc></url>
@@ -13,7 +15,10 @@
   <url><loc>https://holyjoekang.github.io/joyhouse/ideas.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/ieum.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/index.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/journal.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/keep50plus.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/lab.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/learn.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/legacy.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/library.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/making.html</loc></url>
@@ -26,8 +31,10 @@
   <url><loc>https://holyjoekang.github.io/joyhouse/sitemap.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/studio.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/travel.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/updates.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/validation.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/vision.html</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/work.html</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/idea.html?id=simda-partners</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/idea.html?id=ieum-bridge</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/idea.html?id=buyeo-tomato-upcycle</loc></url>
@@ -252,4 +259,13 @@
   <url><loc>https://holyjoekang.github.io/joyhouse/legacy-letter.html?id=221845621169</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/legacy-letter.html?id=221854452202</loc></url>
   <url><loc>https://holyjoekang.github.io/joyhouse/legacy-letter.html?id=221856786363</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=living-lab</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=evidence-guide</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=voice-notes</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=weekly-ranking</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=mentoring-actions</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/experiment.html?id=spatial-ui</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/lesson.html?id=my-first-lab</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/lesson.html?id=evidence-first</loc></url>
+  <url><loc>https://holyjoekang.github.io/joyhouse/lesson.html?id=weekly-data</loc></url>
 </urlset>

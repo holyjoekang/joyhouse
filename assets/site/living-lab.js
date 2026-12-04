@@ -130,8 +130,17 @@ function about() {
   root.innerHTML=heading("ABOUT JOE KANG","토리아빠 · 배움, 채움, 나눔","경험을 쌓는 시간을 지나, 경험이 다음 사람의 가능성이 되도록 나누고 싶습니다.")+
   '<section class="lab-about-grid"><div>'+image("assets/photos/desk-notebook.webp","배움과 기록을 상징하는 노트")+'</div><article><p class="lab-eyebrow">토리아빠 · JOE KANG</p><h2>경험에서 질문을 찾고,<br>AI와 함께 답을 만듭니다.</h2><p>삼성SDS에서 해외사업과 중국 시장, 기술과 물류의 현장을 경험했습니다. 책을 읽고, 여행하며, 창업가와 대화하는 시간에도 새로운 질문을 만납니다.</p><p>Joyhouse는 그 경험을 ChatGPT·Claude와 연결하는 개인 실험장입니다. 필요한 도구를 만들고 직접 써보며, 시행착오를 교육 사례로 남깁니다.</p>'+link("gallery.html#career","커리어의 일곱 장면 →")+'</article></section>'+
   '<section class="lab-section lab-tinted" id="now">'+sectionHead("NOW · "+data.updatedAt,"지금 집중하는 것")+'<div class="lab-three"><article><h3>실험을 기록하기</h3><p>결과뿐 아니라 입력·도구·검증·사람의 판단까지 남깁니다.</p>'+link("lab.html","실험실 →")+'</article><article><h3>배움을 나누기</h3><p>AI를 처음 쓰는 사람도 따라 할 수 있는 작은 실습을 만듭니다.</p>'+link("learn.html","배움 →")+'</article><article><h3>다음 30년 준비하기</h3><p>현장의 경험을 다음 세대와 사회에 연결하는 길을 찾습니다.</p>'+link("vision.html","비전 →")+'</article></div></section>'+
-  '<section class="lab-section lab-reading"><h2>이 집을 함께 만드는 방법</h2><p>토리아빠가 목적과 우선순위를 정하고 최종 결과를 판단합니다. ChatGPT·Claude는 탐구·설계·제작·검토를 돕습니다. 실험마다 실제로 사용한 도구를 구분하며, 정확한 모델이나 성과를 확인하지 못했을 때는 추측하지 않습니다.</p><p>Joyhouse는 개인이 운영하는 독립 프로젝트입니다.</p><div class="lab-actions">'+link("https://blog.naver.com/joekang","블로그에서 만나기","lab-button secondary")+link("https://github.com/holyjoekang/joyhouse","공개 소스 보기","lab-button secondary")+'</div></section>'+
+  '<section class="lab-section lab-reading"><h2>이 집을 함께 만드는 방법</h2><p>토리아빠가 목적과 우선순위를 정하고 최종 결과를 판단합니다. ChatGPT·Claude는 탐구·설계·제작·검토를 돕습니다. 실험마다 실제로 사용한 도구를 구분하며, 정확한 모델이나 성과를 확인하지 못했을 때는 추측하지 않습니다.</p><p>Joyhouse는 개인이 운영하는 독립 프로젝트입니다.</p><div class="lab-actions">'+link("contact.html","연락·협업 제안","lab-button")+link("https://blog.naver.com/joekang","블로그에서 만나기","lab-button secondary")+link("https://github.com/holyjoekang/joyhouse","공개 소스 보기","lab-button secondary")+'</div></section>'+
   '<section class="lab-english" lang="en" id="english"><p class="lab-eyebrow">A PERSONAL LIVING LAB</p><h2>About Joe Kang</h2><p>I work in global business and logistics, spent seven years in China, and have kept a Korean blog since 2003. Joyhouse is where I use ChatGPT and Claude to try ideas from that work. Start with the OISO case study to see how a weekly ranking was checked, or open the classroom worksheet to compare answers yourself.</p><nav class="lab-actions" aria-label="Explore in Korean"><a class="lab-link" href="experiment.html?id=weekly-ranking">OISO case study (Korean) →</a><a class="lab-link" href="lesson.html?id=evidence-first#compare">Classroom worksheet (Korean) →</a></nav></section>';
+}
+async function contact() {
+  const c=(await getJSON("content/profile.json")).contact;
+  const mail=(subject)=>"mailto:"+c.email+"?subject="+encodeURIComponent(subject);
+  root.innerHTML=heading("CONTACT · WORK TOGETHER",c.title,c.lead)+
+  '<section class="lab-contact-primary"><a class="lab-button" href="'+esc(mail("[Joyhouse] 문의"))+'">이메일 보내기</a><p class="lab-contact-address">'+esc(c.email)+' <button type="button" class="lab-button secondary" id="copy-email">주소 복사</button></p><p id="copy-email-status" role="status" aria-live="polite"></p></section>'+
+  '<section class="lab-section">'+sectionHead("TOPICS","이런 이야기를 나눕니다")+'<div class="lab-contact-topics">'+c.topics.map(t=>'<article><h3>'+esc(t.title)+'</h3><p>'+esc(t.text)+'</p><div class="lab-card-actions"><a class="lab-link" href="'+esc(mail(t.subject))+'">이 주제로 메일 쓰기 →</a>'+(t.more?link(t.more,"먼저 살펴보기"):"")+'</div></article>').join("")+'</div></section>'+
+  '<section class="lab-section lab-tinted">'+sectionHead("BEFORE YOU WRITE","메일에 담아 주시면 좋은 것")+'<ol class="lab-contact-checklist">'+c.checklist.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+notice(c.note)+'</section>';
+  document.getElementById("copy-email").addEventListener("click",async()=>{const s=document.getElementById("copy-email-status");try{await navigator.clipboard.writeText(c.email);s.textContent="주소를 복사했습니다.";}catch{s.textContent="자동 복사를 사용할 수 없습니다. 주소를 직접 선택해 복사해 주세요.";}});
 }
 function updates() {
   root.innerHTML=heading("CHANGELOG","조금씩, 더 나은 집으로","무엇이 달라졌고 왜 바꿨는지 기록합니다. 날짜는 실제 변경 기록이며, 자동으로 오늘 날짜로 바꾸지 않습니다.")+
@@ -179,7 +188,7 @@ async function search() {
     document.getElementById("search-source-note").textContent = "사업 아이디어 목록을 불러오지 못했습니다. 나머지 자료는 검색할 수 있습니다.";
   }
 }
-const routes={home,work,journal,lab,experiment,learn,lesson,about,updates,search};
+const routes={home,work,journal,lab,experiment,learn,lesson,about,contact,updates,search};
 async function boot(){
  if(!root)return;root.setAttribute("aria-busy","true");
  try{[data,registry]=await Promise.all([getJSON("content/living-lab.json"),getJSON("content/site-registry.json")]);await (routes[page]||home)();

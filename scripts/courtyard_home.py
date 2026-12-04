@@ -1,11 +1,25 @@
 """HTML-first home. Destination links work while the optional WebGL code downloads."""
 from html import escape
 
+def lang_attr(label):
+    """Mark English-only link text so screen readers switch pronunciation (WCAG 3.1.2)."""
+    return ' lang="en"' if label.isascii() and any(c.isalpha() for c in label) and " " in label else ""
+
+def identity_strip(profile):
+    """Who/what in five seconds: name, role, verified proof and next steps, visible without JavaScript."""
+    proof = "".join(f"<li>{escape(p)}</li>" for p in profile["proof"])
+    actions = "".join(f'<a class="identity-action{" primary" if a.get("primary") else ""}" href="{escape(a["href"],quote=True)}">{escape(a["label"])}</a>' for a in profile["actions"])
+    return f'''<section class="identity-strip" aria-labelledby="identity-title"><div class="identity-inner">
+<div class="identity-copy"><p class="identity-name">{escape(profile["alias"])} · <span lang="en">{escape(profile["name"])}</span></p>
+<h2 id="identity-title">{escape(profile["role"])}</h2><p>{escape(profile["headline"])}</p></div>
+<ul class="identity-proof" aria-label="확인된 경력">{proof}</ul>
+<nav class="identity-actions" aria-label="다음 단계">{actions}</nav></div></section>'''
+
 def menu_groups(registry):
     groups = []
     for href, label in registry["navigation"]:
         children = [(href, label + " 전체 보기"), *registry["subnavigation"][href]]
-        links = "".join(f'<a href="{escape(url)}">{escape(title)}</a>' for url, title in children)
+        links = "".join(f'<a href="{escape(url)}"{lang_attr(title)}>{escape(title)}</a>' for url, title in children)
         groups.append(f'<details class="nav-group" name="joyhouse-menu" data-parent="{escape(href)}"><summary>{escape(label)}</summary><div class="nav-children">{links}</div></details>')
     return "".join(groups)
 
@@ -45,7 +59,7 @@ def room_guide(stops, registry, data):
         if group == "about":
             extra.append(("search.html","통합 검색"))
         def links(items):
-            return "".join(f'<a href="{escape(url,quote=True)}">{escape(label)}<span aria-hidden="true"> ↗</span></a>' if url.startswith("https://") else f'<a href="{escape(url,quote=True)}">{escape(label)}</a>' for url,label in items)
+            return "".join(f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}<span aria-hidden="true"> ↗</span></a>' if url.startswith("https://") else f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}</a>' for url,label in items)
         used = set(url for url,_ in primary)
         more = []
         for url,label in extra:
@@ -76,5 +90,5 @@ def garden_hero(stops,registry,data):
 
 
 def home_footer():
-    return '''<footer class="garden-footer"><div><a class="brand" href="index.html">Joyhouse</a><p>토리아빠의 AI 실험과 생활 기록</p></div>
-<nav aria-label="추가 안내"><a href="updates.html">변경 기록</a><a href="sitemap.html">사이트맵</a><a href="credits.html">사진·그림 출처</a><a href="3d.html">기존 3D 투어</a></nav></footer>'''
+    return '''<footer class="garden-footer"><div><a class="brand" href="index.html">Joyhouse</a><p>토리아빠(<span lang="en">Joe Kang</span>)의 경험과 AI 실험 플랫폼 · <a href="https://blog.naver.com/joekang" rel="noopener">네이버 블로그 ↗</a> · <a href="https://github.com/holyjoekang/joyhouse" rel="noopener">공개 소스 ↗</a></p></div>
+<nav aria-label="추가 안내"><a href="contact.html">연락·협업</a><a href="updates.html">변경 기록</a><a href="sitemap.html">사이트맵</a><a href="credits.html">사진·그림 출처</a><a href="3d.html">기존 3D 투어</a></nav></footer>'''
