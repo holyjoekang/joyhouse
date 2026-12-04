@@ -51,6 +51,14 @@ for p in ("assets/site/sitemap.css", "sitemap.html"):
 pages = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
 check("path: _site" in pages and "path: .\n" not in pages, "deploy must upload only _site")
 
+tours = json.loads((ROOT / "content/hub-tours.json").read_text(encoding="utf-8"))["hubs"]
+for hub, tour in tours.items():
+    html = (ROOT / f"{hub}.html").read_text(encoding="utf-8")
+    check('class="hub-tour"' in html and "assets/site/hub-tour.js" in html, f"{hub}.html is missing Tori's tour")
+    check(html.count("<li data-color=") == len(tour["stations"]), f"{hub}.html tour does not list every station")
+    for s in tour["stations"]:
+        check((ROOT / s["href"].split("?")[0].split("#")[0]).exists(), f"{hub} tour links to a missing page: {s['href']}")
+
 if errors:
     raise SystemExit("FAIL:\n- " + "\n- ".join(errors))
-print("PASS: privacy, identity strip, JSON-LD, favicons, sitemap hubs, image weight and deploy scope.")
+print("PASS: hub tours, privacy, identity strip, JSON-LD, favicons, sitemap hubs, image weight and deploy scope.")

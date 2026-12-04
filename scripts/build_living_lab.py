@@ -19,6 +19,7 @@ PAGES = {
  "experiment.html": ("experiment", "실험 노트 · Joyhouse", "AI 실험의 질문, 도구, 확인한 결과와 한계를 함께 살펴봅니다."),
  "lesson.html": ("lesson", "AI 실습 · Joyhouse", "예제와 요청문을 활용해 직접 만들고, 단계별 확인 기준으로 검토합니다."),
 }
+HUB_TOUR_PAGES = {"about","lab","work","learn","journal"}
 def read(path): return (ROOT / path).read_text(encoding="utf-8")
 def write(path, value):
  p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True)
@@ -38,6 +39,19 @@ def json_ld(profile, page):
 def contact_fallback(profile):
  c=profile["contact"]
  return '<p><a class="lab-button" href="mailto:'+escape(c["email"],quote=True)+'">'+escape(c["email"])+'</a></p>'
+
+def hub_tour(page):
+ """Tori's tour above a hub page: accessible station list first, 3D added by hub-tour.js."""
+ tours=load("content/hub-tours.json")["hubs"]
+ if page not in tours: return ""
+ t=tours[page]
+ items="".join(f'<li data-color="{escape(s["color"],quote=True)}"><a href="{escape(s["href"],quote=True)}"><b>{escape(s["label"])}</b><span>{escape(s["say"])}</span></a></li>' for s in t["stations"])
+ return f'''<section class="hub-tour" aria-labelledby="hub-tour-title" data-ground="{escape(t["ground"],quote=True)}" data-accent="{escape(t["accent"],quote=True)}">
+<div class="hub-tour-stage" id="hub-tour-stage"><div class="hub-tour-pins" aria-hidden="true"></div></div>
+<div class="hub-tour-panel"><p class="hub-tour-eyebrow">TORI'S TOUR</p><h2 id="hub-tour-title">{escape(t["title"])}</h2>
+<div class="hub-tour-caption" id="hub-tour-caption"><p class="hub-tour-step"></p><h3></h3><p class="hub-tour-say"></p><a class="lab-link" href="#">들어가기 →</a></div>
+<div class="hub-tour-controls" hidden><button type="button" data-tour="prev">이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next">다음</button></div>
+<ol class="hub-tour-stations">{items}</ol></div></section>'''
 
 def generate_pages(data,registry):
  profile=load("content/profile.json")
@@ -62,9 +76,9 @@ def generate_pages(data,registry):
 <meta property="og:image" content="{BASE}{'assets/site/courtyard.webp' if home else 'assets/photos/garden-pond.webp'}"><meta name="twitter:card" content="summary_large_image">{robot}{ld}
 <link rel="stylesheet" href="assets/site/{css}.css"><link rel="stylesheet" href="assets/site/living-lab.css">
 <link rel="stylesheet" href="assets/site/fieldnotes.css">{cover_style}
-<script type="module" src="assets/site/{entry}.js"></script><script type="module" src="assets/site/living-lab.js"></script>
+<script type="module" src="assets/site/{entry}.js"></script>{'<script type="module" src="assets/site/hub-tour.js"></script>' if page in HUB_TOUR_PAGES else ""}<script type="module" src="assets/site/living-lab.js"></script>
 </head><body class="living-lab" data-lab-page="{page}">
-{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) if home else ""}<div id="lab-app">
+{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) if home else ""}{hub_tour(page)}<div id="lab-app">
 <section class="lab-fallback"><p class="lab-eyebrow">JOE KANG’S LIVING AI LAB</p>
 {"" if home else "<h1>"+escape(title.split(" · ")[0])+"</h1>"}
 <p>{escape(description)}</p>{contact_fallback(profile) if page=="contact" else ""}

@@ -248,3 +248,31 @@
 .lab-contact-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .lab-contact-topics article{border:1px solid #d7ddd6;border-radius:8px;padding:22px;background:#fff}
 .lab-contact-topics h3{margin:0 0 8px}.lab-contact-checklist{padding-left:1.3em;line-height:1.9}
+/* Tori's hub tour (scripts/add_hub_tours.py) */
+.hub-tour{--tour-accent:#086c63;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0;max-width:1328px;margin:22px auto 8px;border:1px solid var(--lab-line,#d7ddd6);border-radius:14px;overflow:hidden;background:#fff}
+.hub-tour-stage{position:relative;min-height:clamp(280px,40vh,430px);background:radial-gradient(ellipse at 50% 62%,var(--tour-ground,#cfdcc4) 0 34%,#eef1ea 35% 100%);overflow:hidden}
+.hub-tour-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hub-tour-stage:not(.is-live)::after{content:"🐾";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.4rem;opacity:.35}
+.hub-tour-pins{position:absolute;inset:0;pointer-events:none}
+.living-lab .hub-tour-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:0;border-radius:999px;padding:3px 10px;background:#fffdf6e8;color:#183033;font-size:.72rem;font-weight:700;line-height:1.4;box-shadow:0 2px 8px #1830332e;cursor:pointer;white-space:nowrap}
+.living-lab .hub-tour-pin[data-active],.hub-tour-stage.is-narrow .hub-tour-pin{display:none}
+.living-lab .hub-tour-pin[data-active]{background:var(--tour-accent);color:#fff}
+.hub-tour-panel{padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:10px;background:#fbfaf6}
+.hub-tour-eyebrow{margin:0!important;font-size:.72rem;letter-spacing:.16em;font-weight:700;color:var(--tour-accent)}
+.hub-tour-panel h2{font-size:clamp(1.2rem,1.8vw,1.55rem)!important}
+.hub-tour-caption{display:none;border-left:4px solid var(--tour-accent);background:#fff;padding:12px 16px;border-radius:0 8px 8px 0;min-height:150px}
+.hub-tour.is-live .hub-tour-caption{display:block}
+.hub-tour-caption h3{font-size:1.15rem!important;margin:0 0 4px!important}
+.hub-tour-step{margin:0!important;font-size:.78rem;color:#566765}
+.hub-tour-say{margin:0 0 6px!important;color:#2f4744;font-size:.97rem;line-height:1.65}
+.hub-tour-controls{display:flex;gap:8px;flex-wrap:wrap}
+.hub-tour-controls button{min-height:44px;padding:0 16px;border:1px solid var(--tour-accent);border-radius:6px;background:#fff;color:var(--tour-accent);font-weight:700;cursor:pointer}
+.hub-tour-controls button[aria-pressed=true]{background:var(--tour-accent);color:#fff}
+.hub-tour-stations{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hub-tour-stations a{display:flex;flex-direction:column;padding:8px 12px;border:1px solid var(--lab-line,#d7ddd6);border-radius:8px;background:#fff;text-decoration:none}
+.hub-tour-stations a span{font-size:.86rem;color:#566765;line-height:1.5}
+.hub-tour.is-live .hub-tour-stations{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.hub-tour.is-live .hub-tour-stations a span{display:none}
+.hub-tour-stations li[data-active] a{border-color:var(--tour-accent);box-shadow:inset 3px 0 0 var(--tour-accent)}
+@media(max-width:900px){.hub-tour{grid-template-columns:1fr;margin-inline:14px}.hub-tour-stage{min-height:260px}.hub-tour-caption{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hub-tour-pin{transition:none}}
