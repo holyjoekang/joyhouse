@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://holyjoekang.github.io/joyhouse/'
-PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html', 'legacy-letter.html', 'experiment.html', 'lesson.html'}
+PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html', 'legacy-letter.html', 'experiment.html', 'lesson.html', 'global-sales-chapter.html'}
 
 def main():
     urls = []
@@ -38,6 +38,11 @@ def main():
         for collection, page in [('experiments', 'experiment'), ('lessons', 'lesson')]:
             for item in lab.get(collection, []):
                 urls.append(BASE + page + '.html?id=' + item['id'])
+    # Book summary chapters (scripts/build_global_sales_book.py)
+    book_path = ROOT / 'content/global-sales-book.json'
+    if book_path.exists():
+        for ch in json.loads(book_path.read_text(encoding='utf-8')).get('chapters', []):
+            urls.append(BASE + 'global-sales-chapter.html?id=' + ch['id'])
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in dict.fromkeys(urls))
     xml += '</urlset>\n'
