@@ -22,7 +22,7 @@
 .field-table thead th{font-size:.78rem;color:#4a5c50}
 .field-section{margin-top:clamp(40px,5vw,74px)}
 .field-chapter{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
-.field-tools{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
 .field-tool{display:grid;grid-template-columns:1fr 34%;border-block:1px solid var(--lab-line);padding-block:19px;gap:15px;align-items:center}
 .field-tool img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .field-tool p:not(.field-kicker){margin:8px 0;font-size:.96rem;color:var(--lab-muted)}

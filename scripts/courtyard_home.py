@@ -19,7 +19,7 @@ def home_header(registry):
 ROOMS = {
     "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 지금 하는 일과 앞으로의 30년을 소개합니다."),
     "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 만든 실험의 질문과 결과를 읽고, 제작 과정을 살펴보세요."),
-    "work": ("work", "프로젝트 · 작업실", "출퇴근길에서 시작한 바로타부터 OISO까지, 직접 만든 앱과 사업 아이디어를 만나요."),
+    "work": ("work", "프로젝트 · 작업실", "여행 지도에서 지난 여정을 되짚고, 나의 서재에서 책과 독후감을 만나 보세요."),
     "learn": ("learn", "배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),
     "library": ("journal", "기록 · 서재", "책장에서 글 한 편을 골라요. 중국에서의 생활, 읽은 책, 가족에게 쓴 편지가 기다립니다."),
 }
@@ -36,7 +36,10 @@ def room_guide(stops, registry, data):
         if group == "lab":
             extra.extend(("experiment.html?id="+e["id"], e["title"]) for e in data["experiments"])
         if group == "work":
-            extra.extend((p["href"],p["title"]) for p in data["projects"] if p["href"]!="index.html")
+            direct_ids = {pick["id"] for pick in data["front"]["picks"] if pick.get("openLabel")}
+            direct_links = [(p["href"],p["title"]) for p in data["projects"] if p["id"] in direct_ids]
+            primary[1:1] = direct_links
+            extra.extend((p["href"],p["title"]) for p in data["projects"] if p["href"]!="index.html" and p.get("showInGarden", True))
         if group == "learn":
             extra.extend(("lesson.html?id="+l["id"],l["title"]) for l in data["lessons"])
         if group == "about":
