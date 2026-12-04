@@ -133,6 +133,7 @@ def safer_deploy():
           python tests/check_world_class.py
       - name: Run remaining unit checks
         run: |
+          python -m pip install beautifulsoup4==4.12.3
           python tests/check_family_letters.py
           python tests/check_validation.py
           python tests/test_asset_versioning.py
