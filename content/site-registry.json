@@ -77,7 +77,7 @@
     },
     {
       "href": "updates.html",
-      "title": "변화의 기록",
+      "title": "업데이트 기록",
       "group": "lab",
       "summary": "업데이트 릴리스 개선 이력"
     },
@@ -224,7 +224,9 @@
     "keep50plus.html": "work",
     "senior-neighborhood.html": "work",
     "retirement-bridge.htm": "work",
-    "global-sales-chapter.html": "journal"
+    "global-sales-chapter.html": "journal",
+    "ieum.html": "work",
+    "simda.html": "work"
   },
   "subnavigation": {
     "about.html": [
@@ -243,6 +245,10 @@
       [
         "guide.html",
         "처음 오신 분께"
+      ],
+      [
+        "sitemap.html",
+        "사이트맵"
       ],
       [
         "about.html#english",
@@ -288,7 +294,7 @@
     "work.html": [
       [
         "studio.html",
-        "직접 만든 앱·경력"
+        "만든 앱과 경력"
       ],
       [
         "projects.html",
@@ -369,10 +375,6 @@
     ],
     "learn.html": [
       [
-        "global-sales-book.html",
-        "해외영업 책 준비"
-      ],
-      [
         "lesson.html?id=my-first-lab",
         "내 사이트 개선하기"
       ],
@@ -401,7 +403,7 @@
     },
     "travel.html": {
       "title": "여행·중국",
-      "lead": "1996년 첫 출장부터",
+      "lead": "도시와 사람, 중국 13년",
       "text": "다녀간 도시들의 지도와 베이징·중국에서 일하고 살며 남긴 이야기.",
       "image": "assets/photos/great-wall.webp"
     },

@@ -32,7 +32,7 @@ def home_header(registry):
 
 ROOMS = {  # personal rooms first, the two AI rooms last
     "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 커리어 30년과 앞으로의 30년을 소개합니다."),
-    "library": ("journal", "서재와 글 · 여행 · 신앙과 가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
+    "library": ("journal", "서재와 글 · 여행·중국 · 신앙·가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
     "work": ("work", "작업실", "직접 만든 앱과 대표 사업, 사업 아이디어와 멘토링 기록을 둘러보세요."),
     "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 이 집을 짓고 시험한 실험의 질문과 결과를 읽어 보세요."),
     "learn": ("learn", "AI 배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),
@@ -44,6 +44,7 @@ def room_guide(stops, registry, data):
     assert {s["id"] for s in stops} == set(ROOMS)
     nav = dict(registry["navigation"])
     result = []
+    shown = set()  # addresses already listed in an earlier room
     for room_id, (group, title, description) in ROOMS.items():
         hub = group + ".html"
         primary = [(hub, nav.get(hub, {"learn.html": "배움"}.get(hub, hub)) + " 전체 보기"), *registry["subnavigation"][hub]]
@@ -66,12 +67,13 @@ def room_guide(stops, registry, data):
         def links(items):
             return "".join(f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}<span aria-hidden="true"> ↗</span></a>' if url.startswith("https://") else f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}</a>' for url,label in items)
         primary = list(dict(reversed(primary)).items())[::-1]  # one link per address, first label wins
-        used = set(url for url,_ in primary)
+        used = set(url for url,_ in primary) | shown
         more = []
         for url,label in extra:
             if url not in used:
                 more.append((url,label))
                 used.add(url)
+        shown.update(used)
         other = f'<details class="garden-more"><summary>더 둘러보기</summary><div>{links(more)}</div></details>' if more else ""
         opened = " open" if room_id=="welcome" else ""
         result.append(f'''<details class="garden-room" id="room-{room_id}" name="garden-rooms" data-id="{room_id}"{opened}>

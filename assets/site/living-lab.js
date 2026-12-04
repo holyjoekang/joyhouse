@@ -41,8 +41,13 @@ function setupProjects(items,host,filter) {
 async function home() {
   // Personal numbers and lists come from the daily-synced data; a missing file only hides its section.
   const optional = path => getJSON(path).catch(() => null);
+  root.innerHTML = frontPage(data, roomCard, {registry});
   const [timeline, cities, books, posts] = await Promise.all(["data/timeline.json","data/cities.json","data/books_top20.json","data/blog_latest.json"].map(optional));
-  root.innerHTML = frontPage(data, roomCard, {registry, timeline, cities, books, posts});
+  if (timeline || cities || books || posts) {
+    const y = scrollY;
+    root.innerHTML = frontPage(data, roomCard, {registry, timeline, cities, books, posts});
+    scrollTo(0, y);
+  }
 }
 
 function work() {
@@ -58,7 +63,7 @@ function journal() {
   const roomsByHref = new Map(data.rooms.map(room => [room.href, room]));
   const shelves = data.journalShelves.map(shelf => `<section class="journal-shelf" id="${esc(shelf.id)}">
     <h2>${esc(shelf.title)}</h2><div class="lab-room-grid">${shelf.rooms.map(href => roomCard(roomsByHref.get(href))).join("")}</div></section>`).join("");
-  root.innerHTML = heading("JOURNAL","서재와 여행, 삶의 기록","중국에서 일하며 만난 도시, 읽고 쓴 글, 자녀에게 보낸 편지를 세 갈래로 모았습니다.") +
+  root.innerHTML = heading("LIBRARY & WRITING","서재와 글","서재의 책과 독후감, 2003년부터 써 온 블로그, 좋아하는 그림, 준비 중인 책을 모았습니다.") +
     '<nav class="shelf-index" aria-label="기록 주제">'+data.journalShelves.map(shelf=>link("#"+shelf.id,shelf.title)).join("")+'</nav>'+shelves+
   '<section class="lab-map-banner"><div><p class="lab-eyebrow">EXPLORE THE HOUSE</p><h2>나에게 맞는 길로 둘러보세요.</h2><p>수채화 지도에서 방을 찾거나 3D 정원을 걸어볼 수 있습니다.</p><div class="lab-actions">'+link("sitemap.html","수채화 사이트맵","lab-button")+link("3d.html","3D 투어","lab-button secondary")+'</div></div>'+image("assets/photos/palace-roofs.webp","궁궐의 기와지붕")+'</section>';
 }

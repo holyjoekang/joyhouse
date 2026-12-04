@@ -31,12 +31,12 @@ NAVIGATION = [["about.html", "소개"], ["journal.html", "서재와 글"], ["tra
 
 SUBNAV = {
     "about.html": [["vision.html", "다음 30년 비전"], ["gallery.html#career", "커리어 일곱 장면"], ["contact.html", "연락·협업"],
-                   ["guide.html", "처음 오신 분께"], ["about.html#english", "English introduction"]],
+                   ["guide.html", "처음 오신 분께"], ["sitemap.html", "사이트맵"], ["about.html#english", "English introduction"]],
     "journal.html": [["library.html", "나의 서재"], ["blog.html", "블로그"], ["gallery.html", "그랜드 홀 갤러리"],
                      ["global-sales-book.html", "책 준비 · AI 플러스 해외영업"], ["https://holyjoekang.github.io/mybookshelf/app/", "3D 서고 앱"]],
     "travel.html": [["china.html", "중국관"], ["china-bukjunghoe.html", "북정회 포토 에세이"],
                     ["https://holyjoekang.github.io/my-travel-map/", "나의 여행 지도 앱"]],
-    "work.html": [["studio.html", "직접 만든 앱·경력"], ["projects.html", "대표 사업"], ["ideas.html", "사업 아이디어"],
+    "work.html": [["studio.html", "만든 앱과 경력"], ["projects.html", "대표 사업"], ["ideas.html", "사업 아이디어"],
                   ["validation.html", "아이디어 검증 대장"], ["mentoring.html", "스타트업 멘토링"], ["casebook.html", "실행 예시와 템플릿"],
                   ["keep50plus.html", "Keep50+"], ["senior-neighborhood.html", "라이프온 50+"], ["retirement-bridge.htm", "다음의 시간"],
                   ["https://keep121.co.kr/", "Keep121"], ["https://keepmentor.vercel.app/", "KeepMentor"]],
@@ -49,7 +49,7 @@ SUBNAV = {
 MENU_GUIDE = {
     "about.html": {"title": "소개", "lead": "토리아빠 Joe Kang", "text": "삼성 30년, 베이징과 중국에서 13년. 걸어온 길과 세 번째 30년의 비전을 소개합니다.", "image": "assets/photos/desk-notebook.webp"},
     "journal.html": {"title": "서재와 글", "lead": "읽고 쓰며 쌓은 배움", "text": "서재의 책과 독후감, 2003년부터 써 온 블로그, 좋아하는 그림, 준비 중인 책.", "image": "assets/photos/library-hall.webp"},
-    "travel.html": {"title": "여행·중국", "lead": "1996년 첫 출장부터", "text": "다녀간 도시들의 지도와 베이징·중국에서 일하고 살며 남긴 이야기.", "image": "assets/photos/great-wall.webp"},
+    "travel.html": {"title": "여행·중국", "lead": "도시와 사람, 중국 13년", "text": "다녀간 도시들의 지도와 베이징·중국에서 일하고 살며 남긴 이야기.", "image": "assets/photos/great-wall.webp"},
     "work.html": {"title": "작업실", "lead": "직접 만든 것과 만들 것", "text": "직접 만든 앱과 대표 사업, 사업 아이디어, 스타트업 멘토링과 자문의 기록.", "image": "assets/photos/coworking.webp"},
     "faith.html": {"title": "신앙·가족", "lead": "다음 세대에게 남기는 것", "text": "말씀과 일터를 잇는 신앙의 기록, 가족과 자녀에게 쓴 편지.", "image": "assets/photos/family-sunset.webp"},
     "lab.html": {"title": "AI 실험실", "lead": "ChatGPT·Claude와 함께", "text": "이 집을 짓고 가꾸며 시험한 AI 실험과, 따라 할 수 있는 AI 실습.", "image": "assets/photos/ai-render.webp"},
@@ -66,18 +66,20 @@ GROUP_OF = {  # page -> menu (file stem of its first page)
     "lab.html": "lab", "learn.html": "lab", "updates.html": "lab", "making.html": "lab",
 }
 DETAIL_GROUPS = {"faith-post.html": "faith", "faith-series.html": "faith", "legacy-letter.html": "faith", "china-bukjunghoe.html": "travel",
-                 "global-sales-chapter.html": "journal", "lesson.html": "lab", "experiment.html": "lab", "oiso.html": "lab"}
+                 "global-sales-chapter.html": "journal", "lesson.html": "lab", "experiment.html": "lab", "oiso.html": "lab", "ieum.html": "work", "simda.html": "work"}
 
 
 def registry():
     r = load("content/site-registry.json")
     r["navigation"] = NAVIGATION
     learn = r["subnavigation"].get("learn.html")  # the home garden's 물빛 교실 keeps its own lesson list
+    learn = [item for item in learn if item[0] != "global-sales-book.html"]  # the book lives under 서재와 글
     r["subnavigation"] = {**SUBNAV, "learn.html": learn}
     for p in r["pages"]:
         if p["href"] in GROUP_OF: p["group"] = GROUP_OF[p["href"]]
         if p["href"] == "index.html": p["title"], p["summary"] = "Joyhouse · 토리아빠의 집", "커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지"
         if p["href"] == "journal.html": p["title"], p["summary"] = "서재와 글", "서재의 책, 블로그, 그림, 준비 중인 책"
+        if p["href"] == "updates.html": p["title"] = "업데이트 기록"
     r["groups"].update(DETAIL_GROUPS)
     r["menuGuide"] = MENU_GUIDE
     dump("content/site-registry.json", r)
@@ -90,8 +92,6 @@ def lab_data():
                               "summary": "30년 해외영업 경험을 정리하는 책의 장별 요약.", "image": "assets/photos/desk-notebook.webp"})
     d["journalShelves"] = [
         {"title": "읽고 쓰며 남긴 기록", "id": "reading", "rooms": ["library.html", "blog.html", "gallery.html", "global-sales-book.html"]},
-        {"title": "여행과 중국의 기록", "id": "places", "rooms": ["travel.html", "china.html"]},
-        {"title": "신앙과 가족, 다음 세대에게", "id": "legacy", "rooms": ["faith.html", "family.html", "legacy.html"]},
     ]
     d["front"]["homeIntro"] = {
         "eyebrow": "JOYHOUSE · 토리아빠의 집",
@@ -120,7 +120,7 @@ def builder():
                  '<div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>토리아빠의 집</small></span></a>\n<p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지.<br>배움 · 채움 · 나눔</p>')
     replace_once(b, '''<div><h2 class="footer-h">만들고 배우기</h2><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
 <li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>''',
-                 '''<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
+                 '''<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="about.html">소개</a></li><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
 <li><a href="work.html">작업실</a></li><li><a href="faith.html">신앙·가족</a></li><li><a href="lab.html">AI 실험실</a></li></ul></div>''')
     replace_once(b, '''<li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>''',
                  '''<li><a href="vision.html">다음 30년 비전</a></li><li><a href="gallery.html#career">커리어 일곱 장면</a></li></ul></div>''')
@@ -186,7 +186,7 @@ export function frontPage(data, roomCard, extra) {'''
 
 def renderer():
     js = "assets/site/living-lab.js"
-    replace_once(js, HOME_JS_OLD, HOME_JS_NEW)
+    if "async function home()" not in read(js): replace_once(js, HOME_JS_OLD, HOME_JS_NEW)
     f = "assets/site/fieldnotes.js"
     s = read(f)
     if "function personalSections" not in s:
@@ -290,7 +290,7 @@ GARDEN_ROOMS_OLD = """ROOMS = {
 }"""
 GARDEN_ROOMS_NEW = """ROOMS = {  # personal rooms first, the two AI rooms last
     "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 커리어 30년과 앞으로의 30년을 소개합니다."),
-    "library": ("journal", "서재와 글 · 여행 · 신앙과 가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
+    "library": ("journal", "서재와 글 · 여행·중국 · 신앙·가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
     "work": ("work", "작업실", "직접 만든 앱과 대표 사업, 사업 아이디어와 멘토링 기록을 둘러보세요."),
     "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 이 집을 짓고 시험한 실험의 질문과 결과를 읽어 보세요."),
     "learn": ("learn", "AI 배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),

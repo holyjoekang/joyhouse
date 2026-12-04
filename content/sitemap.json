@@ -3,7 +3,7 @@
     {
       "id": "welcome",
       "title": "집의 입구",
-      "intro": "AI 실험장과 배움, 삶의 기록으로 이어지는 입구입니다.",
+      "intro": "토리아빠의 삶과 일, 기록으로 이어지는 입구입니다.",
       "pages": [
         {
           "href": "about.html",
@@ -43,7 +43,7 @@
         },
         {
           "href": "updates.html",
-          "title": "변화의 기록",
+          "title": "업데이트 기록",
           "description": "업데이트 릴리스 개선 이력",
           "art": 6
         },

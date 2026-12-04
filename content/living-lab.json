@@ -764,23 +764,6 @@
         "gallery.html",
         "global-sales-book.html"
       ]
-    },
-    {
-      "title": "여행과 중국의 기록",
-      "id": "places",
-      "rooms": [
-        "travel.html",
-        "china.html"
-      ]
-    },
-    {
-      "title": "신앙과 가족, 다음 세대에게",
-      "id": "legacy",
-      "rooms": [
-        "faith.html",
-        "family.html",
-        "legacy.html"
-      ]
     }
   ]
 }

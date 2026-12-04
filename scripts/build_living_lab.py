@@ -7,14 +7,14 @@ from courtyard_home import garden_hero, home_footer, home_header, identity_strip
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
 PAGES = {
- "index.html": ("home", "토리아빠의 별빛 정원 · Joyhouse", "토리와 한옥 정원을 걸으며 토리아빠가 ChatGPT·Claude로 만든 도구와 실험, AI 수업을 만납니다."),
+ "index.html": ("home", "토리아빠의 별빛 정원 · Joyhouse", "삼성 30년, 베이징·중국 13년. 토리아빠의 서재와 글, 여행, 작업실, 신앙과 가족, 그리고 AI 실험실을 담은 개인 홈페이지입니다."),
  "about.html": ("about", "토리아빠 소개 · Joyhouse", "배움·채움·나눔. 경험에서 질문을 찾고 AI와 함께 답을 만드는 토리아빠의 개인 실험장."),
  "lab.html": ("lab", "AI 실험실 · Joyhouse", "ChatGPT·Claude를 활용한 실험의 문제, 방법, 결과와 다음 질문을 기록합니다."),
  "work.html": ("work", "직접 만든 프로젝트 · Joyhouse", "직접 만든 서비스와 시제품을 체험하고 만드는 과정을 배웁니다."),
  "learn.html": ("learn", "배움과 실습 · Joyhouse", "예제·요청문·확인 기준으로 따라 하는 AI 실습. 작은 문제부터 직접 만들어 보세요."),
  "journal.html": ("journal", "서재와 글 · Joyhouse", "서재의 책과 독후감, 블로그, 좋아하는 그림, 준비 중인 책. 토리아빠가 읽고 쓰며 쌓은 배움."),
  "contact.html": ("contact", "연락·협업 제안 · Joyhouse", "해외·중국 사업 상담, 스타트업 멘토링, AI 워크숍·강연 제안을 토리아빠(Joe Kang)에게 이메일로 보내 주세요."),
- "updates.html": ("updates", "변화의 기록 · Joyhouse", "Joyhouse의 개선 이유와 변경 내용을 버전별로 기록합니다."),
+ "updates.html": ("updates", "업데이트 기록 · Joyhouse", "Joyhouse의 개선 이유와 변경 내용을 버전별로 기록합니다."),
  "search.html": ("search", "통합 검색 · Joyhouse", "Joyhouse의 페이지, 프로젝트, 실험과 수업을 찾아보세요."),
  "experiment.html": ("experiment", "실험 노트 · Joyhouse", "AI 실험의 질문, 도구, 확인한 결과와 한계를 함께 살펴봅니다."),
  "lesson.html": ("lesson", "AI 실습 · Joyhouse", "예제와 요청문을 활용해 직접 만들고, 단계별 확인 기준으로 검토합니다."),
@@ -102,9 +102,9 @@ def generate_navigation(registry):
 <div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>토리아빠의 집</small></span></a>
 <p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지.<br>배움 · 채움 · 나눔</p>
 <p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
-<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
+<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="about.html">소개</a></li><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
 <li><a href="work.html">작업실</a></li><li><a href="faith.html">신앙·가족</a></li><li><a href="lab.html">AI 실험실</a></li></ul></div>
-<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="contact.html">연락·협업 제안</a></li><li><a href="journal.html">기록의 방</a></li>
+<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="contact.html">연락·협업 제안</a></li><li><a href="about.html#english">English introduction</a></li>
 <li><a href="vision.html">다음 30년 비전</a></li><li><a href="gallery.html#career">커리어 일곱 장면</a></li></ul></div>
 <div><h2 class="footer-h">다른 길로</h2><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
 <li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
@@ -202,8 +202,8 @@ AI로 제작한 기능인지, 실행 때 AI를 호출하는 기능인지 구분�
 
 def update_discovery(registry):
  guide=load("content/guide.json")
- guide["intro"]="ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 개인 AI 실험장입니다. 체험·실습·기록 중 관심 있는 길부터 시작하세요."
- path={"id":"ai-lab","title":"AI와 만드는 방법을 배우고 싶어요","text":"실험 기록에서 질문과 검증 과정을 읽고, 예제와 요청문으로 직접 만들어 봅니다.","image":"assets/photos/desk-notebook.webp","links":[{"href":"lab.html","label":"AI 실험실"},{"href":"learn.html","label":"따라 하는 실습"},{"href":"updates.html","label":"변화의 기록"}]}
+ guide["intro"]="토리아빠가 30년 일과 삶의 기록을 모아 둔 개인 홈페이지입니다. 소개부터 읽거나 관심 있는 방부터 둘러보세요."
+ path={"id":"ai-lab","title":"AI와 만드는 방법을 배우고 싶어요","text":"실험 기록에서 질문과 검증 과정을 읽고, 예제와 요청문으로 직접 만들어 봅니다.","image":"assets/photos/desk-notebook.webp","links":[{"href":"lab.html","label":"AI 실험실"},{"href":"learn.html","label":"따라 하는 실습"},{"href":"updates.html","label":"업데이트 기록"}]}
  guide["paths"]=[path]+[p for p in guide["paths"] if p["id"]!="ai-lab"]
  new=[p for p in registry["pages"] if p["href"] in PAGES and p["href"]!="index.html"]
  targets={p["href"] for p in new}
@@ -212,7 +212,7 @@ def update_discovery(registry):
   if e[0]=="idea.html?id=oiso-daily100": e[4]="10개 쇼핑몰에서 10개씩 고르는 큐레이션 모델과 주간 순위 시제품."
  dump("content/guide.json",guide)
  sm=load("content/sitemap.json"); welcome=next(g for g in sm["groups"] if g["id"]=="welcome")
- welcome["intro"]="AI 실험장과 배움, 삶의 기록으로 이어지는 입구입니다."
+ welcome["intro"]="토리아빠의 삶과 일, 기록으로 이어지는 입구입니다."
  welcome["pages"]=[{"href":p["href"],"title":p["title"],"description":p["summary"],"art":i%16} for i,p in enumerate(new)]+[p for p in welcome["pages"] if p["href"] not in targets]
  dump("content/sitemap.json",sm)
  s=read("scripts/upgrade_site_discovery.py")
