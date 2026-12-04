@@ -12,40 +12,46 @@
           "art": 0
         },
         {
+          "href": "contact.html",
+          "title": "연락·협업 제안",
+          "description": "사업 상담, 멘토링, AI 워크숍·강연 제안을 이메일로 받습니다",
+          "art": 1
+        },
+        {
           "href": "lab.html",
           "title": "AI 실험실",
           "description": "ChatGPT Claude 실험 비교 검증 기술 레이더",
-          "art": 1
+          "art": 2
         },
         {
           "href": "work.html",
           "title": "직접 만든 프로젝트",
           "description": "앱 도구 운영 상태 시제품 체험 만드는 법",
-          "art": 2
+          "art": 3
         },
         {
           "href": "learn.html",
           "title": "배움과 실습",
           "description": "AI 교육 요청문 프롬프트 30분 실습 강의",
-          "art": 3
+          "art": 4
         },
         {
           "href": "journal.html",
           "title": "삶의 기록",
           "description": "서재 블로그 여행 중국 신앙 가족 갤러리",
-          "art": 4
+          "art": 5
         },
         {
           "href": "updates.html",
           "title": "변화의 기록",
           "description": "업데이트 릴리스 개선 이력",
-          "art": 5
+          "art": 6
         },
         {
           "href": "search.html",
           "title": "통합 검색",
           "description": "페이지 프로젝트 실험 수업 검색",
-          "art": 6
+          "art": 7
         },
         {
           "href": "index.html",

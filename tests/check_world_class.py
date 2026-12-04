@@ -28,12 +28,16 @@ for page in ("index.html", "about.html"):
         types = {n["@type"] for n in json.loads(m.group(1))["@graph"]}
         check("Person" in types, f"{page} JSON-LD lacks Person")
 
-for page in ("index.html", "about.html", "lab.html", "work.html", "learn.html", "journal.html", "updates.html", "search.html", "experiment.html", "lesson.html"):
+for page in ("index.html", "about.html", "contact.html", "lab.html", "work.html", "learn.html", "journal.html", "updates.html", "search.html", "experiment.html", "lesson.html"):
     html = (ROOT / page).read_text(encoding="utf-8")
     check('rel="icon"' in html, f"{page} has no favicon")
     check('name="twitter:card"' in html, f"{page} has no twitter:card")
     fallback = re.search(r'<section class="lab-fallback">(.*?)</section>', html, re.S)
     check(fallback and "<p></p>" not in fallback.group(1) and '<p class="lab-eyebrow"></p>' not in fallback.group(1), f"{page} renders an empty fallback paragraph")
+
+contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+check(f'href="mailto:{profile["contact"]["email"]}"' in contact, "contact.html has no working mailto fallback")
+check('href="contact.html"' in home and 'href="contact.html"' in (ROOT / "assets/site/site.js").read_text(encoding="utf-8"), "contact page is not linked from home and shared footer")
 
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 for hub in ("index.html", "about.html", "lab.html", "work.html", "learn.html", "journal.html", "updates.html"):

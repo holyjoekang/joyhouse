@@ -5,18 +5,89 @@
   "alias": "토리아빠",
   "role": "경험과 AI로 다리를 놓는 사람",
   "headline": "삼성 30년, 중국 13년의 현장 경험을 ChatGPT·Claude와 함께 다음 세대의 도구와 배움으로 바꿉니다.",
-  "proof": ["삼성 30년 · 해외사업", "베이징 7년 · 중국 총경리 6년", "기술사 · EMBA", "블로그 2,500편"],
+  "proof": [
+    "삼성 30년 · 해외사업",
+    "베이징 7년 · 중국 총경리 6년",
+    "기술사 · EMBA",
+    "블로그 2,500편"
+  ],
   "proofSource": "vision.html",
   "actions": [
-    {"href": "about.html", "label": "토리아빠 소개", "primary": true},
-    {"href": "projects.html", "label": "대표 사업 포트폴리오"},
-    {"href": "mentoring.html", "label": "스타트업 멘토링"},
-    {"href": "vision.html", "label": "다음 30년 비전"}
+    {
+      "href": "about.html",
+      "label": "토리아빠 소개",
+      "primary": true
+    },
+    {
+      "href": "contact.html",
+      "label": "연락·협업 제안"
+    },
+    {
+      "href": "projects.html",
+      "label": "대표 사업 포트폴리오"
+    },
+    {
+      "href": "mentoring.html",
+      "label": "스타트업 멘토링"
+    },
+    {
+      "href": "vision.html",
+      "label": "다음 30년 비전"
+    }
   ],
-  "sameAs": ["https://blog.naver.com/joekang", "https://github.com/holyjoekang"],
-  "knowsAbout": ["해외사업 개발", "중국 시장", "기술·물류", "스타트업 멘토링", "생성형 AI 활용"],
+  "sameAs": [
+    "https://blog.naver.com/joekang",
+    "https://github.com/holyjoekang"
+  ],
+  "knowsAbout": [
+    "해외사업 개발",
+    "중국 시장",
+    "기술·물류",
+    "스타트업 멘토링",
+    "생성형 AI 활용"
+  ],
   "seo": {
     "homeTitle": "토리아빠 Joe Kang · 경험과 AI로 다리를 놓는 사람 | Joyhouse",
     "homeDescription": "삼성 30년·중국 13년의 해외사업 경험을 ChatGPT·Claude와 연결해 도구·실험·멘토링으로 나누는 토리아빠(Joe Kang)의 개인 플랫폼."
+  },
+  "contact": {
+    "email": "joekang@naver.com",
+    "title": "함께 이야기해요",
+    "lead": "해외·중국 사업, 스타트업, AI 활용에 관한 질문과 협업 제안을 이메일로 받습니다. 토리아빠가 직접 읽고 답합니다.",
+    "topics": [
+      {
+        "id": "global",
+        "title": "해외·중국 사업개발 상담",
+        "text": "해외 진출, 중국 시장, 현지 법인 운영에서 막힌 질문을 함께 정리합니다.",
+        "subject": "[Joyhouse] 해외·중국 사업 상담"
+      },
+      {
+        "id": "mentoring",
+        "title": "스타트업 멘토링",
+        "text": "창업 아이디어와 사업 모델, 다음 검증 과제를 함께 점검합니다.",
+        "subject": "[Joyhouse] 스타트업 멘토링",
+        "more": "mentoring.html"
+      },
+      {
+        "id": "ai",
+        "title": "AI 실무 워크숍·강연",
+        "text": "ChatGPT·Claude로 일과 삶을 바꾸는 실습형 수업을 함께 설계합니다.",
+        "subject": "[Joyhouse] AI 워크숍·강연",
+        "more": "learn.html"
+      },
+      {
+        "id": "other",
+        "title": "그 밖의 이야기",
+        "text": "책, 여행, 다음 30년에 관한 이야기도 반갑습니다.",
+        "subject": "[Joyhouse] 안부와 제안"
+      }
+    ],
+    "checklist": [
+      "어떤 분이신지(소속·역할)",
+      "지금 풀고 싶은 문제",
+      "이미 해 본 것과 자료",
+      "원하는 형식과 시기"
+    ],
+    "note": "답장 시점은 일정에 따라 달라질 수 있습니다. 첫 메일에는 영업 비밀이나 개인정보를 넣지 말아 주세요. 보내신 내용은 답장 외의 목적으로 쓰지 않습니다."
   }
 }

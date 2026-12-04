@@ -242,3 +242,9 @@
 /* world-class phase 1 */
 .living-lab input:not([type=checkbox]):not([type=radio]),.living-lab select,.living-lab textarea{border-color:#6f7f78}
 /* world-class phase 1 */ end
+/* contact page */
+.lab-contact-primary{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:0 0 8px}
+.lab-contact-address{margin:0;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-contact-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.lab-contact-topics article{border:1px solid #d7ddd6;border-radius:8px;padding:22px;background:#fff}
+.lab-contact-topics h3{margin:0 0 8px}.lab-contact-checklist{padding-left:1.3em;line-height:1.9}

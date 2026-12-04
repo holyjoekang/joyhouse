@@ -13,6 +13,7 @@ PAGES = {
  "work.html": ("work", "직접 만든 프로젝트 · Joyhouse", "직접 만든 서비스와 시제품을 체험하고 만드는 과정을 배웁니다."),
  "learn.html": ("learn", "배움과 실습 · Joyhouse", "예제·요청문·확인 기준으로 따라 하는 AI 실습. 작은 문제부터 직접 만들어 보세요."),
  "journal.html": ("journal", "삶의 기록 · Joyhouse", "책과 글, 여행, 중국 생활, 신앙과 가족의 기록이 모인 토리아빠의 집."),
+ "contact.html": ("contact", "연락·협업 제안 · Joyhouse", "해외·중국 사업 상담, 스타트업 멘토링, AI 워크숍·강연 제안을 토리아빠(Joe Kang)에게 이메일로 보내 주세요."),
  "updates.html": ("updates", "변화의 기록 · Joyhouse", "Joyhouse의 개선 이유와 변경 내용을 버전별로 기록합니다."),
  "search.html": ("search", "통합 검색 · Joyhouse", "Joyhouse의 페이지, 프로젝트, 실험과 수업을 찾아보세요."),
  "experiment.html": ("experiment", "실험 노트 · Joyhouse", "AI 실험의 질문, 도구, 확인한 결과와 한계를 함께 살펴봅니다."),
@@ -28,11 +29,15 @@ def dump(path,data): write(path,json.dumps(data,ensure_ascii=False,indent=2)+"\n
 def json_ld(profile, page):
  """Person + WebSite structured data from content/profile.json (home and about only)."""
  person={"@type":"Person","@id":BASE+"#person","name":profile["name"],"alternateName":profile["alias"],
-  "url":BASE+"about.html","description":profile["headline"],"sameAs":profile["sameAs"],"knowsAbout":profile["knowsAbout"]}
+  "url":BASE+"about.html","description":profile["headline"],"sameAs":profile["sameAs"],"knowsAbout":profile["knowsAbout"],"email":"mailto:"+profile["contact"]["email"]}
  site={"@type":"WebSite","@id":BASE+"#website","name":"Joyhouse","url":BASE,"inLanguage":"ko-KR",
   "publisher":{"@id":BASE+"#person"},"potentialAction":{"@type":"SearchAction","target":BASE+"search.html?q={query}","query-input":"required name=query"}}
- graph=[person,site] if page=="home" else [person,{"@type":"ProfilePage","url":BASE+"about.html","mainEntity":{"@id":BASE+"#person"}}]
+ graph=[person,site] if page=="home" else [person,{"@type":"ContactPage" if page=="contact" else "ProfilePage","url":BASE+page+".html","mainEntity":{"@id":BASE+"#person"}}]
  return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("</","<\\/")+'</script>'
+
+def contact_fallback(profile):
+ c=profile["contact"]
+ return '<p><a class="lab-button" href="mailto:'+escape(c["email"],quote=True)+'">'+escape(c["email"])+'</a></p>'
 
 def generate_pages(data,registry):
  profile=load("content/profile.json")
@@ -41,7 +46,7 @@ def generate_pages(data,registry):
   robot='<meta name="robots" content="noindex,follow">' if page=="search" else ""
   home = page == "home"
   if home: title,description=profile["seo"]["homeTitle"],profile["seo"]["homeDescription"]
-  ld=json_ld(profile,page) if page in ("home","about") else ""
+  ld=json_ld(profile,page) if page in ("home","about","contact") else ""
   css = "front-base" if home else "site"
   entry = "garden-entry" if home else "site"
   garden = garden_hero(load("content/courtyard.json"),registry,data) if home else ""
@@ -62,7 +67,7 @@ def generate_pages(data,registry):
 {home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) if home else ""}<div id="lab-app">
 <section class="lab-fallback"><p class="lab-eyebrow">JOE KANG’S LIVING AI LAB</p>
 {"" if home else "<h1>"+escape(title.split(" · ")[0])+"</h1>"}
-<p>{escape(description)}</p>
+<p>{escape(description)}</p>{contact_fallback(profile) if page=="contact" else ""}
 <nav aria-label="콘텐츠 바로가기">{links}</nav></section></div>
 <noscript><p>브라우저에서 JavaScript를 켜면 실험과 비교 노트를 이용할 수 있습니다. <a href="downloads/weekly-data.md">주간 순위 실습 자료</a>와 <a href="downloads/workshop-guide.md">워크숍 가이드</a>는 바로 읽을 수 있습니다.</p></noscript>
 </main>{home_footer() if home else ""}</body></html>
@@ -85,7 +90,7 @@ def generate_navigation(registry):
 <p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
 <div><h2 class="footer-h">만들고 배우기</h2><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
 <li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>
-<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="journal.html">기록의 방</a></li>
+<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="contact.html">연락·협업 제안</a></li><li><a href="journal.html">기록의 방</a></li>
 <li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>
 <div><h2 class="footer-h">다른 길로</h2><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
 <li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
