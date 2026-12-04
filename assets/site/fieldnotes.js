@@ -30,7 +30,7 @@ export function frontPage(data, roomCard) {
     <section class="field-section field-workshop"><div><p class="field-kicker">AI 수업</p><h2>같은 요청으로 두 답을 받아보세요.</h2>
     <p>ChatGPT와 Claude가 같은 회의 메모를 어떻게 요약하는지 살펴보고, 원문으로 확인한 내용을 비교 노트에 남깁니다.</p></div>
     <div><a class="lab-button" href="lesson.html?id=evidence-first#compare">비교 노트 열기</a><a class="lab-link" href="learn.html">실습 전체 →</a></div></section>
-    <section class="field-section" id="house">${chapter("강신조의 기록","journal.html","기록의 방 전체")}
+    <section class="field-section" id="house">${chapter("토리아빠의 기록","journal.html","기록의 방 전체")}
     <div class="lab-room-grid">${archived.map(roomCard).join("")}</div></section>
     <p class="field-imprint"><a href="updates.html">Joyhouse v${esc(data.version)} · 변경 기록</a><a href="sitemap.html">수채화 사이트맵 →</a></p>`;
 }

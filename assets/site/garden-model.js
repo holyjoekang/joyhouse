@@ -1,9 +1,15 @@
 // Coordinates are in garden metres. Both the poster and WebGL use this model.
-export const view = {eye:[11,13,17],target:[0,0.95,0],width:21,aspect:1.62,sky:"#e8e9d7"};
+export const view = {eye:[11,13,17],target:[0,0.95,0],width:19.8,aspect:1.62,sky:"#243957"};
 export const houses = [
   {id:"lab", name:"AI 실험실", href:"lab.html", x:-2.9,z:-2.35,w:4.2,d:2.5,roof:"#425a62",accent:"#bc6044"},
   {id:"work",name:"작업실",href:"work.html",x:3.6,z:-2.25,w:3.25,d:2.2,roof:"#59726d",accent:"#446e68"},
   {id:"library",name:"서재",href:"library.html",x:-4.4,z:2.05,w:2.65,d:1.8,roof:"#655e62",accent:"#a17549"}
+];
+// Each stop has a visible landmark, an approach point on the footpath and a pin above it.
+export const stops = [
+  ...houses.map(h=>({...h,gate:[h.x,h.z+h.d/2+.64],pinHeight:2.55})),
+  {id:"welcome",name:"달맞이 문",href:"about.html",x:-1.55,z:3.76,gate:[-1.52,3.35],pinHeight:1.67},
+  {id:"learn",name:"물빛 교실",href:"learn.html",x:4.62,z:2.65,gate:[2.65,2.15],pinHeight:2.05}
 ];
 export const spawn = {x:0.35,z:2.45};
 export const dogScale = 2.45;
@@ -47,12 +53,21 @@ function builder(){
 export function makeGarden(){
   const b=builder(),{block,prism,oval,crown,face}=b;
   const island=[[-7.8,-4.25],[-6.9,-5.1],[6.8,-5.1],[7.8,-4.2],[7.8,4.1],[6.85,5.1],[-6.75,5.1],[-7.8,4.12]];
-  oval(.35,-.72,.3,8.25,5.57,"#d1d3bf",.01,40);
-  prism(0,-.64,0,island,.49,"#ac9779");prism(0,-.15,0,island,.16,"#a5b985");
-  block(.4,.012,.13,13.1,.033,1.05,"#dfccaa");block(.37,.016,2.4,1.1,.04,4.9,"#dfccaa");
+  // Taper the floating rock into faceted strata visible along the front edge.
+  const layers=[[1,.02],[1,-.25],[.92,-.63],[.72,-1.04],[.44,-1.28]];
+  const slate=["#568476","#45696d","#374e66","#38465b"];
+  for(let j=0;j<layers.length-1;j++){
+    const [a,y0]=layers[j],[c,y1]=layers[j+1];
+    for(let i=0;i<island.length;i++){
+      const p=island[i],q=island[(i+1)%island.length];
+      face([[p[0]*a,y0,p[1]*a],[q[0]*a,y0,q[1]*a],[q[0]*c,y1,q[1]*c],[p[0]*c,y1,p[1]*c]],tint(slate[j],.78+.045*i));
+    }
+  }
+  prism(0,-.08,0,island,.10,"#82a68a");
+  block(.4,.012,.13,13.1,.033,1.05,"#d8bd98");block(.37,.016,2.4,1.1,.04,4.9,"#d8bd98");
   for(let i=0;i<6;i++)oval(.36+Math.sin(i*2)*.08,.06,.72+i*.72,.39,.20,i%2?"#bfbaa9":"#cdc8b5",.04,7);
   const pond=[[0,-1.28],[1.7,-1.16],[2.18,-.3],[1.66,1.13],[.15,1.55],[-1.65,1.2],[-2.1,.1],[-1.47,-.98]];
-  prism(4.18,.015,2.38,pond,.07,"#899c84");prism(4.18,.087,2.38,pond.map(([x,z])=>[x*.90,z*.87]),.012,"#70b9b0");
+  prism(4.18,.015,2.38,pond,.07,"#899c84");prism(4.18,.087,2.38,pond.map(([x,z])=>[x*.90,z*.87]),.012,"#48acba");
   for(let i=0;i<5;i++)block(3.25+(i%3)*.76,.107,2.02+(i>>1)*.45,.45,.01,.035,"#b9dad0");
   // A small wooden crossing on the rim of the pond.
   for(let i=0;i<9;i++)block(2.63,.19+Math.sin(i*Math.PI/8)*.10,1.18+i*.21,1,.12,.198,"#b38862");
@@ -68,7 +83,7 @@ export function makeGarden(){
     const front=z+d/2+.026;
     for(let i=0;i<4;i++)block(x-w/2+i*w/3,.38,front,.11,1.38,.15,"#885d45");
     for(let bay=0;bay<3;bay++){const cx=x-w/2+(bay+.5)*w/3,ww=w*.25;
-      block(cx,.60,front+.014,ww,.82,.038,bay===1?accent:"#879d91");
+      block(cx,.60,front+.014,ww,.82,.038,bay===1?accent:"#ffd797");
       for(let n=-1;n<=1;n++)block(cx+n*ww*.26,.65,front+.045,.035,.7,.037,"#d6c29e");
       for(const y of [.87,1.15])block(cx,y,front+.047,ww,.045,.035,"#dbc9a6");
     }
@@ -92,7 +107,7 @@ export function makeGarden(){
   // Garden wall, trees, stone lamps and a cluster of glazed jars.
   block(-.25,.03,-4.58,12.2,.61,.20,"#ddd1b5");block(-.25,.64,-4.58,12.34,.13,.37,"#76817a");
   for(const x of [-6,-4,-2,0,2,4,5.8])block(x,.05,-4.58,.13,.62,.23,"#a88c6f");
-  const trees=[[-6.55,-3.2,1.15,"#639578"],[-5.7,-4.25,.76,"#809966"],[-.55,-4.15,1.06,"#d39a56"],[6.25,-2.9,1.06,"#63886a"],[6.7,.1,.8,"#95ab6a"],[-6.45,2.2,.83,"#bc7651"],[-2.25,3.65,.67,"#96a875"],[5.7,3.55,.70,"#829b62"]];
+  const trees=[[-6.55,-3.2,1.15,"#639578"],[-5.7,-4.25,.76,"#809966"],[-.55,-4.15,1.06,"#db9d6b"],[6.25,-2.9,1.06,"#63886a"],[6.7,.1,.8,"#95ab6a"],[-6.45,2.2,.83,"#cd8896"],[5.7,3.55,.70,"#829b62"]];
   for(const [x,z,r,c] of trees){
     oval(x+.18,.025,z+.14,r,r*.67,"#8ca477",.023);
     block(x,.02,z,r*.23,r*1.55,r*.21,"#846d4d");
@@ -101,10 +116,44 @@ export function makeGarden(){
   }
   for(const [x,z] of [[-1.48,.68],[1.14,-.44],[-5.6,.28],[1.12,3.65]]){
     block(x,.04,z,.26,.13,.26,"#aaa895");block(x,.17,z,.14,.40,.14,"#c2bda7");
-    block(x,.55,z,.32,.22,.32,"#ebd69d");block(x,.77,z,.42,.10,.42,"#64766c");
+    block(x,.55,z,.32,.22,.32,"#fff1af");block(x,.77,z,.42,.10,.42,"#64766c");
   }
   for(const [x,z,r] of [[6.12,1.7,.4],[5.65,3.33,.33],[1.98,3.37,.28],[-6.28,3.68,.28],[-6,3.49,.20]])crown(x,.028,z,r,r*.95,"#a4a398");
   for(const [x,z,r] of [[4.8,-.75,.2],[5.28,-.65,.27],[5.01,-.31,.19]]){crown(x,.04,z,r,r*1.85,"#8e6953");oval(x,.04+r*1.7,z,r*.65,r*.65,"#6d5143",.05);}
+  // A moon gate frames the path. Each stone is a separate visible facet.
+  const gx=-1.55,gz=3.76;
+  b.setZone("welcome");
+  oval(gx,.03,gz,.84,.44,"#8e9e97",.12,12);
+  for(let j=0;j<16;j++){
+    const a=(j/16)*2*Math.PI,c=((j+1)/16)*2*Math.PI;
+    const p=(t,r,z)=>[gx+Math.cos(t)*r,1.02+Math.sin(t)*r,z];
+    const front=gz+.12,back=gz-.12;
+    face([p(a,.83,front),p(c,.83,front),p(c,.61,front),p(a,.61,front)],j%4===0?"#ffdd9b":"#eac895");
+    face([p(a,.83,back),p(c,.83,back),p(c,.83,front),p(a,.83,front)],"#b69984");
+    face([p(a,.61,front),p(c,.61,front),p(c,.61,back),p(a,.61,back)],"#b09578");
+  }
+  // An open book and a lantern on a small timber deck over the pond.
+  b.setZone("learn");
+  const px=4.62,pz=2.65;
+  for(let j=0;j<8;j++)block(px-.88+j*.25,.18,pz,.24,.13,1.55,"#ab7859");
+  for(const x of [px-.77,px+.77])for(const z of [pz-.59,pz+.59])block(x,.07,z,.14,.24,.14,"#815d53");
+  block(px,.31,pz,.24,.64,.22,"#855f4e");block(px,.92,pz,1.05,.10,.66,"#a27254");
+  face([[px-.60,1.25,pz-.36],[px,1.06,pz-.36],[px,1.06,pz+.36],[px-.60,1.25,pz+.36]],"#f8ddaa");
+  face([[px,1.06,pz-.36],[px+.60,1.23,pz-.36],[px+.60,1.23,pz+.36],[px,1.06,pz+.36]],"#fff2cb");
+  for(const dir of [-1,1])for(let i=0;i<3;i++){
+    const z=pz-.18+i*.15;
+    face([[px+dir*.13,1.109,z],[px+dir*.48,1.215,z],[px+dir*.48,1.215,z+.027],[px+dir*.13,1.109,z+.027]],"#b38b6e");
+  }
+  b.setZone("");
+  // Amber paper lanterns and violet mineral seams carry the twilight palette onto the island.
+  for(const [x,z] of [[-5.15,.01],[1.48,.31],[6.03,2.35],[-2.57,3.83]]){
+    block(x,.06,z,.064,1.52,.064,"#775c52");block(x+.16,1.54,z,.38,.055,.055,"#89684e");
+    block(x+.32,1.41,z,.025,.14,.025,"#bd9776");
+    oval(x+.32,1.13,z,.16,.16,"#ffcd85",.29,8);oval(x+.32,1.39,z,.16,.16,"#9c6354",.044,8);
+  }
+  for(const [x,y,z,r] of [[-5,-.52,4.46,.20],[4.8,-.46,4.58,.16],[7.20,-.35,1.6,.23],[-5.45,-.42,4.39,.12]]){
+    crown(x,y-.54,z,r,.72,"#9e9cce");
+  }
   return b.faces;
 }
 

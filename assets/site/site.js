@@ -59,16 +59,16 @@ function footer() {
  document.body.insertAdjacentHTML("beforeend", `
 <footer class="site-footer"><div class="wrap"><div class="cols">
 <div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Living AI Lab</small></span></a>
-<p>ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 강신조의 개인 AI 실험장.<br>배움 · 채움 · 나눔</p>
+<p>ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 토리아빠의 개인 AI 실험장.<br>배움 · 채움 · 나눔</p>
 <p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
 <div><h4>만들고 배우기</h4><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
 <li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>
-<div><h4>삶과 경험</h4><ul><li><a href="about.html">강신조 소개</a></li><li><a href="journal.html">기록의 방</a></li>
+<div><h4>삶과 경험</h4><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="journal.html">기록의 방</a></li>
 <li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>
 <div><h4>다른 길로</h4><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
 <li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
 <li><a href="https://github.com/holyjoekang/joyhouse" target="_blank" rel="noopener noreferrer">공개 소스 ↗</a></li></ul></div></div>
-<div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 강신조</span>
+<div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
 <span><a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div></div></footer>
 <dialog class="lightbox" aria-label="작품 크게 보기"><button type="button" class="lightbox-close" aria-label="크게 보기 닫기">닫기</button><img alt=""><p></p></dialog>`);
 }

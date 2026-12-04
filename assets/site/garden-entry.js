@@ -6,6 +6,47 @@ const toggle = document.getElementById("garden-start");
 const pick = document.getElementById("garden-pick");
 const enter = document.getElementById("garden-enter");
 const status = document.getElementById("garden-status");
+const guide = document.getElementById("garden-guide");
+const whisper = document.getElementById("garden-whisper");
+const zoom = document.getElementById("garden-expand");
+let closestRoom=null, shownRoom=null;
+function showNearby(id) {
+  closestRoom=id;
+  // A visitor following a keyboard link can finish reading as Tori walks on.
+  if (whisper.contains(document.activeElement) || (matchMedia("(hover: hover)").matches && whisper.matches(":hover"))) return;
+  if (id===shownRoom) return;
+  shownRoom=id;
+  whisper.hidden=!id;
+  if (!id) return;
+  const detail=document.getElementById("room-"+id);
+  if (!guide.open) detail.open=true;
+  whisper.querySelector("strong").textContent=detail.querySelector("summary").textContent;
+  whisper.querySelector("p").textContent=detail.querySelector(".room-content p").textContent;
+  const shortcuts=[...detail.querySelectorAll(".room-content nav > a")].slice(1,3);
+  whisper.querySelector(".whisper-links").replaceChildren(...shortcuts.map(link=>link.cloneNode(true)));
+}
+whisper.addEventListener("focusout",()=>queueMicrotask(()=>showNearby(closestRoom)));
+whisper.addEventListener("pointerleave",()=>showNearby(closestRoom));
+whisper.querySelector("button").addEventListener("click",()=>{
+  const detail=document.getElementById("room-"+shownRoom);
+  if (!detail) return;
+  guide.open=detail.open=true;
+  detail.querySelector("summary").focus({preventScroll:true});
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && guide.open) {
+    guide.open=false;guide.querySelector("summary").focus({preventScroll:true});
+  }
+});
+document.addEventListener("pointerdown",event=>{
+  if(guide.open && !guide.contains(event.target))guide.open=false;
+});
+zoom.addEventListener("click",()=>{
+  if(!live)return;
+  const follow=zoom.getAttribute("aria-pressed")!=="true";
+  zoom.setAttribute("aria-pressed",String(follow));zoom.textContent=follow?"정원 전체":"토리 가까이";
+  live.setFollow(follow);
+});
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const connection = navigator.connection;
 let live = null, pending = null, manual = false;
@@ -17,6 +58,8 @@ function closeGarden(message) {
   toggle.textContent = "3D 산책 시작";
   toggle.setAttribute("aria-pressed","false");
   enter.hidden = true;
+  zoom.hidden=true;zoom.textContent="토리 가까이";zoom.setAttribute("aria-pressed","false");
+  showNearby(null);
   status.textContent = message;
 }
 async function openGarden(focus) {
@@ -27,7 +70,8 @@ async function openGarden(focus) {
   pending = (async () => {
     try {
       const {mountGarden} = await import("./garden-scene.js");
-      live = mountGarden(stage, () => closeGarden("가벼운 지도에서 건물 이름을 눌러 들어가세요."));
+      live = mountGarden(stage, () => closeGarden("가벼운 지도에서 건물 이름을 눌러 들어가세요."),showNearby);
+      zoom.hidden=false;
       stage.dataset.state = "live";
       toggle.textContent = "지도로 보기";
       toggle.setAttribute("aria-pressed","true");
