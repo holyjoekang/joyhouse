@@ -551,3 +551,25 @@ section.house { padding-top: 72px; }
 [aria-busy="true"] > .load-error .load-retry { opacity: .6; pointer-events: none; }
 @media (max-width: 1080px) { .site-header .nav { max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Living AI Lab shared navigation */
+body{font-size:18px}
+.site-header{background:rgba(247,245,239,.96);border-color:#d7ddd6}
+.site-header .wrap{max-width:1328px;height:76px}
+.site-header .brand{font-family:Georgia,"Noto Serif KR",serif;font-size:1.45rem;color:#183033}
+.site-header .brand-mark{width:38px;height:38px}
+.brand small{letter-spacing:.12em;font-size:.62rem;color:#526961}
+.nav a{border-radius:4px;font-size:.9rem;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=page],.nav a[aria-current=location]{background:#e4ece2;color:#075f56;font-weight:700}
+.nav .nav-search{margin-left:16px;border-left:1px solid #c6d1c7;border-radius:0}
+.nav .btn-3d{background:#086c63;font-size:.82rem;padding-inline:15px}
+.nav .btn-3d:hover{background:#054e47}
+.site-header a:focus-visible,.site-footer a:focus-visible{outline:3px solid #b46122;outline-offset:3px}
+.site-footer{background:#e9ede4;color:#243e37;border-top:1px solid #d0d9cb;margin-top:0}
+.site-footer .wrap{max-width:1328px}.site-footer .brand{color:#183033}
+.site-footer p,.site-footer a{color:inherit}
+.site-footer h4{color:#183033;font-family:var(--sans);font-size:.9rem}
+.site-footer .footer-independence{font-size:.75rem;color:#56675e}
+.site-footer .bottom{border-color:#c5d0c0;color:#4c6257}
+@media(max-width:1080px){.nav{top:76px;background:#f7f5ef}.nav a{justify-content:flex-start}.nav .nav-search{margin-left:0;border-left:0;border-top:1px solid #d2dbcf}.nav .btn-3d{justify-content:center}}
+@media(max-width:560px){body{font-size:17px}.site-header .wrap{height:65px;padding-inline:18px}.site-header .brand{font-size:1.25rem}.site-header .brand-mark{width:32px;height:32px}.nav{top:65px}.site-footer .cols{gap:28px}.site-footer .bottom{font-size:.75rem}}

@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://holyjoekang.github.io/joyhouse/'
-PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html', 'legacy-letter.html'}
+PARAMETER_PAGES = {'idea.html', 'idea-service.html', 'faith-post.html', 'faith-series.html', 'legacy-letter.html', 'experiment.html', 'lesson.html'}
 
 def main():
     urls = []
@@ -31,6 +31,13 @@ def main():
     if letters_path.exists():
         for item in json.loads(letters_path.read_text(encoding='utf-8')).get('letters', []):
             urls.append(BASE + 'legacy-letter.html?id=' + item['id'])
+    # Living AI Lab query routes
+    lab_path = ROOT / 'content/living-lab.json'
+    if lab_path.exists():
+        lab = json.loads(lab_path.read_text(encoding='utf-8'))
+        for collection, page in [('experiments', 'experiment'), ('lessons', 'lesson')]:
+            for item in lab.get(collection, []):
+                urls.append(BASE + page + '.html?id=' + item['id'])
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in dict.fromkeys(urls))
     xml += '</urlset>\n'

@@ -198,3 +198,11 @@ node --test tests/direct.test.mjs
 ### 도시 뒤편 자연 경관
 
 기존 반지름 520m의 원형 산 능선을 제거하고, 도시·산책길 좌표를 피해 북쪽 산맥과 숲, 동쪽 및 북서쪽 호수·폭포를 생성합니다. 산맥은 사각형 전체 지도 범위 안에 보이며 도시 입구와 길은 평지로 남깁니다. 나무 850그루는 3개 인스턴스 메시로 그립니다. 별도 그림자·반사 렌더링 없이 폭포 무늬만 가까이 있을 때 10Hz로 갱신합니다. `node --test tests/travel-nature.test.mjs`로 모든 도시와 길의 여유 공간을 검사합니다.
+
+
+<!-- LIVING-AI-LAB -->
+## Living AI Lab
+
+ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 개인 AI 실험장. 소개·AI 실험실·프로젝트·배움·기록의 다섯 입구에서 기존 방과 앱을 연결합니다.
+
+콘텐츠는 content/living-lab.json, 탐색 구조는 content/site-registry.json에서 관리합니다. 변경 후 python scripts/build_living_lab.py로 페이지와 실습 자료를 생성합니다. 운영·검증 절차는 [Living AI Lab 기준](docs/living-ai-lab-principles.md)을 따릅니다.
