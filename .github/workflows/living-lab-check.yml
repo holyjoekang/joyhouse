@@ -30,7 +30,9 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
       - name: Test real browser journeys
-        run: python tests/browser_living_lab.py
+        run: |
+          python tests/browser_living_lab.py
+          python tests/browser_courtyard.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

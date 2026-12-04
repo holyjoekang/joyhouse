@@ -1,0 +1,23 @@
+[
+  {
+    "id": "lab",
+    "title": "AI 실험실",
+    "href": "lab.html",
+    "left": 44.49,
+    "top": 24.73
+  },
+  {
+    "id": "work",
+    "title": "작업실",
+    "href": "work.html",
+    "left": 70.21,
+    "top": 38.99
+  },
+  {
+    "id": "library",
+    "title": "서재",
+    "href": "library.html",
+    "left": 27.11,
+    "top": 36.09
+  }
+]

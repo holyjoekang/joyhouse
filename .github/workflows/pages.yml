@@ -52,7 +52,7 @@ jobs:
           sed -i "s#src/main.js#src-$V/main.js#" 3d.html
           grep -q "src-$V/main.js" 3d.html
           python scripts/version_site_assets.py --version "$V"
-          grep -q "site.js?v=$V" index.html
+          grep -q "garden-entry.js?v=$V" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
