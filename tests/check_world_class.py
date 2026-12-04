@@ -62,3 +62,12 @@ for hub, tour in tours.items():
 if errors:
     raise SystemExit("FAIL:\n- " + "\n- ".join(errors))
 print("PASS: hub tours, privacy, identity strip, JSON-LD, favicons, sitemap hubs, image weight and deploy scope.")
+
+
+# Children's names never appear on the public site (scripts/anonymize_children.py).
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "scripts"))
+from anonymize_children import LEFTOVER as _NAMES
+for _p in [*(ROOT / "content/letters").glob("*.json"), ROOT / "content/family-letters.json", ROOT / "content/faith.json"]:
+    assert not _NAMES.search(_p.read_text(encoding="utf-8")), f"child name in {_p.name}"
+print("PASS: children appear only as 아들 and 딸.")
