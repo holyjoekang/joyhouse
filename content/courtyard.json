@@ -1,8 +1,8 @@
 [
   {
-    "id": "lab",
-    "title": "AI 실험실",
-    "href": "lab.html",
+    "id": "about",
+    "title": "소개 · 사랑채",
+    "href": "about.html",
     "left": 44.15,
     "top": 23.9
   },
@@ -15,22 +15,22 @@
   },
   {
     "id": "library",
-    "title": "서재",
-    "href": "library.html",
+    "title": "서재와 글",
+    "href": "journal.html",
     "left": 25.72,
     "top": 35.95
   },
   {
-    "id": "welcome",
-    "title": "달맞이 문",
-    "href": "about.html",
+    "id": "travel",
+    "title": "여행·중국",
+    "href": "travel.html",
     "left": 33.11,
     "top": 54.62
   },
   {
-    "id": "learn",
-    "title": "물빛 교실",
-    "href": "learn.html",
+    "id": "lab",
+    "title": "AI 실험실",
+    "href": "lab.html",
     "left": 62.32,
     "top": 62.08
   }

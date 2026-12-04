@@ -30,14 +30,14 @@ def home_header(registry):
 <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav class="nav" id="nav" aria-label="주 메뉴">{items}<a class="nav-search" href="search.html">검색</a><a class="btn-3d" href="3d.html">3D 투어</a></nav></div></header>'''
 
-ROOMS = {  # personal rooms first, the two AI rooms last
-    "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 커리어 30년과 앞으로의 30년을 소개합니다."),
-    "library": ("journal", "서재와 글 · 여행·중국 · 신앙·가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
+ROOMS = {  # menu order: the person's rooms first, the AI pavilion last
+    "about": ("about", "소개 · 사랑채", "정원 한가운데 사랑채에서 집주인 토리아빠를 만나요. 커리어 30년과 앞으로의 30년을 소개합니다."),
+    "library": ("journal", "서재와 글 · 신앙·가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 말씀 노트, 가족에게 쓴 편지가 기다립니다."),
+    "travel": ("travel", "여행·중국 · 달맞이 문", "달 모양 문을 나서면 1996년부터 다녀간 도시와 베이징·중국 13년의 이야기가 펼쳐집니다."),
     "work": ("work", "작업실", "직접 만든 앱과 대표 사업, 사업 아이디어와 멘토링 기록을 둘러보세요."),
-    "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 이 집을 짓고 시험한 실험의 질문과 결과를 읽어 보세요."),
-    "learn": ("learn", "AI 배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),
+    "lab": ("lab", "AI 실험실 · 물빛 정자", "물 위 작은 정자에서 ChatGPT·Claude로 이 집을 짓고 시험한 실험과 따라 하는 AI 실습을 만나요."),
 }
-ALSO = {"journal": ("travel", "faith")}  # the library room also opens the travel and faith menus
+ALSO = {"journal": ("faith",), "lab": ("learn",)}  # rooms that also open a second menu
 
 def room_guide(stops, registry, data):
     """Use the shared navigation registry so a new submenu also appears in the garden."""
@@ -51,7 +51,7 @@ def room_guide(stops, registry, data):
         extra = [(p["href"],p["title"]) for p in registry["pages"] if p["group"] == group]
         for other_group in ALSO.get(group, ()):
             other_hub = other_group + ".html"
-            primary += [(other_hub, nav[other_hub]), *registry["subnavigation"].get(other_hub, [])]
+            primary += [(other_hub, nav.get(other_hub, "배움과 실습")), *registry["subnavigation"].get(other_hub, [])]
             extra += [(p["href"],p["title"]) for p in registry["pages"] if p["group"] == other_group]
         if group == "lab":
             extra.extend(("experiment.html?id="+e["id"], e["title"]) for e in data["experiments"])
@@ -60,7 +60,7 @@ def room_guide(stops, registry, data):
             direct_links = [(p["href"],p["title"]) for p in data["projects"] if p["id"] in direct_ids]
             primary[1:1] = direct_links
             extra.extend((p["href"],p["title"]) for p in data["projects"] if p["href"]!="index.html" and p.get("showInGarden", True))
-        if group == "learn":
+        if group == "lab":
             extra.extend(("lesson.html?id="+l["id"],l["title"]) for l in data["lessons"])
         if group == "about":
             extra.append(("search.html","통합 검색"))
@@ -75,7 +75,7 @@ def room_guide(stops, registry, data):
                 used.add(url)
         shown.update(used)
         other = f'<details class="garden-more"><summary>더 둘러보기</summary><div>{links(more)}</div></details>' if more else ""
-        opened = " open" if room_id=="welcome" else ""
+        opened = " open" if room_id=="about" else ""
         result.append(f'''<details class="garden-room" id="room-{room_id}" name="garden-rooms" data-id="{room_id}"{opened}>
 <summary><i aria-hidden="true"></i>{escape(title)}</summary><div class="room-content"><p>{escape(description)}</p>
 <nav aria-label="{escape(title)} 세부 메뉴">{links(primary)}{other}</nav></div></details>''')
@@ -86,7 +86,7 @@ def garden_hero(stops,registry,data):
     sections = room_guide(stops,registry,data)
     return f'''<section class="garden-cover" aria-labelledby="garden-title">
 <div class="garden-frame" id="garden-frame"><div class="garden-stage" id="garden-stage" data-state="map">
-<div class="map-plane"><img class="garden-poster" src="assets/site/courtyard.webp" width="1166" height="720" fetchpriority="high" alt="달빛 아래 떠 있는 한옥 정원. 토리가 달맞이 문과 물빛 교실 사이를 걷는다.">
+<div class="map-plane"><img class="garden-poster" src="assets/site/courtyard.webp" width="1166" height="720" fetchpriority="high" alt="달빛 아래 떠 있는 한옥 정원. 토리가 사랑채 앞뜰과 달맞이 문 사이를 걷는다.">
 <nav class="garden-pins" aria-label="정원 공간">{pins}</nav></div></div>
 <header class="garden-heading"><a class="garden-author" href="about.html">토리아빠의 Joyhouse</a>
 <h1 id="garden-title">토리의 별빛 정원</h1><p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 집</p></header>
