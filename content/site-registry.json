@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "navigation": [
+    [
+      "about.html",
+      "소개"
+    ],
+    [
+      "lab.html",
+      "AI 실험실"
+    ],
+    [
+      "work.html",
+      "프로젝트"
+    ],
+    [
+      "learn.html",
+      "배움"
+    ],
+    [
+      "journal.html",
+      "기록"
+    ]
+  ],
+  "pages": [
+    {
+      "href": "index.html",
+      "title": "Joyhouse · Living AI Lab",
+      "group": "home",
+      "summary": "ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 개인 AI 실험장"
+    },
+    {
+      "href": "about.html",
+      "title": "강신조 · 소개",
+      "group": "about",
+      "summary": "배움 채움 나눔, 지금 하는 일, 커리어와 다음 30년"
+    },
+    {
+      "href": "lab.html",
+      "title": "AI 실험실",
+      "group": "lab",
+      "summary": "ChatGPT Claude 실험 비교 검증 기술 레이더"
+    },
+    {
+      "href": "work.html",
+      "title": "직접 만든 프로젝트",
+      "group": "work",
+      "summary": "앱 도구 운영 상태 시제품 체험 만드는 법"
+    },
+    {
+      "href": "learn.html",
+      "title": "배움과 실습",
+      "group": "learn",
+      "summary": "AI 교육 요청문 프롬프트 30분 실습 강의"
+    },
+    {
+      "href": "journal.html",
+      "title": "삶의 기록",
+      "group": "journal",
+      "summary": "서재 블로그 여행 중국 신앙 가족 갤러리"
+    },
+    {
+      "href": "updates.html",
+      "title": "변화의 기록",
+      "group": "lab",
+      "summary": "업데이트 릴리스 개선 이력"
+    },
+    {
+      "href": "search.html",
+      "title": "통합 검색",
+      "group": "search",
+      "summary": "페이지 프로젝트 실험 수업 검색"
+    },
+    {
+      "href": "studio.html",
+      "title": "기존 작업실 · 앱과 경력",
+      "group": "work",
+      "summary": "직접 만든 앱 멘토링 컨설팅 커리어"
+    },
+    {
+      "href": "making.html",
+      "title": "이 집을 처음 지은 방법",
+      "group": "learn",
+      "summary": "Claude Code 초기 제작 과정"
+    },
+    {
+      "href": "projects.html",
+      "title": "대표 사업 포트폴리오",
+      "group": "work",
+      "summary": "Keep50+ Keep121 이음브릿지"
+    },
+    {
+      "href": "ideas.html",
+      "title": "사업 아이디어",
+      "group": "work",
+      "summary": "사업모델 창업 아이디어 캔버스"
+    },
+    {
+      "href": "validation.html",
+      "title": "사업 아이디어 검증 대장",
+      "group": "work",
+      "summary": "가설 검증 계획 증거"
+    },
+    {
+      "href": "casebook.html",
+      "title": "실행 예시와 템플릿",
+      "group": "learn",
+      "summary": "실무 사례 업무 템플릿"
+    },
+    {
+      "href": "mentoring.html",
+      "title": "스타트업 멘토링",
+      "group": "work",
+      "summary": "진단 실행 방법론"
+    },
+    {
+      "href": "vision.html",
+      "title": "세 번째 30년",
+      "group": "about",
+      "summary": "비전 나눔 삶 철학"
+    },
+    {
+      "href": "sitemap.html",
+      "title": "수채화 사이트맵",
+      "group": "journal",
+      "summary": "전체 방 지도"
+    },
+    {
+      "href": "3d.html",
+      "title": "3D Joyhouse",
+      "group": "journal",
+      "summary": "공간 체험 정원 집 둘러보기"
+    },
+    {
+      "href": "guide.html",
+      "title": "이용 안내",
+      "group": "about",
+      "summary": "서비스 시안 운영 안내"
+    },
+    {
+      "href": "credits.html",
+      "title": "사진·그림 출처",
+      "group": "journal",
+      "summary": "사진 라이선스 출처"
+    },
+    {
+      "href": "library.html",
+      "title": "서재",
+      "group": "journal",
+      "summary": "읽고 생각하며 쌓아 온 배움의 기록."
+    },
+    {
+      "href": "blog.html",
+      "title": "글과 일상",
+      "group": "journal",
+      "summary": "오십 이후의 일, 배움과 생각을 씁니다."
+    },
+    {
+      "href": "travel.html",
+      "title": "여행",
+      "group": "journal",
+      "summary": "도시와 사람을 만나며 넓어진 시선."
+    },
+    {
+      "href": "china.html",
+      "title": "중국관",
+      "group": "journal",
+      "summary": "일곱 해의 생활과 해외사업에서 얻은 경험."
+    },
+    {
+      "href": "faith.html",
+      "title": "신앙",
+      "group": "journal",
+      "summary": "말씀과 일터, 매일의 삶을 잇는 기록."
+    },
+    {
+      "href": "family.html",
+      "title": "가족",
+      "group": "journal",
+      "summary": "고향과 가족, 다음 세대에 남기는 이야기."
+    },
+    {
+      "href": "gallery.html",
+      "title": "갤러리",
+      "group": "journal",
+      "summary": "좋아하는 그림과 커리어의 일곱 장면."
+    },
+    {
+      "href": "legacy.html",
+      "title": "자녀에게 쓰는 편지",
+      "group": "journal",
+      "summary": "시간을 건너 전하고 싶은 마음."
+    }
+  ],
+  "groups": {
+    "idea.html": "work",
+    "idea-service.html": "work",
+    "faith-post.html": "journal",
+    "faith-series.html": "journal",
+    "legacy-letter.html": "journal",
+    "china-bukjunghoe.html": "journal",
+    "committee.html": "work",
+    "consulting-hella.html": "work",
+    "consulting-museo.html": "work",
+    "experiment.html": "lab",
+    "lesson.html": "learn",
+    "oiso.html": "work",
+    "keep50plus.html": "work",
+    "senior-neighborhood.html": "work",
+    "retirement-bridge.htm": "work"
+  }
+}
+

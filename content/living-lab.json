@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "version": "2.0",
+  "updatedAt": "2026-12-04",
+  "tagline": "ChatGPT·Claude와 함께, 삶과 일을 계속 업그레이드합니다.",
+  "description": "30년의 현장 경험과 일상의 질문을 AI로 실험합니다. 직접 만든 서비스부터 실패와 개선의 기록까지, 누구나 체험하고 배울 수 있도록 공개합니다.",
+  "projects": [
+    {
+      "id": "joyhouse",
+      "title": "Joyhouse",
+      "tag": "개인 공간 · AI 교육",
+      "summary": "경험과 기록을 AI로 연결하고, 만드는 과정까지 공개하는 살아 있는 실험장.",
+      "href": "index.html",
+      "image": "assets/photos/garden-pond.webp",
+      "status": "공개 사이트",
+      "runtime": "콘텐츠 탐색 · 정적 웹",
+      "tools": [
+        "Claude Code · 초기 제작",
+        "ChatGPT · 이번 개편"
+      ],
+      "verification": "기존 공개 화면·소스 확인 / 개편은 검증 진행",
+      "verifiedAt": "2026-12-04",
+      "featured": true,
+      "experiment": "living-lab",
+      "lesson": "my-first-lab"
+    },
+    {
+      "id": "keepmentor",
+      "title": "KeepMentor",
+      "tag": "일 · 멘토링",
+      "summary": "현장의 멘토링 경험을 진단과 실행 과제로 연결하는 외부 서비스.",
+      "href": "https://keepmentor.vercel.app/",
+      "image": "assets/photos/keepmentor.webp",
+      "status": "외부 서비스",
+      "runtime": "기능별 작동 방식은 서비스에서 확인",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "연결 주소 등록 / 외부 기능 점검 전",
+      "verifiedAt": null,
+      "featured": true,
+      "experiment": "mentoring-actions",
+      "lesson": "evidence-first"
+    },
+    {
+      "id": "oiso",
+      "title": "OISO",
+      "tag": "생활 · 큐레이션",
+      "summary": "10개 쇼핑몰의 상품을 모아 주간 순위와 최근 4주를 비교하는 큐레이션 시안.",
+      "href": "oiso.html",
+      "image": "assets/site/oiso-cover.svg",
+      "status": "시제품",
+      "runtime": "저장된 주간 데이터 · 샘플 포함",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "소스 구조 확인 / 실제 판매 순위로 해석하지 않음",
+      "verifiedAt": "2026-12-04",
+      "featured": true,
+      "experiment": "weekly-ranking",
+      "lesson": "weekly-data"
+    },
+    {
+      "id": "barota",
+      "title": "바로타",
+      "tag": "생활 · 출퇴근",
+      "summary": "큰 글자로 다음 열차와 환승을 안내하는 출퇴근 도구.",
+      "href": "https://barota-five.vercel.app/",
+      "image": "assets/photos/seoul-street.webp",
+      "status": "외부 서비스",
+      "runtime": "외부 교통 데이터",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "연결 주소 등록 / 실시간 API 점검 전",
+      "verifiedAt": null,
+      "experiment": null,
+      "lesson": null
+    },
+    {
+      "id": "retirement",
+      "title": "다음의 시간",
+      "tag": "생활 · 은퇴 준비",
+      "summary": "입력한 가정으로 정년과 연금 사이의 소득 공백을 살펴보는 계산 도구.",
+      "href": "retirement-bridge.htm",
+      "image": "assets/photos/lake-dock.webp",
+      "status": "계산 도구",
+      "runtime": "브라우저 계산 · 제도 가정의 기준일 확인 필요",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "기존 도구 연결 / 법령·계산 최신성 재검토 필요",
+      "verifiedAt": null,
+      "experiment": null,
+      "lesson": "evidence-first"
+    },
+    {
+      "id": "keep50plus",
+      "title": "Keep50+",
+      "tag": "다음 30년 · 서비스 구상",
+      "summary": "일·배움·관계·건강·사회공헌을 연결하는 50플러스 생활 서비스 구상.",
+      "href": "keep50plus.html",
+      "image": "assets/photos/ideas-second-stage-academy.webp",
+      "status": "시제품",
+      "runtime": "서비스 흐름 체험",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "서비스 구상 / 실제 운영 성과 미검증",
+      "verifiedAt": null,
+      "experiment": null,
+      "lesson": null
+    },
+    {
+      "id": "lifeon",
+      "title": "라이프온 50+",
+      "tag": "생활 · 동네",
+      "summary": "취향과 위치를 바탕으로 동네의 활동과 일정을 탐색하는 시안.",
+      "href": "senior-neighborhood.html",
+      "image": "assets/photos/group-friends.webp",
+      "status": "시제품",
+      "runtime": "지도 · 3D · 예시 추천",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "서비스 흐름 시안 / 추천 효과 미검증",
+      "verifiedAt": null,
+      "experiment": "spatial-ui",
+      "lesson": null
+    },
+    {
+      "id": "keep121",
+      "title": "Keep121",
+      "tag": "사업 · 안전",
+      "summary": "단체 이동과 생활 안전을 위한 서비스의 문제와 해결 방향을 소개합니다.",
+      "href": "https://keep121.co.kr/",
+      "image": "assets/photos/tour-bus.webp",
+      "status": "외부 사이트",
+      "runtime": "서비스 소개 · 기능별 확인 필요",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "연결 주소 등록 / 도입 성과는 해당 사이트에서 확인",
+      "verifiedAt": null,
+      "experiment": null,
+      "lesson": null
+    }
+  ],
+  "experiments": [
+    {
+      "id": "living-lab",
+      "title": "개인 홈페이지를 살아 있는 AI 실험장으로",
+      "topic": "AI 협업 · 디자인",
+      "summary": "Joyhouse의 정체성, 메뉴, 프로젝트와 교육의 연결을 다시 설계합니다.",
+      "status": "진행 중",
+      "date": "2026-12-04",
+      "tools": [
+        "ChatGPT · 설계와 이번 구현",
+        "Claude Code · 기존 사이트 제작 기록"
+      ],
+      "model": null,
+      "projects": [
+        "joyhouse"
+      ],
+      "question": "처음 방문한 사람이 AI 실험장이라는 목적을 이해하고, 체험과 학습으로 쉽게 이동할 수 있을까요?",
+      "method": [
+        "기존 홈·작업실·제작 소개와 공개 소스를 확인합니다.",
+        "강신조가 정한 정체성을 바탕으로 메뉴를 5개로 묶습니다.",
+        "프로젝트에 체험과 만드는 법을 연결하고 검증 상태를 표시합니다.",
+        "휴대폰·키보드·검색·잘못된 주소·로딩 실패를 점검합니다."
+      ],
+      "result": [
+        "새 홈과 소개·실험실·프로젝트·배움·기록 허브를 구현했습니다.",
+        "실험·프로젝트·수업 데이터를 연결하고 단일 대장으로 메뉴와 검색을 생성합니다.",
+        "사용자 이해도와 학습 효과는 아직 측정하지 않았습니다."
+      ],
+      "limitations": [
+        "이번 개편은 ChatGPT로 구현했습니다. Claude Code는 기존 제작 이력이며 이번 변경을 공동 검토했다는 뜻은 아닙니다.",
+        "도구의 정확한 실행 모델명과 소요 시간·비용은 별도 기록하지 않았습니다.",
+        "실제 방문자 사용성 시험은 다음 과제입니다."
+      ],
+      "next": "처음 방문한 5명에게 목적 설명과 대표 과제 찾기를 요청하고, 막힌 위치를 기록합니다.",
+      "metrics": [
+        {
+          "label": "정체성 이해",
+          "target": "처음 온 5명 중 4명이 10초 뒤 핵심 목적 설명",
+          "observed": null
+        },
+        {
+          "label": "대표 과제 찾기",
+          "target": "3번 이내 선택으로 도착",
+          "observed": null
+        }
+      ],
+      "sources": [
+        {
+          "label": "기존 제작 기록",
+          "href": "making.html"
+        },
+        {
+          "label": "기준 소스",
+          "href": "https://github.com/holyjoekang/joyhouse/tree/e9127e55e5460664d921169e5250c7efc5657e93"
+        }
+      ],
+      "before": {
+        "title": "커리어 30년, 걸어온 길과 갈 길을 담다",
+        "text": "12개 주 메뉴와 3D 투어. 제작 소개에는 초기 Claude Code 작업 기록이 중심이었습니다."
+      },
+      "after": {
+        "title": "ChatGPT·Claude와 함께, 삶과 일을 계속 업그레이드합니다.",
+        "text": "소개·AI 실험실·프로젝트·배움·기록. 프로젝트에서 체험과 만드는 법으로 이어집니다."
+      }
+    },
+    {
+      "id": "evidence-guide",
+      "title": "출처를 제시하는 Joyhouse 안내자",
+      "topic": "검색 · 근거",
+      "summary": "공개된 글과 프로젝트에서 답을 찾고 근거를 함께 보여주는 안내자를 시험합니다.",
+      "status": "준비 중",
+      "date": "2026-12-04",
+      "tools": [],
+      "model": null,
+      "projects": [
+        "joyhouse"
+      ],
+      "question": "사이트에 있는 사실과 없는 사실을 구분할 수 있을까요?",
+      "method": [
+        "공개 문서만 모아 20개 질문과 기대 근거를 작성합니다.",
+        "같은 질문을 같은 자료 조건에서 두 도구로 실행합니다.",
+        "출처 일치·모름 처리·응답 시간·비용을 기록합니다."
+      ],
+      "result": [],
+      "limitations": [
+        "아직 실행 결과를 수집하지 않았습니다. 아래 내용은 실험 계획입니다."
+      ],
+      "next": "정적 검색의 사용 패턴을 확인한 뒤, AI 연결의 필요성과 실행 환경을 정합니다.",
+      "metrics": [],
+      "sources": []
+    },
+    {
+      "id": "voice-notes",
+      "title": "음성 메모를 실행 가능한 기록으로",
+      "topic": "음성 · 구조화",
+      "summary": "여행과 업무 메모를 날짜·주제·할 일로 정리하는 과정을 비교합니다.",
+      "status": "준비 중",
+      "date": "2026-12-04",
+      "tools": [],
+      "model": null,
+      "projects": [],
+      "question": "말로 남긴 메모에서 사실과 추측을 구분할 수 있을까요?",
+      "method": [
+        "직접 만든 비민감 예제 음성을 준비합니다.",
+        "원문과 구조화 결과를 나란히 비교합니다.",
+        "날짜·이름·할 일의 누락과 잘못된 추정을 기록합니다."
+      ],
+      "result": [],
+      "limitations": [
+        "아직 실행 결과를 수집하지 않았습니다. 아래 내용은 실험 계획입니다."
+      ],
+      "next": "공개 가능한 합성 예제와 평가표부터 만듭니다.",
+      "metrics": [],
+      "sources": []
+    },
+    {
+      "id": "weekly-ranking",
+      "title": "4주 기록으로 읽는 순위 변화",
+      "topic": "데이터 · 자동화",
+      "summary": "OISO의 주간 보관과 순위 비교를 교육 사례로 정리합니다.",
+      "status": "준비 중",
+      "date": "2026-12-04",
+      "tools": [],
+      "model": null,
+      "projects": [
+        "oiso"
+      ],
+      "question": "갱신 실패와 신규 진입을 명확히 표현할 수 있을까요?",
+      "method": [
+        "샘플 데이터와 실제 출처 데이터를 구분합니다.",
+        "주차·상품 ID·순위 중복을 검사합니다.",
+        "지난주 대비 변화와 조회 가능한 주차를 비교합니다."
+      ],
+      "result": [],
+      "limitations": [
+        "아직 실행 결과를 수집하지 않았습니다. 아래 내용은 실험 계획입니다."
+      ],
+      "next": "기존 주간 데이터의 출처와 갱신 기준을 점검합니다.",
+      "metrics": [],
+      "sources": []
+    },
+    {
+      "id": "mentoring-actions",
+      "title": "멘토링 기록에서 다음 실행으로",
+      "topic": "업무 · 검토",
+      "summary": "익명 예제로 AI 초안과 사람의 판단을 구분해 실행 과제를 만듭니다.",
+      "status": "준비 중",
+      "date": "2026-12-04",
+      "tools": [],
+      "model": null,
+      "projects": [
+        "keepmentor"
+      ],
+      "question": "그럴듯한 조언을 실제로 할 수 있는 행동으로 바꿀 수 있을까요?",
+      "method": [
+        "공개용 합성 사례의 문제와 근거를 정리합니다.",
+        "ChatGPT·Claude에 같은 입력과 기준을 전달합니다.",
+        "대표자와 담당자가 실행 가능성을 검토합니다."
+      ],
+      "result": [],
+      "limitations": [
+        "아직 실행 결과를 수집하지 않았습니다. 아래 내용은 실험 계획입니다."
+      ],
+      "next": "실제 고객 자료 없이 합성 예제부터 시험합니다.",
+      "metrics": [],
+      "sources": []
+    },
+    {
+      "id": "spatial-ui",
+      "title": "같은 콘텐츠, 2D와 3D의 길찾기",
+      "topic": "공간 · 접근성",
+      "summary": "수채화 지도와 3D 집을 비교해 공간의 즐거움과 탐색 편의를 함께 살핍니다.",
+      "status": "준비 중",
+      "date": "2026-12-04",
+      "tools": [],
+      "model": null,
+      "projects": [
+        "joyhouse",
+        "lifeon"
+      ],
+      "question": "어떤 상황에서 3D 탐색이 도움이 될까요?",
+      "method": [
+        "2D와 3D에 동일한 목적지 과제를 줍니다.",
+        "기기·입력 방식·도달 여부와 막힌 지점을 기록합니다.",
+        "3D를 쓰지 않아도 같은 콘텐츠에 도착하는지 확인합니다."
+      ],
+      "result": [],
+      "limitations": [
+        "아직 실행 결과를 수집하지 않았습니다. 아래 내용은 실험 계획입니다."
+      ],
+      "next": "먼저 2D 검색과 메뉴의 기준선을 확보합니다.",
+      "metrics": [],
+      "sources": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "my-first-lab",
+      "title": "AI와 함께 내 사이트 개선하기",
+      "summary": "같은 요구사항으로 ChatGPT·Claude의 대안을 받아 보고, 사람이 기준을 세워 선택합니다.",
+      "minutes": 30,
+      "level": "입문",
+      "experiment": "living-lab",
+      "prerequisites": [
+        "ChatGPT 또는 Claude 계정. 둘 다 사용할 수 있으면 같은 요청으로 비교합니다.",
+        "공개 가능한 자기소개 3줄과 개선할 화면 1개"
+      ],
+      "sample": "교육용 예제: 저는 독서와 여행을 기록하는 직장인입니다. 방문자가 10초 안에 사이트 목적을 이해하고, 최근 글과 직접 만든 도구에 쉽게 도착하기를 원합니다.",
+      "steps": [
+        {
+          "title": "문제를 한 문장으로",
+          "text": "원하는 효과와 확인 방법을 먼저 적습니다.",
+          "prompt": "아래 사이트 소개를 읽고 방문자가 겪을 불편을 3개로 정리해 줘. 각 불편에 관찰 가능한 성공 기준을 하나씩 붙여 줘. 확인하지 못한 것은 가정이라고 표시해 줘.\n\n[내 사이트 소개를 붙여 넣으세요]",
+          "check": "누구의 어떤 불편을 줄일지 한 문장으로 적었다."
+        },
+        {
+          "title": "같은 조건으로 대안 받기",
+          "text": "두 도구를 쓴다면 같은 입력과 제한을 전달합니다.",
+          "prompt": "이 요구사항으로 첫 화면 구성안 2개를 제안해 줘. 주 메뉴는 5개 이내, 본문은 읽기 쉽게, 모바일에서도 핵심 버튼이 보여야 해. 각 안의 장점과 위험, 확인할 질문을 적어 줘.\n\n[요구사항]",
+          "check": "입력과 도구·실행 날짜를 함께 기록했다."
+        },
+        {
+          "title": "작은 범위로 구현하기",
+          "text": "선택한 안의 한 화면만 먼저 만듭니다.",
+          "prompt": "선택한 안의 첫 화면을 HTML·CSS로 구현해 줘. 키보드 사용, 작은 화면, 긴 제목을 고려해 줘. 예시 숫자를 실제 성과처럼 만들지 말고 미확인 정보는 비워 둬.\n\n[선택한 안]",
+          "check": "시안을 실제로 열어 문구·버튼·모바일 배치를 확인했다."
+        },
+        {
+          "title": "검토하고 학습 기록 남기기",
+          "text": "다른 사람에게 목적을 설명하고 이동해 보게 합니다.",
+          "prompt": "아래 결과를 보고 원래 요구사항 대비 누락과 실패 가능성을 찾아 줘. 확인된 사실과 추가 검사가 필요한 항목을 나눠 줘. 내가 직접 확인할 5가지 체크리스트를 작성해 줘.\n\n[구현 결과와 확인 기록]",
+          "check": "채택·수정·보류한 항목과 이유를 기록했다."
+        }
+      ]
+    },
+    {
+      "id": "evidence-first",
+      "title": "근거를 잃지 않는 AI 요약",
+      "summary": "원문에 있는 사실, 제안, 모르는 내용을 분리해 신뢰할 수 있는 업무 요약을 만듭니다.",
+      "minutes": 30,
+      "level": "업무",
+      "experiment": "evidence-guide",
+      "prerequisites": [
+        "ChatGPT 또는 Claude 계정",
+        "공개 가능한 자료 또는 아래 합성 예제"
+      ],
+      "sample": "[교육용 합성 자료]\n작은 서점이 독서 모임을 준비한다. 지난달 신청자 12명 중 8명이 참석했다. 참석자 5명은 평일 저녁을 선호했다. 다음 모임 날짜와 가격은 아직 정하지 않았다. 매출 변화는 측정하지 않았다.",
+      "steps": [
+        {
+          "title": "원문과 질문 구분하기",
+          "text": "제공한 원문만을 사실의 범위로 정합니다.",
+          "prompt": "아래 자료만 근거로 사실 3개, 아직 모르는 것 3개를 적어 줘. 각 사실 옆에 근거 문장을 표시해 줘. 자료에 없는 수치나 결론은 추가하지 마.\n\n[자료]",
+          "check": "날짜·숫자·인용이 원문과 일치한다."
+        },
+        {
+          "title": "요약을 판단으로 연결하기",
+          "text": "확인된 사실과 제안을 분리합니다.",
+          "prompt": "확인된 사실을 3문장으로 요약하고, 다음 행동을 2개 제안해 줘. 제안은 사실과 별도 구역에 쓰고, 제안을 결정하려면 무엇을 더 확인해야 하는지 적어 줘.\n\n[자료]",
+          "check": "추정과 제안이 사실처럼 쓰이지 않았다."
+        },
+        {
+          "title": "교차 검토하기",
+          "text": "다른 도구나 사람이 원문과 요약을 비교합니다.",
+          "prompt": "검토자로서 원문과 요약을 비교해 줘. 근거 없는 주장, 빠진 핵심, 잘못된 수치를 찾아 표로 적어 줘. 문제가 없더라도 검토 범위와 남은 불확실성을 표시해 줘.\n\n[원문]\n[요약]",
+          "check": "검토 의견을 원문에서 직접 확인했다."
+        },
+        {
+          "title": "수정 내역 남기기",
+          "text": "수정 전후와 사람이 판단한 이유를 남깁니다.",
+          "prompt": "최종 요약을 사실 / 제안 / 확인 필요 세 구역으로 정리해 줘. 수정한 항목은 별도 3줄로 적어 줘.\n\n[확인한 수정 사항]",
+          "check": "출처·검토일·사람의 수정 이유를 붙였다."
+        }
+      ]
+    },
+    {
+      "id": "weekly-data",
+      "title": "주간 데이터를 비교하는 작은 자동화",
+      "summary": "4주간의 기록에서 순위 변화와 신규 진입을 구분하는 규칙을 설계합니다.",
+      "minutes": 30,
+      "level": "데이터",
+      "experiment": "weekly-ranking",
+      "prerequisites": [
+        "ChatGPT 또는 Claude 계정",
+        "스프레드시트 또는 JSON을 읽을 수 있는 편집기"
+      ],
+      "sample": "[교육용 샘플 · 실제 상품 순위 아님]\n지난주: A 1위, B 2위, C 3위\n이번주: B 1위, D 2위, A 3위\n예상: B ▲1, D NEW, A ▼2. C는 이번주 목록에서 제외.",
+      "steps": [
+        {
+          "title": "데이터 규칙 정하기",
+          "text": "이름이 바뀌어도 같은 항목을 찾도록 고유 ID를 씁니다.",
+          "prompt": "주간 순위를 4주 보관하려고 해. 항목 ID, 주차 시작일, 순위, 출처, 확인 시각을 가진 JSON 예제를 만들어 줘. 교육용 샘플임을 표시하고, 중복과 누락을 검사할 규칙도 적어 줘.",
+          "check": "항목 ID와 주차 기준을 명시했다."
+        },
+        {
+          "title": "변화 계산하기",
+          "text": "지난 순위에서 현재 순위를 뺀 값을 기준으로 표현합니다.",
+          "prompt": "다음 교육용 데이터의 지난주 대비 변화를 계산해 줘. 지난주에 없으면 NEW, 같은 순위면 유지, 이번주에 없으면 별도 이탈 목록으로 구분해 줘. 계산 과정을 검산 가능한 표로 제시해 줘.\n\n[샘플 데이터]",
+          "check": "B ▲1, D NEW, A ▼2가 나오는지 손으로 검산했다."
+        },
+        {
+          "title": "실패 상황 설계하기",
+          "text": "출처 수집 실패와 빈 데이터를 구분합니다.",
+          "prompt": "주간 수집이 실패했을 때 지난 성공 데이터를 유지하려고 해. 확인 시각을 새로 바꾸지 않으면서 사용자에게 상태를 알리는 문구와 검증 절차를 제안해 줘.",
+          "check": "오래된 데이터가 최신인 것처럼 표시되지 않는다."
+        },
+        {
+          "title": "재현 자료 묶기",
+          "text": "샘플·규칙·결과·검사 목록을 한 묶음으로 만듭니다.",
+          "prompt": "이 실험을 다른 사람이 따라 할 수 있도록 입력 샘플, 계산 규칙, 예상 결과, 검사 항목 5개로 정리해 줘. 실제 서비스 적용 전에 확인할 출처와 이용 조건도 구분해 줘.",
+          "check": "입력·예상 결과·오류 조건을 함께 저장했다."
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "href": "library.html",
+      "title": "서재",
+      "summary": "읽고 생각하며 쌓아 온 배움의 기록.",
+      "image": "assets/photos/library-hall.webp"
+    },
+    {
+      "href": "blog.html",
+      "title": "글과 일상",
+      "summary": "오십 이후의 일, 배움과 생각을 씁니다.",
+      "image": "assets/photos/pen-writing.webp"
+    },
+    {
+      "href": "travel.html",
+      "title": "여행",
+      "summary": "도시와 사람을 만나며 넓어진 시선.",
+      "image": "assets/photos/travel-map.webp"
+    },
+    {
+      "href": "china.html",
+      "title": "중국관",
+      "summary": "일곱 해의 생활과 해외사업에서 얻은 경험.",
+      "image": "assets/photos/great-wall.webp"
+    },
+    {
+      "href": "faith.html",
+      "title": "신앙",
+      "summary": "말씀과 일터, 매일의 삶을 잇는 기록.",
+      "image": "assets/photos/worship.webp"
+    },
+    {
+      "href": "family.html",
+      "title": "가족",
+      "summary": "고향과 가족, 다음 세대에 남기는 이야기.",
+      "image": "assets/photos/family-sunset.webp"
+    },
+    {
+      "href": "gallery.html",
+      "title": "갤러리",
+      "summary": "좋아하는 그림과 커리어의 일곱 장면.",
+      "image": "assets/art/almond.webp"
+    },
+    {
+      "href": "legacy.html",
+      "title": "자녀에게 쓰는 편지",
+      "summary": "시간을 건너 전하고 싶은 마음.",
+      "image": "assets/photos/book-open.webp"
+    }
+  ],
+  "radar": [
+    {
+      "id": "coding",
+      "title": "AI와 함께 설계·구현·검토",
+      "status": "채택",
+      "summary": "사이트 제작에 사용하고 변경마다 기여와 확인 범위를 남깁니다.",
+      "source": "https://code.claude.com/docs/en/overview",
+      "sourceLabel": "Claude Code 공식 문서",
+      "checkedAt": "2026-12-04",
+      "experiment": "living-lab"
+    },
+    {
+      "id": "grounding",
+      "title": "근거를 연결하는 검색",
+      "status": "관찰",
+      "summary": "공개 자료에서 답을 찾고, 모르는 질문을 구분하는 실험을 준비합니다.",
+      "source": "https://developers.openai.com/api/docs/",
+      "sourceLabel": "OpenAI 개발 문서",
+      "checkedAt": "2026-12-04",
+      "experiment": "evidence-guide"
+    },
+    {
+      "id": "mcp",
+      "title": "MCP로 외부 도구 연결",
+      "status": "관찰",
+      "summary": "도구의 권한과 데이터 범위를 정한 뒤 작은 공개 예제로 시험합니다.",
+      "source": "https://code.claude.com/docs/en/mcp",
+      "sourceLabel": "Claude Code MCP 문서",
+      "checkedAt": "2026-12-04",
+      "experiment": null
+    },
+    {
+      "id": "multimodal",
+      "title": "음성과 문서를 구조화",
+      "status": "관찰",
+      "summary": "실제 계정에서 지원되는 기능을 확인하고 동일한 예제로 비교합니다.",
+      "source": "https://developers.openai.com/api/docs/",
+      "sourceLabel": "OpenAI 개발 문서",
+      "checkedAt": "2026-12-04",
+      "experiment": "voice-notes"
+    }
+  ],
+  "updates": [
+    {
+      "version": "2.0",
+      "date": "2026-12-04",
+      "title": "Joyhouse, Living AI Lab으로",
+      "items": [
+        "ChatGPT·Claude와 함께 발전하는 개인 AI 실험장이라는 정체성을 첫 화면에 반영",
+        "소개·AI 실험실·프로젝트·배움·기록의 5개 메뉴와 통합 검색",
+        "실험 상태·제작 도구·실행 방식·확인 범위를 구분",
+        "3개 입문 실습과 요청문 복사·진행 체크·강의 보기·자료 내려받기"
+      ],
+      "note": "방문자 이해도와 학습 효과는 별도 사용자 시험으로 확인할 예정입니다."
+    }
+  ]
+}

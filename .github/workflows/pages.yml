@@ -38,6 +38,9 @@ jobs:
           fi
       - name: 사이트 경로와 아이디어 연결 검증
         run: |
+          python scripts/build_living_lab.py
+          python tests/check_living_lab.py
+          node --test tests/living-lab.test.mjs
           python scripts/upgrade_site_discovery.py
           python scripts/audit_site.py
           python tests/check_idea_journeys.py

@@ -3,8 +3,50 @@
     {
       "id": "welcome",
       "title": "집의 입구",
-      "intro": "처음 오셨다면, 이곳부터.",
+      "intro": "AI 실험장과 배움, 삶의 기록으로 이어지는 입구입니다.",
       "pages": [
+        {
+          "href": "about.html",
+          "title": "강신조 · 소개",
+          "description": "배움 채움 나눔, 지금 하는 일, 커리어와 다음 30년",
+          "art": 0
+        },
+        {
+          "href": "lab.html",
+          "title": "AI 실험실",
+          "description": "ChatGPT Claude 실험 비교 검증 기술 레이더",
+          "art": 1
+        },
+        {
+          "href": "work.html",
+          "title": "직접 만든 프로젝트",
+          "description": "앱 도구 운영 상태 시제품 체험 만드는 법",
+          "art": 2
+        },
+        {
+          "href": "learn.html",
+          "title": "배움과 실습",
+          "description": "AI 교육 요청문 프롬프트 30분 실습 강의",
+          "art": 3
+        },
+        {
+          "href": "journal.html",
+          "title": "삶의 기록",
+          "description": "서재 블로그 여행 중국 신앙 가족 갤러리",
+          "art": 4
+        },
+        {
+          "href": "updates.html",
+          "title": "변화의 기록",
+          "description": "업데이트 릴리스 개선 이력",
+          "art": 5
+        },
+        {
+          "href": "search.html",
+          "title": "통합 검색",
+          "description": "페이지 프로젝트 실험 수업 검색",
+          "art": 6
+        },
         {
           "href": "index.html",
           "title": "Joyhouse 홈",

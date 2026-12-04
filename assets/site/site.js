@@ -2,18 +2,26 @@
 // 데이터는 scripts/sync_sources.py 가 매일 새로 만든다. 그래서 목록을 HTML에 박지 않고 여기서 읽는다.
 
 const NAV = [
-  ["index.html", "홈"],
-  ["gallery.html", "그랜드 홀"],
-  ["library.html", "서재"],
-  ["blog.html", "블로그"],
-  ["travel.html", "여행"],
-  ["studio.html", "작업실"],
-  ["china.html", "중국관"],
-  ["faith.html", "신앙"],
-  ["vision.html", "비전"],
-  ["ideas.html", "아이디어"],
-  ["family.html", "가족"],
-  ["sitemap.html", "사이트맵"],
+  [
+    "about.html",
+    "소개"
+  ],
+  [
+    "lab.html",
+    "AI 실험실"
+  ],
+  [
+    "work.html",
+    "프로젝트"
+  ],
+  [
+    "learn.html",
+    "배움"
+  ],
+  [
+    "journal.html",
+    "기록"
+  ]
 ];
 
 const LINKS = {
@@ -55,15 +63,15 @@ function setCanonical(path) {
 }
 
 function header() {
-  const parent = {"idea.html":"ideas.html", "idea-service.html":"ideas.html", "faith-post.html":"faith.html", "faith-series.html":"faith.html", "mentoring.html":"studio.html", "committee.html":"studio.html", "consulting-hella.html":"studio.html", "consulting-museo.html":"studio.html", "china-bukjunghoe.html":"china.html"}[here];
+  const parent = {"index.html": "home.html", "about.html": "about.html", "lab.html": "lab.html", "work.html": "work.html", "learn.html": "learn.html", "journal.html": "journal.html", "updates.html": "lab.html", "search.html": "search.html", "studio.html": "work.html", "making.html": "learn.html", "projects.html": "work.html", "ideas.html": "work.html", "validation.html": "work.html", "casebook.html": "learn.html", "mentoring.html": "work.html", "vision.html": "about.html", "sitemap.html": "journal.html", "3d.html": "journal.html", "guide.html": "about.html", "credits.html": "journal.html", "library.html": "journal.html", "blog.html": "journal.html", "travel.html": "journal.html", "china.html": "journal.html", "faith.html": "journal.html", "family.html": "journal.html", "gallery.html": "journal.html", "legacy.html": "journal.html", "idea.html": "work.html", "idea-service.html": "work.html", "faith-post.html": "journal.html", "faith-series.html": "journal.html", "legacy-letter.html": "journal.html", "china-bukjunghoe.html": "journal.html", "committee.html": "work.html", "consulting-hella.html": "work.html", "consulting-museo.html": "work.html", "experiment.html": "lab.html", "lesson.html": "learn.html", "oiso.html": "work.html", "keep50plus.html": "work.html", "senior-neighborhood.html": "work.html", "retirement-bridge.htm": "work.html"}[here];
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${href === here ? ' aria-current="page"' : href === parent ? ' aria-current="location"' : ""}>${label}</a>`).join("");
   document.body.insertAdjacentHTML("afterbegin", `
 <a class="skip" href="#main">본문으로</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Toripapa-house</small></span></a>
+  <a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Living AI Lab</small></span></a>
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
-  <nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="btn-3d" href="3d.html">3D 투어</a></nav>
+  <nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="nav-search" href="search.html" aria-label="Joyhouse 통합 검색">검색</a><a class="btn-3d" href="3d.html">3D 투어</a></nav>
 </div></header>`);
   const btn = document.querySelector(".menu-toggle"), navEl = document.getElementById("nav");
   const setOpen = open => {
@@ -80,29 +88,20 @@ function header() {
 }
 
 function footer() {
-  document.body.insertAdjacentHTML("beforeend", `
-<footer class="site-footer"><div class="wrap">
-  <div class="cols">
-    <div>
-      <a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Toripapa-house</small></span></a>
-      <p>커리어 30년, 걸어온 길과 갈 길을 담다. 꿈으로 만든 나의 공간으로 다시 탄생하는 죠이하우스 — 서재·여행 지도·블로그·Keep121이 이 집의 방이 되어 이어집니다.</p>
-    </div>
-    <div><h4>집 안의 방</h4><ul>
-      <li><a href="gallery.html">그랜드 홀 · 고흐 갤러리</a></li><li><a href="library.html">블루룸 · 나의 서재</a></li>
-      <li><a href="blog.html">레드룸 · 블로그</a></li><li><a href="travel.html">맵룸 · 여행 지도</a></li>
-      <li><a href="studio.html">오벌 오피스 · 작업실</a></li></ul></div>
-    <div><h4>윙</h4><ul>
-      <li><a href="china.html">중국관 · 중국 생활 7년</a></li><li><a href="faith.html">신앙 · 말씀과 일</a></li><li><a href="vision.html">비전룸 · 세 번째 30년</a></li>
-      <li><a href="ideas.html">아이디어 랩 · 창업 아이디어 36</a></li>
-      <li><a href="family.html">가족의 방들</a></li><li><a href="3d.html">3D 투어</a></li></ul></div>
-    <div><h4>바깥 사이트</h4><ul>
-      <li><a href="${LINKS.bookshelf}">나의 서재</a></li><li><a href="${LINKS.travel}">나의 여행 지도</a></li>
-      <li><a href="${LINKS.blog}">50플러스 인사이트</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener">네이버 블로그 ↗</a></li>
-      <li><a href="${LINKS.keep121}">Keep121</a></li></ul></div>
-  </div>
-  <div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
-    <span><a href="sitemap.html">사이트맵</a> · <a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div>
-</div></footer>
+ document.body.insertAdjacentHTML("beforeend", `
+<footer class="site-footer"><div class="wrap"><div class="cols">
+<div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Living AI Lab</small></span></a>
+<p>ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 강신조의 개인 AI 실험장.<br>배움 · 채움 · 나눔</p>
+<p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
+<div><h4>만들고 배우기</h4><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
+<li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>
+<div><h4>삶과 경험</h4><ul><li><a href="about.html">강신조 소개</a></li><li><a href="journal.html">기록의 방</a></li>
+<li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>
+<div><h4>다른 길로</h4><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
+<li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+<li><a href="https://github.com/holyjoekang/joyhouse" target="_blank" rel="noopener noreferrer">공개 소스 ↗</a></li></ul></div></div>
+<div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 강신조</span>
+<span><a href="guide.html">이용 안내</a> · <a href="credits.html">사진·그림 출처</a></span></div></div></footer>
 <dialog class="lightbox" aria-label="작품 크게 보기"><button type="button" class="lightbox-close" aria-label="크게 보기 닫기">닫기</button><img alt=""><p></p></dialog>`);
 }
 
