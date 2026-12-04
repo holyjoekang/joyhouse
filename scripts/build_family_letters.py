@@ -51,7 +51,7 @@ def main(source):
         write('content/letters/'+ident+'.json',json.dumps({'id':ident,'html':body},ensure_ascii=False,separators=(',',':'))+'\n')
     assert len({x['id'] for x in rows})==79
     numbers={x['number'] for x in rows if x['number']}
-    meta={'title':'자녀에게 쓰는 편지','author':'강신조 · 토리아빠','sourceCategory':'https://blog.naver.com/PostList.naver?blogId=joekang&categoryNo=20','count':79,'imageCount':sum(x['imageCount'] for x in rows),'importedAt':'2026-12-02','letters':rows}
+    meta={'title':'자녀에게 쓰는 편지','author':'토리아빠','sourceCategory':'https://blog.naver.com/PostList.naver?blogId=joekang&categoryNo=20','count':79,'imageCount':sum(x['imageCount'] for x in rows),'importedAt':'2026-12-02','letters':rows}
     for row in rows: row.pop('searchText',None)
     write('content/family-letters.json',json.dumps(meta,ensure_ascii=False,separators=(',',':'))+'\n')
     head='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap"><link rel="stylesheet" href="assets/site/site.css"><link rel="stylesheet" href="assets/site/family-letters.css">'''

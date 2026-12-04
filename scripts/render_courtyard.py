@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 module = (ROOT / "assets/site/garden-model.js").as_uri()
-code = f'import {{view,houses,spawn,dogScale,makeGarden,makeTori}} from {json.dumps(module)};console.log(JSON.stringify({{view,houses,spawn,dogScale,world:makeGarden(),dog:makeTori()}}));'
+code = f'import {{view,stops,spawn,dogScale,makeGarden,makeTori}} from {json.dumps(module)};console.log(JSON.stringify({{view,stops,spawn,dogScale,world:makeGarden(),dog:makeTori()}}));'
 world = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", code], encoding="utf-8"))
 view = world["view"]
 width, height = 1458, 900
@@ -52,10 +52,12 @@ for face in [*world["world"],*world["dog"]]:
     for i in range(1,len(pts)-1):
         triangle(pts[0],pts[i],pts[i+1],rgb(face["color"]))
 out=ROOT/"assets/site/courtyard.webp"
-Image.fromarray(buffer).resize((1166,720),Image.Resampling.LANCZOS).save(out,quality=87,method=6)
+poster=Image.fromarray(buffer).convert("RGBA")
+poster.putalpha(Image.fromarray((np.isfinite(zbuffer)*255).astype(np.uint8)))
+poster.resize((1166,720),Image.Resampling.LANCZOS).save(out,quality=83,method=6)
 destinations=[]
-for house in world["houses"]:
-    x,y,_=project([[house["x"],2.65,house["z"]]])[0]
+for house in world["stops"]:
+    x,y,_=project([[house["x"],house["pinHeight"],house["z"]]])[0]
     destinations.append({"id":house["id"],"title":house["name"],"href":house["href"],"left":round(x/width*100,2),"top":round(y/height*100,2)})
 (ROOT/"content/courtyard.json").write_text(json.dumps(destinations,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(f"{out.name}: {out.stat().st_size:,} bytes; {len(world['world'])} garden faces")

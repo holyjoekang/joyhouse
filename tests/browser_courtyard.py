@@ -26,13 +26,25 @@ try:
         cdp.send("Network.enable")
         cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":40,"downloadThroughput":1250000,"uploadThroughput":625000})
         page.goto(base,wait_until="load")
-        expect(page.locator(".garden-pin")).to_have_count(3)
+        expect(page.locator(".garden-pin")).to_have_count(5)
         expect(page.locator(".garden-poster")).to_have_js_property("complete",True)
         assert page.locator(".garden-poster").evaluate("el => el.naturalWidth")>0
         assert not page.locator("canvas").count()
         first=page.evaluate("""() => ({ loadMs:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),posterEndMs: Math.round(performance.getEntriesByType('resource').find(r=>r.name.includes('courtyard.webp')).responseEnd), requests:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname) })""")
         assert not any("three-r180" in path or "garden-scene" in path or "garden-model" in path or path.endswith("/site.js") for path in first["requests"])
         assert (ROOT/"assets/site/courtyard.webp").stat().st_size<=55*1024
+        stage=page.locator("#garden-stage")
+        viewport=page.viewport_size
+        box=stage.bounding_box()
+        assert abs(box["width"]-viewport["width"])<=2 and abs(box["height"]-viewport["height"])<=2,box
+        guide=page.locator("#garden-guide")
+        guide.locator(":scope > summary").click()
+        registry=json.loads((ROOT/"content/site-registry.json").read_text(encoding="utf-8"))
+        expected={url for url,_ in registry["navigation"]}
+        expected.update(url for children in registry["subnavigation"].values() for url,_ in children)
+        links=set(guide.locator("a").evaluate_all("elements => elements.map(a=>a.getAttribute('href'))"))
+        assert expected.issubset(links),expected-links
+        guide.locator(":scope > summary").click()
         page.screenshot(path=str(OUT/"courtyard-mobile.png"))
         page.get_by_role("button",name="3D 산책 시작").click()
         expect(page.locator("#garden-stage")).to_have_attribute("data-state","live",timeout=30000)
@@ -44,14 +56,26 @@ try:
         page.wait_for_timeout(350)
         page.keyboard.up("ArrowDown")
         assert frame()!=before, "Arrow keys must visibly move Tori"
-        canvas.click(position={"x":int(canvas.bounding_box()["width"]*.54),"y":int(canvas.bounding_box()["height"]*.64)})
-        for name,href in [("서재","library.html"),("AI 실험실","lab.html"),("작업실","work.html")]:
+        page.locator("#garden-expand").click()
+        expect(page.locator("#garden-expand")).to_have_attribute("aria-pressed","true")
+        page.get_by_role("button",name="정원 전체",exact=True).click()
+        for name,href in [("서재","library.html"),("AI 실험실","lab.html"),("작업실","work.html"),("달맞이 문","about.html"),("물빛 교실","learn.html")]:
             page.locator(".garden-pin",has_text=name).click()
             entry=page.locator("#garden-enter")
             expect(entry).to_be_visible(timeout=18000)
             expect(entry).to_have_attribute("href",href)
             expect(entry).to_contain_text(name)
             expect(page).to_have_url(base)
+            expect(page.locator("#garden-whisper")).to_be_visible()
+            expect(page.locator("#garden-whisper p")).not_to_be_empty()
+        page.get_by_role("button",name="세부 메뉴 모두 보기").click()
+        expect(guide.locator("#room-learn")).to_have_attribute("open","")
+        course=guide.get_by_role("link",name="주간 데이터 비교",exact=True)
+        expect(course).to_be_visible()
+        course.click()
+        expect(page).to_have_url(base+"lesson.html?id=weekly-data")
+        page.goto(base)
+        page.get_by_role("button",name="3D 산책 시작").click()
         page.get_by_role("button",name="토리가 골라줘").click()
         expect(page.locator("#garden-enter")).to_be_visible(timeout=18000)
         chosen=page.locator("#garden-enter").get_attribute("href")
@@ -86,10 +110,11 @@ try:
         before=auto_canvas.screenshot()
         auto.wait_for_timeout(450)
         assert before!=auto_canvas.screenshot(),"Tori should move on the first mobile screen without input"
+        expect(auto.locator("#garden-whisper")).to_be_visible(timeout=15000)
         auto.screenshot(path=str(OUT/"courtyard-auto-mobile.png"))
         phone.close()
         # Record separate size for deferred rendering, including both upstream modules.
-        engine=sum(len(gzip.compress((ROOT/p).read_bytes())) for p in ["assets/three-r180/three.core.min.js","assets/three-r180/three.module.min.js","assets/site/garden-model.js","assets/site/garden-scene.js"])
+        engine=sum(len(gzip.compress((ROOT/p).read_bytes())) for p in ["assets/three-r180/three.core.min.js","assets/three-r180/three.module.min.js","assets/site/garden-model.js","assets/site/garden-scene.js","assets/site/garden-night.js"])
         result={"mobileScenario":"390px, reduced motion, first visit, HTTP localhost, 10 Mbps, 40ms latency, uncompressed static server","posterBytes":(ROOT/"assets/site/courtyard.webp").stat().st_size,"threeBytesBeforeInteractionReducedMotion":0,"deferred3DGzipBytes":engine,**first}
         print("COURTYARD_MEASUREMENT "+json.dumps(result,ensure_ascii=False))
         (OUT/"courtyard-performance.json").write_text(json.dumps(result,indent=2),encoding="utf-8")

@@ -3,21 +3,35 @@
     "id": "lab",
     "title": "AI 실험실",
     "href": "lab.html",
-    "left": 44.49,
-    "top": 24.73
+    "left": 44.15,
+    "top": 23.9
   },
   {
     "id": "work",
     "title": "작업실",
     "href": "work.html",
-    "left": 70.21,
-    "top": 38.99
+    "left": 71.44,
+    "top": 39.03
   },
   {
     "id": "library",
     "title": "서재",
     "href": "library.html",
-    "left": 27.11,
-    "top": 36.09
+    "left": 25.72,
+    "top": 35.95
+  },
+  {
+    "id": "welcome",
+    "title": "달맞이 문",
+    "href": "about.html",
+    "left": 33.11,
+    "top": 54.62
+  },
+  {
+    "id": "learn",
+    "title": "물빛 교실",
+    "href": "learn.html",
+    "left": 62.32,
+    "top": 62.08
   }
 ]

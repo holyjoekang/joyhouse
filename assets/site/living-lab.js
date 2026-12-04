@@ -43,7 +43,7 @@ function home() {
 }
 
 function work() {
-  root.innerHTML=heading("PROJECTS","강신조의 프로젝트","서비스의 결과와 제작 과정을 함께 살펴보세요. 프로젝트마다 운영 상태와 확인 범위를 표시합니다.")+
+  root.innerHTML=heading("PROJECTS","토리아빠의 프로젝트","서비스의 결과와 제작 과정을 함께 살펴보세요. 프로젝트마다 운영 상태와 확인 범위를 표시합니다.")+
   '<div class="lab-toolbar">'+modeControl()+'<label>상태 <select id="project-filter"><option value="all">전체</option>'+[...new Set(data.projects.map(p=>p.status))].map(s=>'<option>'+esc(s)+'</option>').join("")+'</select></label><span id="project-count" role="status"></span></div>'+
   '<div class="lab-project-grid" id="project-results"></div>'+
   '<section class="lab-section">'+sectionHead("KEEP EXPLORING","사업과 경험으로 더 깊이")+'<div class="lab-link-cards">'+[['studio.html#apps','기존 앱과 작업실','개별 앱·경력·멘토링·컨설팅의 기록'],['projects.html','대표 사업 포트폴리오','사업별 고객과 제공 범위'],['ideas.html','사업 아이디어','문제·고객·수익·검증 계획'],['validation.html','검증 대장','가정에서 확인된 사실로']].map(([href,title,text])=>'<article><h3>'+link(href,title)+'</h3><p>'+esc(text)+'</p></article>').join("")+'</div></section>'+
@@ -91,7 +91,7 @@ function experiment() {
   (item.metrics.length?'<section><h2>확인할 기준</h2><div class="lab-metrics">'+item.metrics.map(m=>'<article><h3>'+esc(m.label)+'</h3><p>'+esc(m.target)+'</p>'+tag(m.observed??"미측정")+'</article>').join("")+'</div>'+notice("목표와 관측값을 구분합니다. 목표가 달성되었다는 뜻은 아닙니다.")+'</section>':"")+
   '<section><h2>한계와 사람의 판단</h2><ul>'+item.limitations.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></section>'+
   '<section class="lab-next"><p class="lab-eyebrow">NEXT QUESTION</p><h2>다음에는</h2><p>'+esc(item.next)+'</p></section></article>'+
-  '<aside class="lab-evidence"><h2>실험 정보</h2><dl><dt>도구·기여</dt><dd>'+(item.tools.length?item.tools.map(esc).join("<br>"):"실행 전 · 도구 기록 예정")+'</dd><dt>실행 모델</dt><dd>'+esc(item.model??"미기록")+'</dd><dt>시간·비용</dt><dd>미측정</dd><dt>기록 책임</dt><dd>강신조 · Joyhouse</dd></dl>'+
+  '<aside class="lab-evidence"><h2>실험 정보</h2><dl><dt>도구·기여</dt><dd>'+(item.tools.length?item.tools.map(esc).join("<br>"):"실행 전 · 도구 기록 예정")+'</dd><dt>실행 모델</dt><dd>'+esc(item.model??"미기록")+'</dd><dt>시간·비용</dt><dd>미측정</dd><dt>기록 책임</dt><dd>토리아빠 · Joyhouse</dd></dl>'+
   '<h3>연결된 프로젝트</h3>'+item.projects.map(id=>byId(data.projects,id)).filter(Boolean).map(p=>link(p.href,p.title)).join("")+
   '<h3>참고 기록</h3>'+(item.sources.length?item.sources.map(s=>link(s.href,s.label)).join(""):"<p>실행 시 출처를 기록합니다.</p>")+
   '<h3>함께 배워 보기</h3>'+data.lessons.filter(l=>l.experiment===item.id).map(l=>link(lessonLink(l.id),l.title)).join("")+
@@ -127,10 +127,10 @@ function lesson() {
   document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);document.getElementById("copy-status").textContent="복사했습니다. 사용 중인 AI 도구에 붙여 넣으세요.";}catch{const el=document.getElementById(b.dataset.copy);const sel=window.getSelection();const range=document.createRange();range.selectNodeContents(el);sel.removeAllRanges();sel.addRange(range);document.getElementById("copy-status").textContent="자동 복사를 사용할 수 없습니다. 선택된 문장을 직접 복사하세요.";}}));
 }
 function about() {
-  root.innerHTML=heading("ABOUT JOE KANG","강신조 · 배움, 채움, 나눔","경험을 쌓는 시간을 지나, 경험이 다음 사람의 가능성이 되도록 나누고 싶습니다.")+
-  '<section class="lab-about-grid"><div>'+image("assets/photos/desk-notebook.webp","배움과 기록을 상징하는 노트")+'</div><article><p class="lab-eyebrow">강신조 · JOE KANG</p><h2>경험에서 질문을 찾고,<br>AI와 함께 답을 만듭니다.</h2><p>삼성SDS에서 해외사업과 중국 시장, 기술과 물류의 현장을 경험했습니다. 책을 읽고, 여행하며, 창업가와 대화하는 시간에도 새로운 질문을 만납니다.</p><p>Joyhouse는 그 경험을 ChatGPT·Claude와 연결하는 개인 실험장입니다. 필요한 도구를 만들고 직접 써보며, 시행착오를 교육 사례로 남깁니다.</p>'+link("gallery.html#career","커리어의 일곱 장면 →")+'</article></section>'+
+  root.innerHTML=heading("ABOUT JOE KANG","토리아빠 · 배움, 채움, 나눔","경험을 쌓는 시간을 지나, 경험이 다음 사람의 가능성이 되도록 나누고 싶습니다.")+
+  '<section class="lab-about-grid"><div>'+image("assets/photos/desk-notebook.webp","배움과 기록을 상징하는 노트")+'</div><article><p class="lab-eyebrow">토리아빠 · JOE KANG</p><h2>경험에서 질문을 찾고,<br>AI와 함께 답을 만듭니다.</h2><p>삼성SDS에서 해외사업과 중국 시장, 기술과 물류의 현장을 경험했습니다. 책을 읽고, 여행하며, 창업가와 대화하는 시간에도 새로운 질문을 만납니다.</p><p>Joyhouse는 그 경험을 ChatGPT·Claude와 연결하는 개인 실험장입니다. 필요한 도구를 만들고 직접 써보며, 시행착오를 교육 사례로 남깁니다.</p>'+link("gallery.html#career","커리어의 일곱 장면 →")+'</article></section>'+
   '<section class="lab-section lab-tinted" id="now">'+sectionHead("NOW · "+data.updatedAt,"지금 집중하는 것")+'<div class="lab-three"><article><h3>실험을 기록하기</h3><p>결과뿐 아니라 입력·도구·검증·사람의 판단까지 남깁니다.</p>'+link("lab.html","실험실 →")+'</article><article><h3>배움을 나누기</h3><p>AI를 처음 쓰는 사람도 따라 할 수 있는 작은 실습을 만듭니다.</p>'+link("learn.html","배움 →")+'</article><article><h3>다음 30년 준비하기</h3><p>현장의 경험을 다음 세대와 사회에 연결하는 길을 찾습니다.</p>'+link("vision.html","비전 →")+'</article></div></section>'+
-  '<section class="lab-section lab-reading"><h2>이 집을 함께 만드는 방법</h2><p>강신조가 목적과 우선순위를 정하고 최종 결과를 판단합니다. ChatGPT·Claude는 탐구·설계·제작·검토를 돕습니다. 실험마다 실제로 사용한 도구를 구분하며, 정확한 모델이나 성과를 확인하지 못했을 때는 추측하지 않습니다.</p><p>Joyhouse는 개인이 운영하는 독립 프로젝트입니다.</p><div class="lab-actions">'+link("https://blog.naver.com/joekang","블로그에서 만나기","lab-button secondary")+link("https://github.com/holyjoekang/joyhouse","공개 소스 보기","lab-button secondary")+'</div></section>'+
+  '<section class="lab-section lab-reading"><h2>이 집을 함께 만드는 방법</h2><p>토리아빠가 목적과 우선순위를 정하고 최종 결과를 판단합니다. ChatGPT·Claude는 탐구·설계·제작·검토를 돕습니다. 실험마다 실제로 사용한 도구를 구분하며, 정확한 모델이나 성과를 확인하지 못했을 때는 추측하지 않습니다.</p><p>Joyhouse는 개인이 운영하는 독립 프로젝트입니다.</p><div class="lab-actions">'+link("https://blog.naver.com/joekang","블로그에서 만나기","lab-button secondary")+link("https://github.com/holyjoekang/joyhouse","공개 소스 보기","lab-button secondary")+'</div></section>'+
   '<section class="lab-english" lang="en" id="english"><p class="lab-eyebrow">A PERSONAL LIVING LAB</p><h2>About Joe Kang</h2><p>I work in global business and logistics, spent seven years in China, and have kept a Korean blog since 2003. Joyhouse is where I use ChatGPT and Claude to try ideas from that work. Start with the OISO case study to see how a weekly ranking was checked, or open the classroom worksheet to compare answers yourself.</p><nav class="lab-actions" aria-label="Explore in Korean"><a class="lab-link" href="experiment.html?id=weekly-ranking">OISO case study (Korean) →</a><a class="lab-link" href="lesson.html?id=evidence-first#compare">Classroom worksheet (Korean) →</a></nav></section>';
 }
 function updates() {

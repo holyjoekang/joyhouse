@@ -10,7 +10,7 @@ def main():
     a = p.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]+', a.version): raise SystemExit('Invalid version')
     count = 0
-    entry = re.compile(r'''(assets/site/[^"'<>?\s]+\.(?:js|css))(?:\?[^"'<>\s]*)?(?=["'])''')
+    entry = re.compile(r'''(assets/site/[^"'<>?\s]+\.(?:js|css)|assets/site/courtyard\.webp)(?:\?[^"'<>\s]*)?(?=["'])''')
     local = re.compile(r'''((?:from\s*|import\s*\()\s*["'])(\.{1,2}/[^"'?]+\.js)(?:\?[^"']*)?(["'])''')
     for file in list(a.root.glob('*.html')) + list(a.root.glob('*.htm')):
         text = file.read_text(encoding='utf-8')

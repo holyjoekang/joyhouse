@@ -1,5 +1,7 @@
 import * as THREE from "../three-r180/three.module.min.js";
-import {makeGarden,makeTori,view,houses,spawn,dogScale} from "./garden-model.js";
+import {makeGarden,makeTori,view,houses,stops,spawn,dogScale} from "./garden-model.js";
+
+import {nightGarden} from "./garden-night.js";
 
 function batch(faces) {
   const positions = [], colors = [], zones = [];
@@ -49,7 +51,7 @@ function pathTo(from,to) {
   return [];
 }
 
-const roamSpots = [[-1.3,2.65],[1.65,.55],[-.8,.15],[.55,3.4]];
+const tourOrder = ["welcome","lab","work","learn","library"];
 const joints = {frontL:[-.14,.24,.16],frontR:[.14,.24,.16],backL:[-.14,.24,-.17],backR:[.14,.24,-.17],tail:[0,.36,-.257]};
 
 function makePoodle() {
@@ -66,10 +68,10 @@ function makePoodle() {
   return {root, parts};
 }
 
-export function mountGarden(stage, onLost) {
+export function mountGarden(stage, onLost, onNearby) {
   const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:"low-power"});
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(view.sky);
+  const night = nightGarden(scene, stops);
   const half = view.width / 2;
   const camera = new THREE.OrthographicCamera(-half,half,half/view.aspect,-half/view.aspect,.1,80);
   camera.position.fromArray(view.eye);
@@ -96,7 +98,33 @@ export function mountGarden(stage, onLost) {
   stage.prepend(canvas);
   const status = document.getElementById("garden-status");
   const enter = document.getElementById("garden-enter");
-  const pins = [...stage.querySelectorAll("[data-room]")];
+  const plane=stage.querySelector(".map-plane");
+  const pins=[...plane.querySelectorAll("[data-room]")];
+  const pinPoints=pins.map(pin=>{const s=stops.find(s=>s.id===pin.dataset.room);return new THREE.Vector3(s.x,s.pinHeight,s.z);});
+  const origin=new THREE.Vector3(...view.target);
+  const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
+  const up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
+  const offset=new THREE.Vector3(), projected=new THREE.Vector3();
+  let follow=false, blend=0, aimX=0, aimY=0, bounds=null, nearby=null;
+  function lens(dt,force=false) {
+    if (!bounds) return;
+    const amount=reduced.matches?1:1-Math.exp(-dt*5);
+    const next=follow?1:0;
+    offset.copy(dog.position).sub(origin);
+    const dx=follow?offset.dot(right):0,dy=follow?offset.dot(up)+.6:0;
+    if(!force && Math.abs(blend-next)+Math.abs(aimX-dx)+Math.abs(aimY-dy)<.001)return;
+    blend+=(next-blend)*amount;aimX+=(dx-aimX)*amount;aimY+=(dy-aimY)*amount;
+    const {w,h,pw,ph,x,y}=bounds, u=view.width/pw/(1+blend*.66);
+    camera.left=-x*u+aimX;camera.right=(w-x)*u+aimX;
+    camera.top=y*u+aimY;camera.bottom=-(h-y)*u+aimY;camera.updateProjectionMatrix();
+    for(let i=0;i<pins.length;i++){
+      projected.copy(pinPoints[i]).project(camera);
+      const px=(projected.x+1)*w/2,py=(1-projected.y)*h/2;
+      pins[i].style.left=((px-x)/pw*100+50)+"%";
+      pins[i].style.top=((py-y)/ph*100+50)+"%";
+      pins[i].style.visibility=px<18||px>w-18||py<16||py>h-14?"hidden":"";
+    }
+  }
   const controller = new AbortController(), events = {signal:controller.signal};
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const keys = new Set();
@@ -123,7 +151,7 @@ export function mountGarden(stage, onLost) {
     for (const pin of pins) pin.removeAttribute("aria-current");
     setDoor(null);
   }
-  function door(room) { return {x:room.x,z:room.z+room.d/2+.64}; }
+  function door(room) { return {x:room.gate[0],z:room.gate[1]}; }
   function throwBall(point) {
     target=point;
     flightFrom={x:dog.position.x,y:dog.position.y+.85,z:dog.position.z};
@@ -132,7 +160,7 @@ export function mountGarden(stage, onLost) {
     animate();
   }
   function choose(id) {
-    const room=houses.find(h=>h.id===id);
+    const room=stops.find(h=>h.id===id);
     if (!room) return;
     clearSelection();
     selected=room;
@@ -143,11 +171,11 @@ export function mountGarden(stage, onLost) {
     throwBall(door(room));
   }
   function surprise() {
-    lastPick=lastPick<0 ? Math.floor(Math.random()*houses.length) : (lastPick+1+Math.floor(Math.random()*(houses.length-1)))%houses.length;
-    choose(houses[lastPick].id);
+    lastPick=lastPick<0 ? Math.floor(Math.random()*stops.length) : (lastPick+1+Math.floor(Math.random()*(stops.length-1)))%stops.length;
+    choose(stops[lastPick].id);
   }
   function nearDoor() {
-    return houses.find(h=>{const p=door(h);return Math.hypot(dog.position.x-p.x,dog.position.z-p.z)<.85;});
+    return stops.find(h=>Math.hypot(dog.position.x-h.gate[0],dog.position.z-h.gate[1])<.85);
   }
   function advance(dx,dz,length) {
     const distance=Math.hypot(dx,dz);
@@ -175,13 +203,23 @@ export function mountGarden(stage, onLost) {
   function play(dt) {
     clock+=dt;
     if (mode==="roam" && !reduced.matches && !path.length && clock>=restUntil) {
-      const [x,z]=roamSpots[spot++%roamSpots.length];
+      const nextId=tourOrder[spot++%tourOrder.length];
+      const [x,z]=stops.find(s=>s.id===nextId).gate;
       path=pathTo(dog.position,{x,z});
       restUntil=Infinity;
     }
     const moving=walk(dt);
-    if (mode==="roam" && !path.length && restUntil===Infinity) { restUntil=clock+.8;hopUntil=clock+.55; }
+    if (mode==="roam" && !path.length && restUntil===Infinity) { restUntil=clock+3.6;hopUntil=clock+.55; }
     if (mode==="manual") setDoor(nearDoor() || null);
+    const dist=s=>Math.hypot(dog.position.x-s.gate[0],dog.position.z-s.gate[1]);
+    // A wider exit radius prevents the guide from flickering at the threshold.
+    const candidate=selected ? (dist(selected)<1.48?selected:null) :
+      (nearby && dist(nearby)<1.83 ? nearby : stops.find(s=>dist(s)<1.38));
+    if((candidate?.id || "")!==(nearby?.id || "")){
+      nearby=candidate || null;
+      pins.forEach(pin=>pin.toggleAttribute("data-near",pin.dataset.room===nearby?.id));
+      onNearby(nearby?.id || null);
+    }
     if (target && flightFrom) {
       flight=Math.min(1,flight+dt*1.65);
       const t=flight;
@@ -204,6 +242,8 @@ export function mountGarden(stage, onLost) {
     parts.frontR.rotation.x=parts.backL.rotation.x=-parts.frontL.rotation.x;
     parts.tail.rotation.z=Math.sin(clock*(moving||cheer?16:9))*.62;
     dog.rotation.z=moving?stride*.027:0;
+    night.update(clock,selected || nearby,reduced.matches);
+    lens(dt);
   }
   function frame(now) {
     raf=0;
@@ -217,7 +257,11 @@ export function mountGarden(stage, onLost) {
   function resize() {
     if(!stage.clientWidth||!stage.clientHeight)return;
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+    const rect=stage.getBoundingClientRect(),map=plane.getBoundingClientRect();
+    bounds={w:rect.width,h:rect.height,pw:map.width,ph:map.height,x:map.left-rect.left+map.width/2,y:map.top-rect.top+map.height/2};
     renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+    lens(1,true);
+    night.resize(stage.clientWidth,stage.clientHeight);
     previous=0;animate();
   }
   for (const pin of pins) pin.addEventListener("click",event=>{
@@ -247,7 +291,7 @@ export function mountGarden(stage, onLost) {
     ray.setFromCamera(pointer,camera);
     const hit=ray.intersectObject(garden,false)[0];
     if(!hit)return;
-    const room=houses.find(h=>h.id===garden.userData.zones[hit.faceIndex]);
+    const room=stops.find(h=>h.id===garden.userData.zones[hit.faceIndex]);
     if(room){choose(room.id);return;}
     if(!walkable(hit.point.x,hit.point.z))return;
     clearSelection();mode="fetch";status.textContent="토리가 공을 쫓아가요!";
@@ -262,9 +306,12 @@ export function mountGarden(stage, onLost) {
   function destroy() {
     dead=true;pause();clearSelection();controller.abort();sizeObserver.disconnect();visibility.disconnect();
     scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+    night.dispose();
+    pins.forEach(pin=>{pin.style.removeProperty("left");pin.style.removeProperty("top");pin.style.removeProperty("visibility");pin.removeAttribute("data-near");});
+    onNearby(null);
     renderer.dispose();renderer.forceContextLoss();canvas.remove();
   }
   resize();
   try {play(0);renderer.render(scene,camera);} catch(error){destroy();throw error;}
-  return {destroy,canvas,surprise};
+  return {destroy,canvas,surprise,choose,setFollow(value){follow=value;previous=0;animate();}};
 }

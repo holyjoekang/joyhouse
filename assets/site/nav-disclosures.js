@@ -19,7 +19,27 @@ export function wireNavigation(here, parent) {
       toggle.setAttribute("aria-expanded", "true");
     }
   });
+  const hover = matchMedia("(min-width: 1081px) and (any-hover: hover)");
+  let closeTimer = 0, hoverGroup = null;
   for (const group of groups) {
+    group.addEventListener("pointerenter", event => {
+      if (!hover.matches || event.pointerType !== "mouse") return;
+      clearTimeout(closeTimer);
+      closeGroups(group);
+      group.open = true;
+      hoverGroup = group;
+    });
+    group.addEventListener("pointerleave", event => {
+      if (!hover.matches || event.pointerType !== "mouse") return;
+      hoverGroup = null;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (!group.matches(":hover") && !group.querySelector(".nav-children :focus")) group.open = false;
+      }, 150);
+    });
+    group.querySelector("summary").addEventListener("click", event => {
+      if (hover.matches && hoverGroup === group && group.open && event.detail && event.pointerType !== "touch") event.preventDefault();
+    });
     group.addEventListener("toggle", () => { if (group.open) closeGroups(group); });
     if (group.dataset.parent === (parent || here)) group.classList.add("current-group");
   }
