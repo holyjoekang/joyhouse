@@ -60,6 +60,12 @@
       "summary": "AI 교육 요청문 프롬프트 30분 실습 강의"
     },
     {
+      "href": "global-sales-book.html",
+      "title": "AI 플러스 해외영업 · 책 준비",
+      "group": "learn",
+      "summary": "해외영업 수출 대리상 AI 책 요약 장별 실습 프롬프트"
+    },
+    {
       "href": "journal.html",
       "title": "삶의 기록",
       "group": "journal",
@@ -213,7 +219,8 @@
     "oiso.html": "work",
     "keep50plus.html": "work",
     "senior-neighborhood.html": "work",
-    "retirement-bridge.htm": "work"
+    "retirement-bridge.htm": "work",
+    "global-sales-chapter.html": "learn"
   },
   "subnavigation": {
     "about.html": [
@@ -263,6 +270,10 @@
       ]
     ],
     "learn.html": [
+      [
+        "global-sales-book.html",
+        "해외영업 책 준비"
+      ],
       [
         "lesson.html?id=my-first-lab",
         "내 사이트 개선하기"
