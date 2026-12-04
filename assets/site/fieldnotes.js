@@ -1,4 +1,4 @@
-import {escapeHTML as esc} from "./living-lab-core.js";
+import {escapeHTML as esc, safeHref} from "./living-lab-core.js";
 
 function chapter(title, destination, label) {
   return `<header class="field-chapter"><h2>${esc(title)}</h2><a class="lab-link" href="${destination}">${esc(label)} →</a></header>`;
@@ -25,7 +25,8 @@ export function frontPage(data, roomCard) {
     <section class="field-section">${chapter("직접 만든 도구로 시작하기","work.html","프로젝트 전체")}
     <div class="field-tools">${feature.picks.map(item => {
       const p = data.projects.find(project => project.id === item.id);
-      return `<article class="field-tool"><div><p class="field-kicker">${esc(p.tag)}</p><h3>${esc(p.title)}</h3><p>${esc(item.text)}</p><a class="lab-link" href="work.html#project-${esc(p.id)}">프로젝트 보기 →</a></div><img src="${esc(p.image)}" alt="" width="340" height="260" loading="lazy"></article>`;
+      const destination = item.openLabel ? safeHref(p.href) : `work.html#project-${p.id}`;
+      return `<article class="field-tool"><div><p class="field-kicker">${esc(p.tag)}</p><h3>${esc(p.title)}</h3><p>${esc(item.text || p.summary)}</p><a class="lab-link" href="${esc(destination)}">${esc(item.openLabel || "프로젝트 보기")} →</a></div><img src="${esc(p.image)}" alt="" width="340" height="260" loading="lazy"></article>`;
     }).join("")}</div></section>
     <section class="field-section field-workshop"><div><p class="field-kicker">AI 수업</p><h2>같은 요청으로 두 답을 받아보세요.</h2>
     <p>ChatGPT와 Claude가 같은 회의 메모를 어떻게 요약하는지 살펴보고, 원문으로 확인한 내용을 비교 노트에 남깁니다.</p></div>

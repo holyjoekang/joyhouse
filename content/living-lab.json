@@ -61,6 +61,42 @@
       "lesson": "weekly-data"
     },
     {
+      "id": "my-travel-map",
+      "title": "나의 여행 지도",
+      "tag": "생활 · 여행",
+      "summary": "1996년부터 쌓아 온 출장·주재·여행 기록을 지도와 연표로 돌아봅니다.",
+      "href": "https://holyjoekang.github.io/my-travel-map/",
+      "image": "assets/photos/travel-map.webp",
+      "runtime": "지도와 연표로 보는 여행 아카이브",
+      "tools": [
+        "Python",
+        "JavaScript"
+      ],
+      "verification": "공개 저장소에서 지도와 연표의 구성, 배포 주소를 확인했습니다.",
+      "status": "공개 사이트",
+      "verifiedAt": "2026-12-04",
+      "experiment": null,
+      "lesson": null
+    },
+    {
+      "id": "mybookshelf",
+      "title": "나의 서재",
+      "tag": "생활 · 독서",
+      "summary": "집 책장에 꽂힌 책과 블로그에 쓴 독후감을 한데 모았습니다. 2D 책장을 펼치거나 3D 서고를 걸으며 책을 골라 보세요.",
+      "href": "https://holyjoekang.github.io/mybookshelf/app/",
+      "image": "assets/photos/library-hall.webp",
+      "runtime": "2D 책장과 Three.js 3D 서고",
+      "tools": [
+        "Three.js",
+        "JavaScript"
+      ],
+      "verification": "공개 저장소의 앱과 설명에서 2D·3D 서고와 독후감 연결을 확인했습니다.",
+      "status": "공개 사이트",
+      "verifiedAt": "2026-12-04",
+      "experiment": null,
+      "lesson": null
+    },
+    {
       "id": "barota",
       "title": "바로타",
       "tag": "생활 · 출퇴근",
@@ -75,7 +111,8 @@
       "verification": "연결 주소 등록 / 실시간 API 점검 전",
       "verifiedAt": null,
       "experiment": null,
-      "lesson": null
+      "lesson": null,
+      "showInGarden": false
     },
     {
       "id": "retirement",
@@ -642,8 +679,12 @@
         "text": "창업가와 나눈 대화를 다음 만남에서 확인할 과제로 정리합니다."
       },
       {
-        "id": "barota",
-        "text": "매일 걷는 출근길에서 환승 안내 도구가 시작됐습니다."
+        "id": "my-travel-map",
+        "openLabel": "여행 지도 열기"
+      },
+      {
+        "id": "mybookshelf",
+        "openLabel": "서재 둘러보기"
       }
     ]
   },
