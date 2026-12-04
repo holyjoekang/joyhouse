@@ -25,6 +25,15 @@ jobs:
           python scripts/upgrade_site_discovery.py
           python scripts/audit_site.py
           python tests/check_idea_journeys.py
+          python tests/check_world_class.py
+      - name: Run remaining unit checks
+        run: |
+          python tests/check_family_letters.py
+          python tests/check_validation.py
+          python tests/test_asset_versioning.py
+          python tests/test_travel_cities.py
+          node --test tests/direct.test.mjs tests/travel-layout.test.mjs tests/travel-nature.test.mjs
+          node --test tests/trust-3d.test.cjs
       - name: Install browser test tools
         run: |
           python -m pip install playwright==1.56.0

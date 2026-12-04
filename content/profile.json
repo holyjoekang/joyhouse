@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "note": "홈 첫 화면 소개와 구조화 데이터(JSON-LD)의 단일 출처. 사실은 content/vision.json·about 소개에서 확인된 것만 쓴다.",
+  "name": "Joe Kang",
+  "alias": "토리아빠",
+  "role": "경험과 AI로 다리를 놓는 사람",
+  "headline": "삼성 30년, 중국 13년의 현장 경험을 ChatGPT·Claude와 함께 다음 세대의 도구와 배움으로 바꿉니다.",
+  "proof": ["삼성 30년 · 해외사업", "베이징 7년 · 중국 총경리 6년", "기술사 · EMBA", "블로그 2,500편"],
+  "proofSource": "vision.html",
+  "actions": [
+    {"href": "about.html", "label": "토리아빠 소개", "primary": true},
+    {"href": "projects.html", "label": "대표 사업 포트폴리오"},
+    {"href": "mentoring.html", "label": "스타트업 멘토링"},
+    {"href": "vision.html", "label": "다음 30년 비전"}
+  ],
+  "sameAs": ["https://blog.naver.com/joekang", "https://github.com/holyjoekang"],
+  "knowsAbout": ["해외사업 개발", "중국 시장", "기술·물류", "스타트업 멘토링", "생성형 AI 활용"],
+  "seo": {
+    "homeTitle": "토리아빠 Joe Kang · 경험과 AI로 다리를 놓는 사람 | Joyhouse",
+    "homeDescription": "삼성 30년·중국 13년의 해외사업 경험을 ChatGPT·Claude와 연결해 도구·실험·멘토링으로 나누는 토리아빠(Joe Kang)의 개인 플랫폼."
+  }
+}

@@ -53,10 +53,18 @@ jobs:
           grep -q "src-$V/main.js" 3d.html
           python scripts/version_site_assets.py --version "$V"
           grep -q "garden-entry.js?v=$V" index.html
+      - name: 공개 파일만 _site로 모으기
+        run: |
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude 'scripts' --exclude 'tests' --exclude 'docs' --exclude 'test-results' \
+            --exclude '/README.md' --exclude '/CHANGELOG.md' --exclude '/CLAUDE.md' --exclude '/AGENTS.md' \
+            ./ _site/
+          test -f _site/index.html && test -f _site/.nojekyll && test ! -e _site/scripts
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest

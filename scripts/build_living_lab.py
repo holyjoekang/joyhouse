@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 import re
-from courtyard_home import garden_hero, home_footer, home_header, menu_groups
+from courtyard_home import garden_hero, home_footer, home_header, identity_strip, menu_groups
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
 PAGES = {
@@ -25,11 +25,23 @@ def write(path, value):
 def load(path): return json.loads(read(path))
 def dump(path,data): write(path,json.dumps(data,ensure_ascii=False,indent=2)+"\n")
 
+def json_ld(profile, page):
+ """Person + WebSite structured data from content/profile.json (home and about only)."""
+ person={"@type":"Person","@id":BASE+"#person","name":profile["name"],"alternateName":profile["alias"],
+  "url":BASE+"about.html","description":profile["headline"],"sameAs":profile["sameAs"],"knowsAbout":profile["knowsAbout"]}
+ site={"@type":"WebSite","@id":BASE+"#website","name":"Joyhouse","url":BASE,"inLanguage":"ko-KR",
+  "publisher":{"@id":BASE+"#person"},"potentialAction":{"@type":"SearchAction","target":BASE+"search.html?q={query}","query-input":"required name=query"}}
+ graph=[person,site] if page=="home" else [person,{"@type":"ProfilePage","url":BASE+"about.html","mainEntity":{"@id":BASE+"#person"}}]
+ return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("</","<\\/")+'</script>'
+
 def generate_pages(data,registry):
+ profile=load("content/profile.json")
  links=" ".join('<a href="'+escape(href)+'">'+escape(label)+'</a>' for href,label in registry["navigation"])
  for filename,(page,title,description) in PAGES.items():
   robot='<meta name="robots" content="noindex,follow">' if page=="search" else ""
   home = page == "home"
+  if home: title,description=profile["seo"]["homeTitle"],profile["seo"]["homeDescription"]
+  ld=json_ld(profile,page) if page in ("home","about") else ""
   css = "front-base" if home else "site"
   entry = "garden-entry" if home else "site"
   garden = garden_hero(load("content/courtyard.json"),registry,data) if home else ""
@@ -39,18 +51,18 @@ def generate_pages(data,registry):
 <html lang="ko" class="living-lab-root"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
-<meta name="theme-color" content="#f7f5ef"><link rel="canonical" href="{BASE}{filename}">
+<meta name="theme-color" content="#f7f5ef"><meta name="color-scheme" content="light"><link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml"><link rel="canonical" href="{BASE}{filename}">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{BASE}{filename}">
-<meta property="og:image" content="{BASE}{'assets/site/courtyard.webp' if home else 'assets/photos/garden-pond.webp'}">{robot}
+<meta property="og:image" content="{BASE}{'assets/site/courtyard.webp' if home else 'assets/photos/garden-pond.webp'}"><meta name="twitter:card" content="summary_large_image">{robot}{ld}
 <link rel="stylesheet" href="assets/site/{css}.css"><link rel="stylesheet" href="assets/site/living-lab.css">
 <link rel="stylesheet" href="assets/site/fieldnotes.css">{cover_style}
 <script type="module" src="assets/site/{entry}.js"></script><script type="module" src="assets/site/living-lab.js"></script>
 </head><body class="living-lab" data-lab-page="{page}">
-{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}<div id="lab-app">
-<section class="lab-fallback"><p class="lab-eyebrow">{"" if home else "JOE KANG’S LIVING AI LAB"}</p>
+{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) if home else ""}<div id="lab-app">
+<section class="lab-fallback"><p class="lab-eyebrow">JOE KANG’S LIVING AI LAB</p>
 {"" if home else "<h1>"+escape(title.split(" · ")[0])+"</h1>"}
-<p>{"" if home else escape(description)}</p>
+<p>{escape(description)}</p>
 <nav aria-label="콘텐츠 바로가기">{links}</nav></section></div>
 <noscript><p>브라우저에서 JavaScript를 켜면 실험과 비교 노트를 이용할 수 있습니다. <a href="downloads/weekly-data.md">주간 순위 실습 자료</a>와 <a href="downloads/workshop-guide.md">워크숍 가이드</a>는 바로 읽을 수 있습니다.</p></noscript>
 </main>{home_footer() if home else ""}</body></html>
@@ -71,11 +83,11 @@ def generate_navigation(registry):
 <div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Living AI Lab</small></span></a>
 <p>ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 토리아빠의 개인 AI 실험장.<br>배움 · 채움 · 나눔</p>
 <p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
-<div><h4>만들고 배우기</h4><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
+<div><h2 class="footer-h">만들고 배우기</h2><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
 <li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>
-<div><h4>삶과 경험</h4><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="journal.html">기록의 방</a></li>
+<div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="journal.html">기록의 방</a></li>
 <li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>
-<div><h4>다른 길로</h4><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
+<div><h2 class="footer-h">다른 길로</h2><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
 <li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
 <li><a href="https://github.com/holyjoekang/joyhouse" target="_blank" rel="noopener noreferrer">공개 소스 ↗</a></li></ul></div></div>
 <div class="bottom"><span>© ${new Date().getFullYear()} Joyhouse · 토리아빠</span>
@@ -103,7 +115,7 @@ body{font-size:18px}
 .site-footer{background:#e9ede4;color:#243e37;border-top:1px solid #d0d9cb;margin-top:0}
 .site-footer .wrap{max-width:1328px}.site-footer .brand{color:#183033}
 .site-footer p,.site-footer a{color:inherit}
-.site-footer h4{color:#183033;font-family:var(--sans);font-size:.9rem}
+.site-footer .footer-h{color:#183033;font-family:var(--sans);font-size:.9rem;font-weight:600;margin:0 0 14px}
 .site-footer .footer-independence{font-size:.75rem;color:#56675e}
 .site-footer .bottom{border-color:#c5d0c0;color:#4c6257}
 @media(max-width:1080px){.nav{top:76px;background:#f7f5ef}.nav a{justify-content:flex-start}.nav .nav-search{margin-left:0;border-left:0;border-top:1px solid #d2dbcf}.nav .btn-3d{justify-content:center}}
