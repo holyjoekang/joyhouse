@@ -19,7 +19,7 @@ if args.inventory:
  inventory.update(x["path"] for x in remote["tree"] if x["type"]=="blob")
 data=builder.load("content/living-lab.json")
 reg=builder.load("content/site-registry.json")
-assert len(reg["navigation"])==5
+assert len(reg["navigation"])==6 and reg["navigation"][-1][0]=="lab.html", "six menus, AI lab last"
 assert all(x in data["tagline"] for x in ("ChatGPT","Claude"))
 ids={}
 for collection in ("projects","experiments","lessons"):

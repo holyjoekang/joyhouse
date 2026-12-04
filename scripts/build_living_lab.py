@@ -12,7 +12,7 @@ PAGES = {
  "lab.html": ("lab", "AI 실험실 · Joyhouse", "ChatGPT·Claude를 활용한 실험의 문제, 방법, 결과와 다음 질문을 기록합니다."),
  "work.html": ("work", "직접 만든 프로젝트 · Joyhouse", "직접 만든 서비스와 시제품을 체험하고 만드는 과정을 배웁니다."),
  "learn.html": ("learn", "배움과 실습 · Joyhouse", "예제·요청문·확인 기준으로 따라 하는 AI 실습. 작은 문제부터 직접 만들어 보세요."),
- "journal.html": ("journal", "삶의 기록 · Joyhouse", "책과 글, 여행, 중국 생활, 신앙과 가족의 기록이 모인 토리아빠의 집."),
+ "journal.html": ("journal", "서재와 글 · Joyhouse", "서재의 책과 독후감, 블로그, 좋아하는 그림, 준비 중인 책. 토리아빠가 읽고 쓰며 쌓은 배움."),
  "contact.html": ("contact", "연락·협업 제안 · Joyhouse", "해외·중국 사업 상담, 스타트업 멘토링, AI 워크숍·강연 제안을 토리아빠(Joe Kang)에게 이메일로 보내 주세요."),
  "updates.html": ("updates", "변화의 기록 · Joyhouse", "Joyhouse의 개선 이유와 변경 내용을 버전별로 기록합니다."),
  "search.html": ("search", "통합 검색 · Joyhouse", "Joyhouse의 페이지, 프로젝트, 실험과 수업을 찾아보세요."),
@@ -94,18 +94,18 @@ def generate_navigation(registry):
  groups={p["href"]:p["group"]+".html" for p in registry["pages"]}
  groups.update({p:g+".html" for p,g in registry["groups"].items()})
  s=re.sub(r"const parent = .*?\[here\];","const parent = "+json.dumps(groups,ensure_ascii=False)+"[here];",s,count=1)
- s=s.replace("<small>Toripapa-house</small>","<small>Living AI Lab</small>")
+ s=s.replace("<small>Toripapa-house</small>","<small>토리아빠의 집</small>").replace("<small>Living AI Lab</small>","<small>토리아빠의 집</small>")
  s=s.replace('<nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="btn-3d"', '<nav class="nav" id="nav" aria-label="주 메뉴">${nav}<a class="nav-search" href="search.html" aria-label="Joyhouse 통합 검색">검색</a><a class="btn-3d"')
  footer='''function footer() {
  document.body.insertAdjacentHTML("beforeend", \x60
 <footer class="site-footer"><div class="wrap"><div class="cols">
-<div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>Living AI Lab</small></span></a>
-<p>ChatGPT·Claude와 함께 삶과 일을 업그레이드하는 토리아빠의 개인 AI 실험장.<br>배움 · 채움 · 나눔</p>
+<div><a class="brand" href="index.html">${MARK}<span>Joyhouse<small>토리아빠의 집</small></span></a>
+<p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 개인 홈페이지.<br>배움 · 채움 · 나눔</p>
 <p class="footer-independence">개인이 운영하는 독립 프로젝트입니다.</p></div>
-<div><h2 class="footer-h">만들고 배우기</h2><ul><li><a href="lab.html">AI 실험실</a></li><li><a href="work.html">프로젝트</a></li>
-<li><a href="learn.html">실습과 교육</a></li><li><a href="updates.html">변화의 기록</a></li><li><a href="making.html">이 집의 시작</a></li></ul></div>
+<div><h2 class="footer-h">토리아빠의 집</h2><ul><li><a href="journal.html">서재와 글</a></li><li><a href="travel.html">여행·중국</a></li>
+<li><a href="work.html">작업실</a></li><li><a href="faith.html">신앙·가족</a></li><li><a href="lab.html">AI 실험실</a></li></ul></div>
 <div><h2 class="footer-h">삶과 경험</h2><ul><li><a href="about.html">토리아빠 소개</a></li><li><a href="contact.html">연락·협업 제안</a></li><li><a href="journal.html">기록의 방</a></li>
-<li><a href="studio.html">기존 작업실</a></li><li><a href="ideas.html">사업 아이디어</a></li><li><a href="vision.html">다음 30년</a></li></ul></div>
+<li><a href="vision.html">다음 30년 비전</a></li><li><a href="gallery.html#career">커리어 일곱 장면</a></li></ul></div>
 <div><h2 class="footer-h">다른 길로</h2><ul><li><a href="search.html">통합 검색</a></li><li><a href="sitemap.html">수채화 사이트맵</a></li>
 <li><a href="3d.html">3D 투어</a></li><li><a href="${LINKS.naver}" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
 <li><a href="https://github.com/holyjoekang/joyhouse" target="_blank" rel="noopener noreferrer">공개 소스 ↗</a></li></ul></div></div>

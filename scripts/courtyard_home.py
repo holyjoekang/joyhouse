@@ -26,17 +26,18 @@ def menu_groups(registry):
 def home_header(registry):
     items=menu_groups(registry)
     return f'''<a class="skip" href="#main">본문으로</a>
-<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Joyhouse<small>Living AI Lab</small></a>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Joyhouse<small>토리아빠의 집</small></a>
 <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav class="nav" id="nav" aria-label="주 메뉴">{items}<a class="nav-search" href="search.html">검색</a><a class="btn-3d" href="3d.html">3D 투어</a></nav></div></header>'''
 
-ROOMS = {
-    "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 지금 하는 일과 앞으로의 30년을 소개합니다."),
-    "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 만든 실험의 질문과 결과를 읽고, 제작 과정을 살펴보세요."),
-    "work": ("work", "프로젝트 · 작업실", "여행 지도에서 지난 여정을 되짚고, 나의 서재에서 책과 독후감을 만나 보세요."),
-    "learn": ("learn", "배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),
-    "library": ("journal", "기록 · 서재", "책장에서 글 한 편을 골라요. 중국에서의 생활, 읽은 책, 가족에게 쓴 편지가 기다립니다."),
+ROOMS = {  # personal rooms first, the two AI rooms last
+    "welcome": ("about", "소개 · 달맞이 문", "달 모양 문에서 집주인 토리아빠를 만나요. 커리어 30년과 앞으로의 30년을 소개합니다."),
+    "library": ("journal", "서재와 글 · 여행 · 신앙과 가족", "책장에서 글 한 편을 골라요. 읽은 책과 블로그, 다녀간 도시와 중국 이야기, 가족에게 쓴 편지가 기다립니다."),
+    "work": ("work", "작업실", "직접 만든 앱과 대표 사업, 사업 아이디어와 멘토링 기록을 둘러보세요."),
+    "lab": ("lab", "AI 실험실", "ChatGPT·Claude로 이 집을 짓고 시험한 실험의 질문과 결과를 읽어 보세요."),
+    "learn": ("learn", "AI 배움 · 물빛 교실", "물 위에 펼친 책에서 수업을 골라요. 같은 요청으로 두 AI의 답을 비교해 보세요."),
 }
+ALSO = {"journal": ("travel", "faith")}  # the library room also opens the travel and faith menus
 
 def room_guide(stops, registry, data):
     """Use the shared navigation registry so a new submenu also appears in the garden."""
@@ -45,8 +46,12 @@ def room_guide(stops, registry, data):
     result = []
     for room_id, (group, title, description) in ROOMS.items():
         hub = group + ".html"
-        primary = [(hub, nav[hub] + " 전체 보기"), *registry["subnavigation"][hub]]
+        primary = [(hub, nav.get(hub, {"learn.html": "배움"}.get(hub, hub)) + " 전체 보기"), *registry["subnavigation"][hub]]
         extra = [(p["href"],p["title"]) for p in registry["pages"] if p["group"] == group]
+        for other_group in ALSO.get(group, ()):
+            other_hub = other_group + ".html"
+            primary += [(other_hub, nav[other_hub]), *registry["subnavigation"].get(other_hub, [])]
+            extra += [(p["href"],p["title"]) for p in registry["pages"] if p["group"] == other_group]
         if group == "lab":
             extra.extend(("experiment.html?id="+e["id"], e["title"]) for e in data["experiments"])
         if group == "work":
@@ -60,6 +65,7 @@ def room_guide(stops, registry, data):
             extra.append(("search.html","통합 검색"))
         def links(items):
             return "".join(f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}<span aria-hidden="true"> ↗</span></a>' if url.startswith("https://") else f'<a href="{escape(url,quote=True)}"{lang_attr(label)}>{escape(label)}</a>' for url,label in items)
+        primary = list(dict(reversed(primary)).items())[::-1]  # one link per address, first label wins
         used = set(url for url,_ in primary)
         more = []
         for url,label in extra:
@@ -81,7 +87,7 @@ def garden_hero(stops,registry,data):
 <div class="map-plane"><img class="garden-poster" src="assets/site/courtyard.webp" width="1166" height="720" fetchpriority="high" alt="달빛 아래 떠 있는 한옥 정원. 토리가 달맞이 문과 물빛 교실 사이를 걷는다.">
 <nav class="garden-pins" aria-label="정원 공간">{pins}</nav></div></div>
 <header class="garden-heading"><a class="garden-author" href="about.html">토리아빠의 Joyhouse</a>
-<h1 id="garden-title">토리의 별빛 정원</h1><p>ChatGPT·Claude와 함께 만드는 나의 AI 실험장</p></header>
+<h1 id="garden-title">토리의 별빛 정원</h1><p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 집</p></header>
 <details class="garden-guide" id="garden-guide"><summary>공간 메뉴</summary><aside aria-label="정원 안내">{sections}<div class="garden-utils"><a href="search.html">통합 검색</a><a href="3d.html">기존 3D 투어</a></div></aside></details>
 <div class="garden-whisper" id="garden-whisper" hidden><strong></strong><p></p><div class="whisper-links"></div><button type="button">세부 메뉴 모두 보기 →</button></div>
 <div class="garden-controls"><div class="garden-actions"><button hidden type="button" id="garden-pick">토리가 골라줘</button><button hidden type="button" id="garden-expand" aria-pressed="false">토리 가까이</button><button hidden type="button" id="garden-start" aria-pressed="false">3D 산책 시작</button><a id="garden-enter" hidden href="lab.html">방에 들어가기 →</a></div>
@@ -90,5 +96,5 @@ def garden_hero(stops,registry,data):
 
 
 def home_footer():
-    return '''<footer class="garden-footer"><div><a class="brand" href="index.html">Joyhouse</a><p>토리아빠(<span lang="en">Joe Kang</span>)의 경험과 AI 실험 플랫폼 · <a href="https://blog.naver.com/joekang" rel="noopener">네이버 블로그 ↗</a> · <a href="https://github.com/holyjoekang/joyhouse" rel="noopener">공개 소스 ↗</a></p></div>
-<nav aria-label="추가 안내"><a href="contact.html">연락·협업</a><a href="updates.html">변경 기록</a><a href="sitemap.html">사이트맵</a><a href="credits.html">사진·그림 출처</a><a href="3d.html">기존 3D 투어</a></nav></footer>'''
+    return '''<footer class="garden-footer"><div><a class="brand" href="index.html">Joyhouse</a><p>토리아빠(<span lang="en">Joe Kang</span>)의 개인 홈페이지 · <a href="https://blog.naver.com/joekang" rel="noopener">네이버 블로그 ↗</a> · <a href="https://github.com/holyjoekang/joyhouse" rel="noopener">공개 소스 ↗</a></p></div>
+<nav aria-label="추가 안내"><a href="about.html">소개</a><a href="contact.html">연락·협업</a><a href="updates.html">변경 기록</a><a href="sitemap.html">사이트맵</a><a href="credits.html">사진·그림 출처</a><a href="3d.html">기존 3D 투어</a></nav></footer>'''

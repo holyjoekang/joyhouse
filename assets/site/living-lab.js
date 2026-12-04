@@ -38,8 +38,11 @@ function setupProjects(items,host,filter) {
   }));
   filter?.addEventListener("change",render);render();
 }
-function home() {
-  root.innerHTML = frontPage(data, roomCard);
+async function home() {
+  // Personal numbers and lists come from the daily-synced data; a missing file only hides its section.
+  const optional = path => getJSON(path).catch(() => null);
+  const [timeline, cities, books, posts] = await Promise.all(["data/timeline.json","data/cities.json","data/books_top20.json","data/blog_latest.json"].map(optional));
+  root.innerHTML = frontPage(data, roomCard, {registry, timeline, cities, books, posts});
 }
 
 function work() {
