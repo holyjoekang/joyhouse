@@ -25,7 +25,7 @@ try:
   def go(route):
    page.goto(BASE+route,wait_until="networkidle")
    expect(page.locator("#lab-app")).to_have_attribute("aria-busy","false")
-   expect(page.locator("#lab-app h1")).to_have_count(1)
+   expect(page.locator("#main h1")).to_have_count(1)
   for width in [1440,768,390]:
    page.set_viewport_size({"width":width,"height":1000 if width>600 else 844})
    for route in routes:
@@ -94,7 +94,7 @@ try:
   pp.locator("[data-step]").first.check()
   expect(pp.locator("#storage-note")).to_contain_text("현재 화면")
   go("index.html")
-  page.get_by_role("link",name="대표 실험 읽기").click()
+  page.get_by_role("link",name="대표 실험 읽기 →").click()
   expect(page.locator(".field-table")).to_contain_text("컴팩트 전자레인지")
   expect(page.locator(".lab-reading")).to_contain_text("상승 48개")
   page.locator(".lab-evidence a[href*=weekly-data]").click()

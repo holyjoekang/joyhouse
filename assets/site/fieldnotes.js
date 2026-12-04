@@ -18,17 +18,9 @@ export function frontPage(data, roomCard) {
   const feature = data.front;
   const study = data.rankingStudy;
   const archived = feature.rooms.map(href => data.rooms.find(room => room.href === href));
-  return `<section class="field-cover">
-    <div class="field-intro"><p class="field-author">강신조 <span lang="en">Joe Kang</span></p>
-    <h1>${esc(feature.title)}</h1><p class="field-deck">${esc(feature.intro)}</p>
-    <div class="lab-actions"><a class="lab-button" href="experiment.html?id=weekly-ranking">대표 실험 읽기</a><a class="lab-link" href="about.html">강신조 소개 →</a></div>
-    <a class="field-en" href="about.html#english" lang="en">English introduction →</a></div>
-    <figure class="field-photo"><img src="assets/photos/garden-pond.webp" width="840" height="580" alt="창덕궁 부용지 건너편의 주합루와 나무" fetchpriority="high">
-    <figcaption><span>창덕궁 부용지와 주합루 · <a href="credits.html">사진 출처</a></span><a href="3d.html">Joyhouse 3D 산책 ↗</a></figcaption></figure>
-    </section>
-    <section class="field-feature" id="projects"><div class="field-feature-copy"><p class="field-kicker">실험 노트 · OISO</p>
+  return `<section class="field-feature" id="projects"><div class="field-feature-copy"><p class="field-kicker">실험 노트 · OISO</p>
     <h2>${esc(feature.caseTitle)}</h2><p>${esc(feature.caseIntro)}</p>
-    <div class="lab-actions"><a class="lab-link" href="oiso.html#catalog">주간 목록 열기 →</a><a class="lab-link" href="lesson.html?id=weekly-data">예제로 실습하기 →</a></div></div>
+    <div class="lab-actions"><a class="lab-link" href="experiment.html?id=weekly-ranking">대표 실험 읽기 →</a><a class="lab-link" href="oiso.html#catalog">주간 목록 열기 →</a><a class="lab-link" href="lesson.html?id=weekly-data">예제로 실습하기 →</a></div></div>
     ${rankingTable(study)}</section>
     <section class="field-section">${chapter("직접 만든 도구로 시작하기","work.html","프로젝트 전체")}
     <div class="field-tools">${feature.picks.map(item => {

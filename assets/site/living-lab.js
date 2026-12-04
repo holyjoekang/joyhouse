@@ -52,8 +52,11 @@ function work() {
 }
 const roomCard=r=>'<a class="lab-room" href="'+esc(safeHref(r.href))+'">'+image(r.image,"")+'<div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p><span>기록 읽기 →</span></div></a>';
 function journal() {
-  root.innerHTML=heading("JOURNAL","서재와 여행, 삶의 기록","읽고, 걷고, 만나고, 일하며 쌓인 기록. AI 실험의 출발점이 되는 강신조의 이야기를 만납니다.")+
-  '<div class="lab-room-grid journal-grid">'+data.rooms.map(roomCard).join("")+'</div>'+
+  const roomsByHref = new Map(data.rooms.map(room => [room.href, room]));
+  const shelves = data.journalShelves.map(shelf => `<section class="journal-shelf" id="${esc(shelf.id)}">
+    <h2>${esc(shelf.title)}</h2><div class="lab-room-grid">${shelf.rooms.map(href => roomCard(roomsByHref.get(href))).join("")}</div></section>`).join("");
+  root.innerHTML = heading("JOURNAL","서재와 여행, 삶의 기록","중국에서 일하며 만난 도시, 읽고 쓴 글, 자녀에게 보낸 편지를 세 갈래로 모았습니다.") +
+    '<nav class="shelf-index" aria-label="기록 주제">'+data.journalShelves.map(shelf=>link("#"+shelf.id,shelf.title)).join("")+'</nav>'+shelves+
   '<section class="lab-map-banner"><div><p class="lab-eyebrow">EXPLORE THE HOUSE</p><h2>나에게 맞는 길로 둘러보세요.</h2><p>수채화 지도에서 방을 찾거나 3D 정원을 걸어볼 수 있습니다.</p><div class="lab-actions">'+link("sitemap.html","수채화 사이트맵","lab-button")+link("3d.html","3D 투어","lab-button secondary")+'</div></div>'+image("assets/photos/palace-roofs.webp","궁궐의 기와지붕")+'</section>';
 }
 function lab() {
@@ -169,10 +172,8 @@ async function search() {
   root.querySelector("form").addEventListener("submit",event=>{event.preventDefault();rememberQuery();});
   render();
   try {
-    const archive = await getJSON("content/ideas.json");
-    for (const idea of archive.ideas) {
-      index.push({title:idea.title, summary:idea.one, keywords:[idea.stage,...idea.tags].join(" "), category:"idea", href:"idea.html?id="+encodeURIComponent(idea.id)});
-    }
+    const ideas = await getJSON("content/search-ideas.json");
+    index.push(...ideas);
     render();
   } catch {
     document.getElementById("search-source-note").textContent = "사업 아이디어 목록을 불러오지 못했습니다. 나머지 자료는 검색할 수 있습니다.";

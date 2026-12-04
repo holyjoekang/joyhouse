@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2.1",
+  "version": "2.2",
   "updatedAt": "2026-12-04",
   "tagline": "ChatGPT·Claude와 함께, 삶과 일을 계속 업그레이드합니다.",
   "description": "30년의 현장 경험과 일상의 질문을 AI로 실험합니다. 직접 만든 서비스부터 실패와 개선의 기록까지, 누구나 체험하고 배울 수 있도록 공개합니다.",
@@ -579,11 +579,11 @@
   ],
   "updates": [
     {
-      "version": "2.1",
+      "version": "2.2",
       "date": "2026-12-04",
-      "title": "개인 기록에서 검산과 실습으로",
+      "title": "토리와 걷는 AI 실험 정원",
       "items": [
-        "강신조의 경험과 첫 실험을 홈에서 연결했습니다.",
+        "한옥 정원의 건물에서 실험실·작업실·서재로 이동합니다. 첫 지도는 실제 3D 모형에서 만든 WebP입니다.",
         "OISO 주간 시연판의 상품 100개를 검산하고 예제와 원본을 공개했습니다.",
         "세 수업에 공통 요청문, ChatGPT·Claude의 답변과 내 판단을 담는 비교 노트를 추가했습니다."
       ],
@@ -604,8 +604,6 @@
     }
   ],
   "front": {
-    "title": "강신조의 AI 실험 노트",
-    "intro": "중국에서 만난 고객, 창업가와 나눈 대화, 2003년부터 써 온 블로그에서 질문을 가져옵니다. ChatGPT·Claude와 직접 도구를 만들고, 써 보며 배운 점을 이곳에 기록합니다.",
     "caseTitle": "지난주 2위가 이번 주 1위라면?",
     "caseIntro": "OISO의 시연 상품 100개를 같은 쇼핑몰의 전주 목록과 대조했습니다. 상품 이름 옆의 한 칸이 어떻게 계산되는지 세 가지 예로 살펴보세요.",
     "rooms": [
@@ -645,5 +643,33 @@
         "previous": 1
       }
     ]
-  }
+  },
+  "journalShelves": [
+    {
+      "title": "일곱 해의 중국 생활과 여행",
+      "id": "places",
+      "rooms": [
+        "china.html",
+        "travel.html"
+      ]
+    },
+    {
+      "title": "읽고 쓰며 남긴 기록",
+      "id": "reading",
+      "rooms": [
+        "library.html",
+        "blog.html",
+        "gallery.html"
+      ]
+    },
+    {
+      "title": "가족과 다음 세대에게",
+      "id": "legacy",
+      "rooms": [
+        "family.html",
+        "legacy.html",
+        "faith.html"
+      ]
+    }
+  ]
 }

@@ -48,3 +48,10 @@
 @media print{.comparison-sheet{break-before:page}.sheet-form textarea{border:1px solid #aaa}.sheet-form button,.sheet-status{display:none!important}}
 
 .teaching-actions{margin-bottom:25px}
+
+.shelf-index{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:18px;border-bottom:1px solid var(--lab-line)}
+.journal-shelf{scroll-margin-top:95px;padding-top:30px}
+.journal-shelf h2{font:700 clamp(1.4rem,2.2vw,2rem)/1.45 var(--field-serif);margin-bottom:18px}
+.journal-shelf .lab-room-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.journal-shelf .lab-room img{aspect-ratio:2.45;object-fit:cover}
+@media(max-width:560px){.journal-shelf .lab-room{display:grid;grid-template-columns:32% 1fr;gap:14px;align-items:center}.journal-shelf .lab-room img{aspect-ratio:1.25;margin:0}.journal-shelf .lab-room p{margin:5px 0}}
