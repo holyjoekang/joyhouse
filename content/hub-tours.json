@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "note": "각 메뉴 첫 페이지 상단 3D 투어. 토리가 정류장을 차례로 돌며 소개한다. 문구는 사이트에 공개된 내용만 쓴다.",
+  "note": "각 메뉴 첫 페이지 상단 3D 투어. theme: moon·star·sunset·water·autumn (hub-tour-scene.js). 문구는 사이트에 공개된 내용만 쓴다.",
   "hubs": {
     "about": {
       "title": "토리와 함께 집주인 만나기",
       "ground": "#cfdcc4",
-      "accent": "#086c63",
+      "accent": "#f2c46d",
       "stations": [
         {
           "href": "about.html#now",
@@ -37,12 +37,15 @@
           "color": "#a0718f",
           "say": "영어로 된 짧은 소개도 있어요. Hello from Joyhouse!"
         }
-      ]
+      ],
+      "theme": "moon",
+      "place": "달맞이 뜰",
+      "subtitle": "달빛 아래 토리가 집주인 토리아빠의 이야기로 안내해요."
     },
     "lab": {
       "title": "토리와 함께 실험실 둘러보기",
       "ground": "#c9d6d8",
-      "accent": "#bc6044",
+      "accent": "#7fe3e0",
       "stations": [
         {
           "href": "experiment.html?id=weekly-ranking",
@@ -74,12 +77,15 @@
           "color": "#c9a24a",
           "say": "무엇을 왜 바꿨는지 버전별로 남겨요. 이 집이 자라는 일기장이에요."
         }
-      ]
+      ],
+      "theme": "star",
+      "place": "별빛 관측소",
+      "subtitle": "별이 쏟아지는 관측소에서 AI 실험의 질문과 결과를 만나요."
     },
     "work": {
       "title": "토리와 함께 작업실 둘러보기",
       "ground": "#d6d3c0",
-      "accent": "#446e68",
+      "accent": "#ffb36b",
       "stations": [
         {
           "href": "global-sales-book.html",
@@ -111,12 +117,15 @@
           "color": "#a0718f",
           "say": "아빠가 직접 만든 AI 앱과 도구들이 있는 작업대예요."
         }
-      ]
+      ],
+      "theme": "sunset",
+      "place": "노을 공방 마을",
+      "subtitle": "노을 진 공방 마을에서 책과 사업, 멘토링의 작업대를 둘러봐요."
     },
     "learn": {
       "title": "토리와 함께 교실 둘러보기",
       "ground": "#c7d9d3",
-      "accent": "#2f7d8c",
+      "accent": "#8fdcf0",
       "stations": [
         {
           "href": "global-sales-book.html",
@@ -148,12 +157,15 @@
           "color": "#c9a24a",
           "say": "Joyhouse를 처음 지은 절차와 구조를 공개했어요. 내 집을 짓는 데 참고하세요."
         }
-      ]
+      ],
+      "theme": "water",
+      "place": "물빛 교실",
+      "subtitle": "아침 호수 위 섬 교실을 건너며 따라 할 수 있는 실습을 골라요."
     },
     "journal": {
       "title": "토리와 함께 기록의 방 둘러보기",
       "ground": "#dccfbf",
-      "accent": "#a17549",
+      "accent": "#ffc06e",
       "stations": [
         {
           "href": "library.html",
@@ -191,7 +203,10 @@
           "color": "#8a9a5b",
           "say": "말씀 노트와 일과 신앙에 관한 글이 있어요."
         }
-      ]
+      ],
+      "theme": "autumn",
+      "place": "단풍 서재",
+      "subtitle": "단풍잎이 내리는 서재 정원에서 삶의 기록을 펼쳐요."
     }
   }
 }

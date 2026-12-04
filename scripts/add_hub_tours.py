@@ -128,7 +128,9 @@ CSS = """/* Tori's hub tour (scripts/add_hub_tours.py) */
 
 
 def main():
-    write("content/hub-tours.json", json.dumps(TOURS, ensure_ascii=False, indent=2) + "\n")
+    if not (ROOT / "content/hub-tours.json").exists():
+        if not (ROOT / "content/hub-tours.json").exists():
+        write("content/hub-tours.json", json.dumps(TOURS, ensure_ascii=False, indent=2) + "\n")
     path = "scripts/build_living_lab.py"
     if "def hub_tour(page):" not in read(path):
         replace_once(path, "def generate_pages(data,registry):", BUILDER_FUNC)
@@ -148,3 +150,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import theme_hub_tours  # themed redesign replaces the first CSS/markup
+    theme_hub_tours.main()
+    import theme_hub_tours  # themed redesign replaces the first CSS/markup
+    theme_hub_tours.main()

@@ -41,17 +41,17 @@ def contact_fallback(profile):
  return '<p><a class="lab-button" href="mailto:'+escape(c["email"],quote=True)+'">'+escape(c["email"])+'</a></p>'
 
 def hub_tour(page):
- """Tori's tour above a hub page: accessible station list first, 3D added by hub-tour.js."""
+ """Tori's tour above a hub page, themed like the home garden. Station list works without JavaScript."""
  tours=load("content/hub-tours.json")["hubs"]
  if page not in tours: return ""
  t=tours[page]
  items="".join(f'<li data-color="{escape(s["color"],quote=True)}"><a href="{escape(s["href"],quote=True)}"><b>{escape(s["label"])}</b><span>{escape(s["say"])}</span></a></li>' for s in t["stations"])
- return f'''<section class="hub-tour" aria-labelledby="hub-tour-title" data-ground="{escape(t["ground"],quote=True)}" data-accent="{escape(t["accent"],quote=True)}">
-<div class="hub-tour-stage" id="hub-tour-stage"><div class="hub-tour-pins" aria-hidden="true"></div></div>
-<div class="hub-tour-panel"><p class="hub-tour-eyebrow">TORI'S TOUR</p><h2 id="hub-tour-title">{escape(t["title"])}</h2>
-<div class="hub-tour-caption" id="hub-tour-caption"><p class="hub-tour-step"></p><h3></h3><p class="hub-tour-say"></p><a class="lab-link" href="#">들어가기 →</a></div>
-<div class="hub-tour-controls" hidden><button type="button" data-tour="prev">이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next">다음</button></div>
-<ol class="hub-tour-stations">{items}</ol></div></section>'''
+ return f'''<section class="hub-tour" data-theme="{escape(t["theme"],quote=True)}" aria-labelledby="hub-tour-title" data-ground="{escape(t["ground"],quote=True)}" data-accent="{escape(t["accent"],quote=True)}">
+<div class="hub-tour-frame"><div class="hub-tour-stage" id="hub-tour-stage"><div class="hub-tour-pins" aria-hidden="true"></div></div>
+<header class="hub-tour-heading"><p class="hub-tour-eyebrow">TORI'S TOUR · {escape(t["place"])}</p><h2 id="hub-tour-title">{escape(t["title"])}</h2><p>{escape(t["subtitle"])}</p></header>
+<div class="hub-tour-caption" id="hub-tour-caption"><p class="hub-tour-step"></p><h3></h3><p class="hub-tour-say"></p><a class="hub-tour-enter" href="#">들어가기 →</a>
+<div class="hub-tour-controls" hidden><button type="button" data-tour="prev" aria-label="이전 장소">‹ 이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next" aria-label="다음 장소">다음 ›</button></div></div></div>
+<ol class="hub-tour-stations">{items}</ol></section>'''
 
 def generate_pages(data,registry):
  profile=load("content/profile.json")
