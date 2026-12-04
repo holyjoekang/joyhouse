@@ -141,7 +141,7 @@ function updates() {
 function search() {
   const index=buildSearchIndex(data,registry);
   const params=new URLSearchParams(location.search);const value=(params.get("q")||"").slice(0,120);
-  root.innerHTML=heading("FIND YOUR WAY","찾고 싶은 것이 있나요?","프로젝트, 실험, 수업과 기록의 방을 한곳에서 찾습니다. 입력한 검색어는 외부 AI 서비스로 전송하지 않습니다.")+
+  root.innerHTML=heading("FIND YOUR WAY","찾고 싶은 것이 있나요?","프로젝트, 실험, 수업과 기록의 방을 제목·소개에서 찾습니다. 입력한 검색어는 외부 AI 서비스로 전송하지 않습니다.")+
   '<form class="lab-search-form" role="search"><label for="search-input">검색어</label><div><input id="search-input" type="search" maxlength="120" placeholder="예: Claude, 여행, 멘토링" value="'+esc(value)+'" autocomplete="off"><button type="submit" class="lab-button">찾기</button></div></form>'+
   '<div class="lab-toolbar"><label for="search-category">분류</label><select id="search-category"><option value="all">전체</option><option value="project">프로젝트</option><option value="experiment">실험</option><option value="lesson">수업</option><option value="page">페이지</option></select><span id="search-count" role="status" aria-live="polite"></span></div><div class="lab-search-results" id="search-results"></div>';
   const input=document.getElementById("search-input"),category=document.getElementById("search-category");

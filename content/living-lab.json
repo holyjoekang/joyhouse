@@ -18,7 +18,7 @@
         "Claude Code · 초기 제작",
         "ChatGPT · 이번 개편"
       ],
-      "verification": "기존 공개 화면·소스 확인 / 개편은 검증 진행",
+      "verification": "2026-12-04 코드·콘텐츠와 신규 10개 화면을 1440/768/390px에서 검증했습니다. 실제 방문자 이해도·교육 효과는 아직 측정하지 않았습니다.",
       "verifiedAt": "2026-12-04",
       "featured": true,
       "experiment": "living-lab",
@@ -172,6 +172,7 @@
       "result": [
         "새 홈과 소개·실험실·프로젝트·배움·기록 허브를 구현했습니다.",
         "실험·프로젝트·수업 데이터를 연결하고 단일 대장으로 메뉴와 검색을 생성합니다.",
+        "1440/768/390px에서 신규 10개 화면과 검색·진행 저장·잘못된 주소·자료 로딩 실패 복구를 브라우저 검사로 확인했습니다.",
         "사용자 이해도와 학습 효과는 아직 측정하지 않았습니다."
       ],
       "limitations": [
@@ -200,6 +201,14 @@
         {
           "label": "기준 소스",
           "href": "https://github.com/holyjoekang/joyhouse/tree/e9127e55e5460664d921169e5250c7efc5657e93"
+        },
+        {
+          "label": "브라우저·전체 경로 검사 기록",
+          "href": "https://github.com/holyjoekang/joyhouse/actions/runs/47310037273"
+        },
+        {
+          "label": "이번 개편 코드와 변경 내용",
+          "href": "https://github.com/holyjoekang/joyhouse/pull/32"
         }
       ],
       "before": {
