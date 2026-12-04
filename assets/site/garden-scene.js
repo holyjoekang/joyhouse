@@ -256,7 +256,8 @@ export function mountGarden(stage, onLost, onNearby) {
   }
   function resize() {
     if(!stage.clientWidth||!stage.clientHeight)return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+    const pixelBudget=Math.sqrt(2200000/(stage.clientWidth*stage.clientHeight));
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5,pixelBudget));
     const rect=stage.getBoundingClientRect(),map=plane.getBoundingClientRect();
     bounds={w:rect.width,h:rect.height,pw:map.width,ph:map.height,x:map.left-rect.left+map.width/2,y:map.top-rect.top+map.height/2};
     renderer.setSize(stage.clientWidth,stage.clientHeight,false);
