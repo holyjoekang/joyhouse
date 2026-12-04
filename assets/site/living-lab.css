@@ -1,4 +1,5 @@
 /* Joyhouse Living AI Lab — restrained, readable, shared by all new hubs. */
+.living-lab-root{font-size:18px}
 .living-lab{--lab-paper:#f7f5ef;--lab-ink:#183033;--lab-muted:#566765;--lab-line:#d7ddd6;--lab-teal:#086c63;--lab-warm:#eee9dc;background:var(--lab-paper);color:var(--lab-ink);font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
 .living-lab *{box-sizing:border-box}
 .living-lab h1,.living-lab h2,.living-lab h3,.living-lab h4{font-family:inherit;color:inherit;letter-spacing:-.045em;line-height:1.35;margin:0;font-weight:750}
