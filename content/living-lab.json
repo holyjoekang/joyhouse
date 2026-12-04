@@ -25,6 +25,23 @@
       "lesson": "my-first-lab"
     },
     {
+      "id": "global-sales-book",
+      "title": "AI 플러스 해외영업",
+      "tag": "일 · 책 준비",
+      "summary": "30년 해외사업 현장의 실제 문제를 AI 에이전트 팀으로 다시 푸는 법. 11개 장의 핵심과 실습 요청문을 미리 공개합니다.",
+      "href": "global-sales-book.html",
+      "image": "assets/photos/desk-notebook.webp",
+      "status": "출간 준비",
+      "runtime": "장별 요약과 실습 요청문(content/global-sales-book.json)",
+      "tools": [
+        "제작 도구 이력 정리 중"
+      ],
+      "verification": "원고 요약과 실습 요청문을 공개합니다. 출간 일정과 판매 정보는 확정 전입니다.",
+      "verifiedAt": null,
+      "experiment": null,
+      "lesson": null
+    },
+    {
       "id": "keepmentor",
       "title": "KeepMentor",
       "tag": "일 · 멘토링",
@@ -675,18 +692,35 @@
     ],
     "picks": [
       {
+        "id": "global-sales-book",
+        "openLabel": "책 미리 읽기",
+        "why": "30년 해외영업·중국 사업 경험을 AI 시대의 방법으로 정리하는 핵심 작업입니다. 강연·자문·교육이 모두 이 책에서 출발합니다."
+      },
+      {
+        "id": "keep121",
+        "openLabel": "Keep121 사이트 방문",
+        "text": "시니어 단체여행 인솔자가 전원을 빠르게 확인하고 이탈에 대응하도록 돕는 점호 서비스입니다.",
+        "why": "아이디어 랩의 36개 구상 가운데 실제 사업으로 나간 첫 번째 아이디어입니다. 현장 검증을 진행하며 기록합니다."
+      },
+      {
         "id": "keepmentor",
-        "text": "창업가와 나눈 대화를 다음 만남에서 확인할 과제로 정리합니다."
+        "openLabel": "KeepMentor 열기",
+        "text": "창업가와 나눈 대화를 다음 만남에서 확인할 과제로 정리합니다.",
+        "why": "다음 30년 일의 바탕인 스타트업 멘토링을 꾸준한 실행으로 잇는 도구입니다."
       },
       {
         "id": "my-travel-map",
-        "openLabel": "여행 지도 열기"
+        "openLabel": "여행 지도 열기",
+        "why": "1996년부터의 출장·주재·여행 기록입니다. 해외사업 30년이 어디에서 이루어졌는지 한눈에 보여 줍니다."
       },
       {
         "id": "mybookshelf",
-        "openLabel": "서재 둘러보기"
+        "openLabel": "서재 둘러보기",
+        "why": "읽고 쓰며 배운 기록입니다. 경험을 글과 책으로 나누는 다음 30년의 뿌리입니다."
       }
-    ]
+    ],
+    "picksTitle": "왜 이 프로젝트들이 첫 화면에 있을까요",
+    "picksIntro": "책, 사업, 멘토링, 삶의 기록. 다음 30년을 이끌 다섯 가지를 고르고 그 이유를 적었습니다."
   },
   "rankingStudy": {
     "current": "2026-11-30",
