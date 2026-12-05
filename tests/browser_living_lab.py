@@ -150,6 +150,21 @@ try:
    expect(page.locator("#nav").get_by_role("link",name="나의 서재",exact=True)).to_be_visible()
   page.set_viewport_size({"width":1440,"height":980})
   go("index.html")
+  # A small wheel notch advances one screen; a continuous gesture stays on its landing.
+  page.mouse.move(720, 450)
+  page.mouse.wheel(0, 20)
+  page.wait_for_function("Math.abs(document.querySelector('.garden-cover').getBoundingClientRect().top) < 2")
+  page.wait_for_timeout(250)  # a separate wheel gesture
+  page.mouse.wheel(0, 30)
+  page.wait_for_function("Math.abs(document.querySelector('#chapter-about').getBoundingClientRect().top) < 2")
+  page.wait_for_timeout(250)
+  page.evaluate("""() => {
+   const wheel = node => node.dispatchEvent(new WheelEvent('wheel', {deltaY: 2, bubbles: true, cancelable: true}));
+   wheel(document.querySelector('#chapter-about'));
+   for (let i = 0; i < 8; i++) wheel(document.querySelector('#chapter-journal'));
+  }""")
+  page.wait_for_function("Math.abs(document.querySelector('#chapter-journal').getBoundingClientRect().top) < 2")
+  go("index.html")
   groups=page.locator("#nav details")
   groups.nth(0).locator("summary").hover()
   expect(groups.nth(0)).to_have_attribute("open","")
