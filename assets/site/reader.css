@@ -1,0 +1,136 @@
+/* Typography for Joyhouse's article views. Editorial settings do not scale site navigation. */
+:root {
+  --jh-reader-font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Roboto,
+    "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --jh-reader-size: 18px;
+  --jh-reader-leading: 1.64;
+  --jh-reader-ink: #292929;
+  --jh-reader-muted: #676767;
+  --jh-reader-width: 740px;
+}
+
+:is(#letters-app, .faith-article, .idea-detail, .page-hero, .gs-hero-ch, .gsb .gs-section,
+    .lab-page-heading, .lab-reading, .cb-feature, .cb-body article, .svc-container,
+    .mtg-reader, .mv-md, .hv-md, .hero:has(.hero-photo), .prose, .jh-size, .prayer-card, .pf-hero, .pf-project, #val-detail,
+    .lab-release, [data-render="vision"], [data-render="making"]) {
+  --jh-sans: var(--jh-reader-font);
+  --jh-serif: var(--jh-reader-font);
+}
+
+html body :is(.reader-heading h1, .letter-hero h1, .page-hero h1, .gs-hero-ch h1,
+    .lab-page-heading h1, .cb-feature h2, .svc-hero h1, .mtg-rhead h3, .hero:has(.hero-photo) h1,
+    .mv-md h1, .hv-md h1, .pf-hero h1, #val-detail h2, .prayer-head h2) {
+  font-size: clamp(28px, 3.1vw, 40px);
+  line-height: 1.34;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+
+/* Only the text being read changes size. Preserve the hierarchy of credits, captions and controls. */
+html body :is(.letter-body, .letter-body p, .letter-body li, .letter-body blockquote, .letter-hero p,
+    .letter-card-body p, .faith-article > p:not(.idea-note), .faith-verse, .faith-q p,
+    .page-hero .wrap > h1 + p, .gs-lead, .gs-summary p:not(.gs-eyebrow), .gs-lessons li,
+    .gs-ex > p:not([role]), .gs-ex pre, .gs-checks label, .lab-page-heading .lab-lead,
+    .lab-reading p:not([class]), .lab-reading .lab-question, .lab-reading li,
+    .lab-reading pre, .lab-check > span, .idea-detail p:not(.eyebrow,.idea-note), .idea-detail li,
+    .cb-body article p:not(.cb-eyebrow,[role]), .cb-body article li, .svc-intro,
+    .svc-heading > p, .svc-problems p, .svc-editorial-lead, .svc-value p, .svc-journey p, .svc-faq p,
+    .mtg-reader p, .mtg-pbody li, .mv-md p, .mv-md li, .hv-md p, .hv-md li,
+    .hero .lede, .prose, .prose p, .mem p, .prayer-sec li, .prayer-close p, .prayer-close blockquote,
+    [data-render="vision"] p:not(.eyebrow,.card-kicker), [data-render="making"] p:not(.eyebrow,.card-kicker),
+    p[data-render="making"], .pf-project p:not(.pf-kicker), .pf-project li, .pf-lead,
+    #val-detail p:not(.val-eyebrow), #val-detail li, .lab-release li) {
+  font-size: var(--jh-reader-size);
+  line-height: var(--jh-reader-leading);
+  letter-spacing: -.022em;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+html body :is(.letter-body p, .faith-article > p:not(.idea-note), .gs-summary p:not(.gs-eyebrow),
+    .mv-md p, .hv-md p) { margin: 0 0 1.62em; }
+html body :is(.letter-body p:last-child, .faith-article > p:last-child) { margin-bottom: 0; }
+html body :is(.letter-body, .letter-card-body p, .faith-article > p:not(.idea-note)) { color: var(--jh-reader-ink); }
+
+#letters-app[data-mode="letter"] { background: white; }
+#letters-app[data-mode="letter"] .letter-wrap { width: min(var(--jh-reader-width), calc(100% - 32px)); }
+#letters-app .reader-heading { margin: 32px 0 20px; text-align: left; }
+#letters-app .reader-heading h1 { margin: 12px 0; color: #111; }
+#letters-app .reader-meta { font-size: 14px; line-height: 1.55; color: var(--jh-reader-muted); }
+#letters-app .reader-cover { margin: 0 auto 28px; }
+#letters-app .reader-cover figcaption, #letters-app .letter-body figcaption {
+  margin: 0; padding: 8px 0 0; text-align: center; color: var(--jh-reader-muted);
+  font-size: 15px; line-height: 1.5;
+}
+#letters-app .letter-body { padding: 0; max-width: none; box-shadow: none; }
+#letters-app .letter-body figure { margin: 1.4em 0; }
+#letters-app .letter-body blockquote {
+  border-inline-start: 3px solid #586b63; background: transparent; padding: 0 0 0 14px; margin: 1.5em 0;
+}
+#letters-app .letter-body table { display: block; overflow-x: auto; }
+#letters-app .reader-controls {
+  justify-content: flex-start; align-items: flex-start; gap: 10px; margin: 16px 0 0;
+}
+#letters-app .letter-card h2 { font-size: 22px; font-weight: 700; line-height: 1.4; }
+#letters-app .letter-card time { font-size: 14px; }
+#letters-app .letter-card-body p { font-size: calc(var(--jh-reader-size) - 1px); }
+#letters-app .letter-hero p { color: #405249; }
+#letters-app .letter-hero .jh-size { margin-top: 12px; }
+html body .faith-article { max-width: calc(var(--jh-reader-width) + 48px); }
+body.lab-presenting { --jh-reader-size: max(24px, 1.35em); }
+body.lab-presenting .lab-page-heading h1 { font-size: 3.5rem; }
+body.lab-presenting .jh-size { display: none; }
+
+.jh-size { width: fit-content; max-width: 100%; position: relative; margin: 14px 0; color: #23352f; text-align: left; }
+.reader-controls .jh-size { margin: 0; }
+html body .jh-size summary, #letters-app #letter-print {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content;
+  min-height: 44px; padding: 6px 13px; box-sizing: border-box; background: white;
+  color: #273a33; border: 1px solid #bac6c0; border-radius: 7px;
+  font: 500 15px/1.3 var(--jh-reader-font); letter-spacing: 0; cursor: pointer; list-style: none;
+}
+.jh-size summary::-webkit-details-marker { display: none; }
+.jh-size output { color: #456156; font-size: 13px; }
+.jh-type-icon { letter-spacing: -.12em; font-size: 13px; }
+.jh-type-icon span { font-size: 19px; }
+.jh-size[open] { width: min(360px,100%); }
+.jh-size .jh-size-panel {
+  position: relative; margin-top: 8px; padding: 14px 10px 8px; background: #fff; color: #21352b;
+  border: 1px solid #bac6c0; border-radius: 10px; box-shadow: 0 5px 18px #162d2012;
+}
+.jh-size fieldset { padding: 0; margin: 0; min-inline-size: 0; border: 0; }
+.jh-size legend { padding: 0 0 0 4px; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.jh-choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.jh-size .jh-choices label {
+  min-width: 0; position: relative; display: flex; gap: 6px; flex-direction: column;
+  align-items: center; padding: 6px 0; font-size: 13px; font-weight: 500; line-height: 1.4;
+  color: #44554c; letter-spacing: -.04em; cursor: pointer;
+}
+.jh-size .jh-choices input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; min-height: 0;
+  opacity: 0; cursor: pointer;
+}
+.jh-size .jh-sample {
+  display: grid; place-items: center; border: 1px solid #bcc7c1; border-radius: 50%;
+  width: 35px; height: 35px; font-size: var(--sample); line-height: 1; background: #fff;
+}
+.jh-size input:checked + .jh-sample { color: #fff; background: #225a48; border-color: #225a48; }
+.jh-size input:checked ~ span:last-child { color: #184d3b; font-weight: 700; }
+.jh-size input:focus-visible + .jh-sample, .jh-size summary:focus-visible, .jh-size button:focus-visible {
+  outline: 3px solid #237651; outline-offset: 3px;
+}
+html body .jh-size button.jh-size-close {
+  display: grid; place-items: center; position: absolute; inset: 0 0 auto auto; padding: 0;
+  min-width: 44px; min-height: 44px; font-size: 22px; border: 0; background: transparent; color: #405249;
+}
+@media (max-width: 600px) {
+  #letters-app[data-mode="shelf"] .letter-wrap { width: calc(100% - 32px); }
+  #letters-app .reader-heading { margin-top: 24px; }
+  .faith-post .faith-article { padding-inline: 16px; }
+}
+@media print {
+  .jh-size, #letter-print { display: none !important; }
+  #letters-app[data-mode="letter"] .letter-wrap { width: 100%; }
+}

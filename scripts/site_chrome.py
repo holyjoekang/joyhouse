@@ -14,6 +14,30 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {"3d.html", "404.html"}
+# Mount reading preferences next to the text, including readers rendered after navigation.
+# Each anchor is a stable container whose first child may be the size control.
+READERS = {
+    "legacy.html": ".letter-hero > div:first-child",
+    "legacy-letter.html": ".reader-controls",
+    "faith-post.html": ".faith-article",
+    "global-sales-chapter.html": ".gs-hero-ch .gs-wrap",
+    "experiment.html": "main:has(.lab-reading) .lab-page-heading",
+    "lesson.html": "main:has(.lab-reading) .lab-page-heading",
+    "faith.html": ".prayer-head",
+    "making.html": ".page-hero .wrap",
+    "vision.html": ".page-hero .wrap",
+    "projects.html": ".pf-hero .wrap",
+    "validation.html": "#val-detail:has(h2)",
+    "updates.html": ".lab-page-heading",
+    "casebook.html": ".cb-feature > div",
+    "idea.html": ".page-hero .wrap:has(.idea-tags)",
+    "idea-service.html": ".svc-hero-copy",
+    "china-bukjunghoe.html": ".hero .wrap",
+    "mentoring.html": ".mtg-rhead",
+    "committee.html": ".mtg-rhead",
+    "consulting-hella.html": ".hv-md",
+    "consulting-museo.html": ".mv-md",
+}
 MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17 Q20 4 37 17 Q30 15 20 9 Q10 15 3 17Z" fill="#14213d"/>'
         '<rect x="8" y="17" width="24" height="17" rx="1" fill="#fff" stroke="#14213d" stroke-width="2"/>'
         '<rect x="12" y="21" width="3" height="13" fill="#b08d57"/><rect x="18.5" y="21" width="3" height="13" fill="#b08d57"/>'
@@ -88,13 +112,19 @@ def apply():
         s = p.read_text(encoding="utf-8")
         new = re.sub(re.escape(HEAD_START) + ".*?" + re.escape(HEAD_END), "", s, flags=re.S)
         new = re.sub(re.escape(FOOT_START) + ".*?" + re.escape(FOOT_END), "", new, flags=re.S)
+        head = HEAD_BLOCK
+        anchor = READERS.get(p.name)
+        if anchor:
+            reader_assets = ('<link rel="stylesheet" href="assets/site/reader.css">'
+                             f'<script type="module" src="assets/site/reader.js" data-reader-anchor="{anchor}"></script>')
+            head = head.replace(HEAD_END, reader_assets + HEAD_END)
         new = GOOGLE_FONT_LINK.sub("", new)  # one font set, loaded by HEAD_BLOCK
         if "</head>" in new:
-            new = new.replace("</head>", HEAD_BLOCK + "</head>", 1)
+            new = new.replace("</head>", head + "</head>", 1)
         else:  # head without a closing tag: put it after the last <meta> or <title> of the head
             m = list(re.finditer(r"<(?:meta|title)[^>]*>(?:[^<]*</title>)?", new[:new.find("<body") if "<body" in new else 4000]))
             at = m[-1].end() if m else new.find(">", new.find("<html")) + 1
-            new = new[:at] + HEAD_BLOCK + new[at:]
+            new = new[:at] + head + new[at:]
         uses_js_footer = "assets/site/site.js" in new
         has_static = 'class="site-footer"' in new
         if not uses_js_footer and not has_static:
