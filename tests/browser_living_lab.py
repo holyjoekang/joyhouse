@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import json
 from playwright.sync_api import sync_playwright,expect
+from reader_journeys import check_readers
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"test-results"
 OUT.mkdir(exist_ok=True)
@@ -158,7 +159,9 @@ try:
   groups.nth(3).get_by_role("link",name="사업 아이디어").click()
   expect(page).to_have_url(BASE+"ideas.html")
   assert not errors,errors
-  private.close();context.close();browser.close()
+  private.close();context.close()
+  check_readers(browser,BASE)
+  browser.close()
   print("PASS: 30 responsive page visits; navigation, filters, search, lesson state, clipboard, failure recovery, storage restrictions and preserved rooms.")
 finally:
  server.shutdown()
