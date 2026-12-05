@@ -54,8 +54,8 @@ function pathTo(from,to) {
 const tourOrder = ["about","library","travel","work","lab"];  // menu order, AI last
 const joints = {frontL:[-.14,.24,.16],frontR:[.14,.24,.16],backL:[-.14,.24,-.17],backR:[.14,.24,-.17],tail:[0,.36,-.257]};
 
-function makePoodle() {
-  const root = new THREE.Group(), parts = {}, faces = makeTori();
+function makePoodle(extra=[]) {
+  const root = new THREE.Group(), parts = {}, faces = [...makeTori(), ...extra];
   root.scale.setScalar(dogScale);
   for (const name of ["", ...Object.keys(joints)]) {
     const pivot = joints[name] || [0,0,0];
@@ -68,7 +68,7 @@ function makePoodle() {
   return {root, parts};
 }
 
-export function mountGarden(stage, onLost, onNearby) {
+export function mountGarden(stage, onLost, onNearby, decor=null) {
   const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:"low-power"});
   const scene = new THREE.Scene();
   const night = nightGarden(scene, stops);
@@ -78,7 +78,7 @@ export function mountGarden(stage, onLost, onNearby) {
   camera.lookAt(...view.target);
   camera.updateMatrixWorld();
 
-  const garden = batch(makeGarden()), {root:dog, parts} = makePoodle();
+  const garden = batch(decor ? [...makeGarden(), ...decor.faces()] : makeGarden()), {root:dog, parts} = makePoodle(decor ? decor.hat() : []);
   const colored = hex => new THREE.MeshBasicMaterial({color:hex});
   const ball = new THREE.Group();
   const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(.21,1),colored("#f06836"));
@@ -90,6 +90,7 @@ export function mountGarden(stage, onLost, onNearby) {
   dog.position.set(spawn.x,.08,spawn.z);
   ball.visible = false;
   scene.add(garden,shadow,dog,ball);
+  const festive = decor ? decor.mount(scene,batch) : null;
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute("role","group");
@@ -243,6 +244,7 @@ export function mountGarden(stage, onLost, onNearby) {
     parts.tail.rotation.z=Math.sin(clock*(moving||cheer?16:9))*.62;
     dog.rotation.z=moving?stride*.027:0;
     night.update(clock,selected || nearby,reduced.matches);
+    festive?.update(clock,dt,reduced.matches);
     lens(dt);
   }
   function frame(now) {
@@ -305,7 +307,7 @@ export function mountGarden(stage, onLost, onNearby) {
   reduced.addEventListener("change",animate,events);
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();onLost();},events);
   function destroy() {
-    dead=true;pause();clearSelection();controller.abort();sizeObserver.disconnect();visibility.disconnect();
+    dead=true;pause();festive?.dispose();clearSelection();controller.abort();sizeObserver.disconnect();visibility.disconnect();
     scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
     night.dispose();
     pins.forEach(pin=>{pin.style.removeProperty("left");pin.style.removeProperty("top");pin.style.removeProperty("visibility");pin.removeAttribute("data-near");});

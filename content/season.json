@@ -1,0 +1,28 @@
+{
+  "_note": "Seasonal home themes. A theme is active in its months (local time). Preview any theme with ?season=<id>; ?season=none shows the default.",
+  "default": {
+    "id": "starlight",
+    "eyebrow": "토리아빠의 Joyhouse",
+    "title": "토리의 별빛 정원",
+    "lede": "커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 집",
+    "cta": "3D 정원으로 내려가기",
+    "secondary": {"href": "about.html", "label": "토리아빠 소개"},
+    "gardenLabel": "토리의 별빛 정원 · 3D 산책",
+    "art": "starlight"
+  },
+  "themes": [
+    {
+      "id": "christmas",
+      "months": [12],
+      "eyebrow": "12월의 Joyhouse · Merry Christmas",
+      "title": "토리의 크리스마스 거리",
+      "lede": "산타와 루돌프가 다녀간 토리아빠의 집. 불빛 가득한 거리를 지나 눈 내린 3D 정원을 걸어 보세요.",
+      "cta": "눈 내린 3D 정원으로",
+      "secondary": {"href": "about.html", "label": "토리아빠 소개"},
+      "gardenLabel": "토리의 크리스마스 정원 · 3D 산책",
+      "banner": "MERRY CHRISTMAS · JOYHOUSE",
+      "art": "christmas",
+      "decorations": ["snow", "tree", "lights", "sleigh", "santa-hat"]
+    }
+  ]
+}

@@ -15,6 +15,9 @@ class Silent(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(("127.0.0.1",0), partial(Silent,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
+def to_garden(pg):
+    pg.evaluate("document.getElementById('garden-frame').scrollIntoView()")
+    pg.wait_for_timeout(100)
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
@@ -29,10 +32,11 @@ try:
         expect(page.locator(".garden-pin")).to_have_count(5)
         expect(page.locator(".garden-poster")).to_have_js_property("complete",True)
         assert page.locator(".garden-poster").evaluate("el => el.naturalWidth")>0
-        assert not page.locator("canvas").count()
+        assert not page.locator("#garden-stage canvas").count()  # the hero's snow canvas is not WebGL
         first=page.evaluate("""() => ({ loadMs:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),posterEndMs: Math.round(performance.getEntriesByType('resource').find(r=>r.name.includes('courtyard.webp')).responseEnd), requests:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname) })""")
         assert not any("three-r180" in path or "garden-scene" in path or "garden-model" in path or path.endswith("/site.js") for path in first["requests"])
         assert (ROOT/"assets/site/courtyard.webp").stat().st_size<=55*1024
+        to_garden(page)
         stage=page.locator("#garden-stage")
         viewport=page.viewport_size
         box=stage.bounding_box()
@@ -74,20 +78,20 @@ try:
         expect(course).to_be_visible()
         course.click()
         expect(page).to_have_url(base+"lesson.html?id=weekly-data")
-        page.goto(base)
+        page.goto(base);to_garden(page)
         page.get_by_role("button",name="3D 산책 시작").click()
         page.get_by_role("button",name="토리가 골라줘").click()
         expect(page.locator("#garden-enter")).to_be_visible(timeout=18000)
         chosen=page.locator("#garden-enter").get_attribute("href")
         page.locator("#garden-enter").click()
         expect(page).to_have_url(base+chosen)
-        page.goto(base)
+        page.goto(base);to_garden(page)
         page.get_by_role("button",name="3D 산책 시작").click()
         expect(page.locator("#garden-stage")).to_have_attribute("data-state","live")
         page.get_by_role("button",name="지도로 보기").click()
         expect(canvas).to_have_count(0)
         page.route("**/garden-scene.js*",lambda r:r.abort())
-        page.reload()
+        page.reload();to_garden(page)
         page.get_by_role("button",name="3D 산책 시작").click()
         expect(page.locator("#garden-status")).to_contain_text("지도로")
         page.locator(".garden-pin",has_text="AI 실험실").click()
@@ -99,12 +103,12 @@ try:
         expect(html).to_have_url(base+"journal.html")
         nojs.close()
         desktop=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
-        desktop.goto(base)
+        desktop.goto(base);to_garden(desktop)
         expect(desktop.locator("#garden-stage")).to_have_attribute("data-state","live",timeout=30000)
         desktop.screenshot(path=str(OUT/"courtyard-desktop.png"))
         phone=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="no-preference")
         auto=phone.new_page()
-        auto.goto(base)
+        auto.goto(base);to_garden(auto)
         expect(auto.locator("#garden-stage")).to_have_attribute("data-state","live",timeout=30000)
         auto_canvas=auto.locator("#garden-stage canvas")
         before=auto_canvas.screenshot()

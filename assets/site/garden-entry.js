@@ -69,8 +69,9 @@ async function openGarden(focus) {
   status.textContent = "토리가 정원으로 나오는 중이에요.";
   pending = (async () => {
     try {
-      const {mountGarden} = await import("./garden-scene.js");
-      live = mountGarden(stage, () => closeGarden("가벼운 지도에서 건물 이름을 눌러 들어가세요."),showNearby);
+      const festive = document.documentElement.dataset.season==="christmas" ? import("./garden-christmas.js").catch(() => null) : null;
+      const [{mountGarden}, decor] = await Promise.all([import("./garden-scene.js"), festive]);
+      live = mountGarden(stage, () => closeGarden("가벼운 지도에서 건물 이름을 눌러 들어가세요."),showNearby,decor);
       zoom.hidden=false;
       stage.dataset.state = "live";
       toggle.textContent = "지도로 보기";
