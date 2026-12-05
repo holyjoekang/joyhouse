@@ -102,6 +102,11 @@ try:
   expect(pp.locator("#storage-note")).to_contain_text("현재 화면")
   go("index.html")
   expect(page.locator("#featured")).to_have_count(0)  # the featured-projects section was retired
+  ov=page.locator("#overview")
+  expect(ov.get_by_role("heading",name="경험을 기록하고, AI로 실험하고, 다음 세대와 잇는 집")).to_be_visible()
+  expect(ov.locator(".ov-purpose-card")).to_have_count(3)
+  expect(ov.locator(".ov-steps li.is-now")).to_have_count(1)
+  expect(ov.locator("img")).to_have_count(5)
   work_menu=page.locator("#room-work")
   expect(work_menu.locator('a[href*="barota-five"]')).to_have_count(0)
   for url in ["https://holyjoekang.github.io/my-travel-map/","https://holyjoekang.github.io/mybookshelf/app/"]:
