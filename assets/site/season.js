@@ -306,12 +306,14 @@ function renderArt(theme) {
 
 /* ---------- garden fills the screen once you scroll to it ---------- */
 function immerse() {
-  const frame = document.getElementById("garden-frame");
-  if (!frame || !("IntersectionObserver" in window)) return;
-  const watch = new IntersectionObserver(([entry]) => {
-    document.body.classList.toggle("garden-immersed", entry.intersectionRatio > .9);
+  const frames = document.querySelectorAll("#garden-frame, .home-chapter .hub-tour-frame");
+  if (!frames.length || !("IntersectionObserver" in window)) return;
+  const full = new Set();
+  const watch = new IntersectionObserver(entries => {
+    for (const e of entries) e.intersectionRatio > .9 ? full.add(e.target) : full.delete(e.target);
+    document.body.classList.toggle("garden-immersed", full.size > 0);
   }, {threshold: [0, .5, .9, .95, 1]});
-  watch.observe(frame);
+  frames.forEach(f => watch.observe(f));
 }
 
 async function start() {

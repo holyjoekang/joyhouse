@@ -71,3 +71,27 @@ html[data-season=christmas] .garden-stage[data-state=map] .map-plane::after{cont
 @keyframes poster-snow{to{background-position:0 640px,0 640px,0 640px,0 640px}}
 @media(prefers-reduced-motion:reduce){html[data-season=christmas] .map-plane::after{animation:none}}
 @media print{.season-hero{height:auto;min-height:0}.hero-art,.hero-scroll{display:none}.hero-copy{position:static;transform:none;background:none;color:#000;border:0;box-shadow:none}}
+/* home 3D chapters */
+.home-chapters .hub-tour{width:100%;margin:0;scroll-snap-align:start;scroll-margin-top:-90px}
+.home-chapters .hub-tour-frame{height:100vh;height:100svh;min-height:520px;border-radius:0;box-shadow:none}
+.home-chapters .hub-tour-heading{top:calc(var(--mast) + 16px);transition:top .35s ease;max-width:min(560px,60%)}
+body.garden-immersed .home-chapters .hub-tour-heading{top:clamp(22px,3vw,40px)}
+.home-chapters .hub-tour-heading h2{margin:2px 0 6px;font:700 clamp(1.8rem,3.6vw,3.3rem)/1.15 var(--field-serif,"Noto Serif KR",serif);letter-spacing:-.05em;color:var(--tour-ink,#fff6e0)}
+.home-chapters .hub-tour-heading>p:not(.hub-tour-eyebrow){margin:0 0 12px;color:var(--tour-ink,#fff6e0);font-size:clamp(.9rem,1.15vw,1.05rem);line-height:1.6}
+.home-chapters .hub-tour-hub{pointer-events:auto;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--tour-accent,#f2c46d);color:#1b2a33!important;font-weight:700;text-decoration:none;text-shadow:none}
+.home-chapters .hub-tour-hub:hover{filter:brightness(1.08);text-decoration:underline}
+.home-chapters .hub-tour-hub:focus-visible,.home-chapters .hub-tour-scroll:focus-visible{outline:3px solid #ffe5a9;outline-offset:3px}
+.home-chapters .hub-tour-stations{position:absolute;z-index:3;right:clamp(12px,3vw,44px);bottom:clamp(56px,7vh,80px);width:min(560px,calc(100% - 24px));margin:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.home-chapters .hub-tour-stations a{background:#ffffffe8}
+.home-chapters .hub-tour-stations a span{display:none}
+.home-chapters .hub-tour.is-live .hub-tour-stations{display:none}
+.home-chapters .hub-tour-scroll{position:absolute;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:2px;color:var(--tour-ink,#fff6e0);font:700 .78rem/1.3 var(--sans,"Noto Sans KR",sans-serif);text-decoration:none;text-shadow:0 1px 6px #0a1230}
+.home-chapters .hub-tour-scroll::after{content:"";width:18px;height:18px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);animation:hero-bob 1.8s ease-in-out infinite}
+.home-chapters .hub-tour[data-theme=water] .hub-tour-scroll{color:#163a48;text-shadow:0 1px 6px #fff}
+@media(max-width:760px){.home-chapters .hub-tour{width:100%;margin:0}.home-chapters .hub-tour-frame{height:100svh;border-radius:0}.home-chapters .hub-tour-heading{max-width:calc(100% - 28px);left:14px}.home-chapters .hub-tour-hub{min-height:38px;font-size:.88rem}.home-chapters .hub-tour-scroll{display:none}.home-chapters .hub-tour-stations{left:10px;right:10px;width:auto;bottom:12px;grid-template-columns:repeat(2,1fr)}}
+html[data-season=christmas] .home-chapters .hub-tour-frame::after{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:3;pointer-events:none;background:radial-gradient(circle at 12px 12px,#ff4d5e 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 36px 16px,#ffd166 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 60px 12px,#3ddc97 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 84px 16px,#5ec8ff 4px,transparent 5px) 0 0/96px 26px;filter:drop-shadow(0 0 4px #ffd166);opacity:0;transition:opacity .4s}
+html[data-season=christmas] body.garden-immersed .home-chapters .hub-tour-frame::after{opacity:1}
+html[data-season=christmas] .home-chapters .hub-tour-caption{border-color:#ffd166;background:linear-gradient(140deg,#5a0f1cf0,#1a1d44eb)}
+html[data-season=christmas] .home-chapters .hub-tour-eyebrow::after{content:" · MERRY CHRISTMAS";color:#ff9aa6}
+@media(max-width:600px){html[data-season=christmas] .home-chapters .hub-tour-eyebrow::after{content:none}}
+/* home 3D chapters end */

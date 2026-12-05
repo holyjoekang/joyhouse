@@ -467,10 +467,11 @@ export function mountTour(section, decor = null) {
   document.addEventListener("visibilitychange", () => document.hidden ? halt() : kick());
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); destroy(); });
   function destroy() {
+    if (dead) return;
     dead = true; halt(); festive?.dispose(); sizeObserver.disconnect(); seen.disconnect();
     scene.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     scene.background?.dispose?.();
-    renderer.dispose(); canvas.remove(); pins.forEach(p => p.remove()); announce.remove();
+    renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); pins.forEach(p => p.remove()); announce.remove();
     section.classList.remove("is-live"); stage.classList.remove("is-live"); controls.hidden = true;
   }
 
