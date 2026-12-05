@@ -11,6 +11,9 @@ def build():
     page = ROOT / "senior-neighborhood.html"
     html = page.read_text(encoding="utf-8")
     data = json.loads((ROOT / "content/lifeon-research.json").read_text(encoding="utf-8"))
+    for story in data["stories"]:
+        if not (ROOT / story["art"]["src"]).is_file():
+            raise FileNotFoundError(story["art"]["src"])
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     pdf = "downloads/senioronline-50plus-strategy.pdf"
     if not (ROOT / pdf).is_file():
@@ -30,16 +33,21 @@ def build():
     <time></time>
     <h1 id="researchTitle"></h1>
     <p class="research-intro"></p>
-    <a href="{pdf}" download>전체 보고서 내려받기 (PDF · 7쪽)</a>
+    <a href="{pdf}" download>전체 보고서 내려받기 (PDF · 10쪽)</a>
   </div>
+  <section class="research-gallery" aria-labelledby="researchGalleryTitle">
+    <h2 id="researchGalleryTitle">영화와 명화로 읽는 세 번의 선택</h2>
+    <div class="research-stories"></div>
+  </section>
   <div class="research-facts">
+    <h2>시온에는 어떤 활동이 모여 있을까?</h2>
     <dl class="research-metrics" aria-label="시온 서비스 규모"></dl>
     <p class="research-caption"></p>
   </div>
   <div class="research-sections"></div>
 </section>
 <script type="application/json" id="lifeon-research-data">{payload}</script>
-<noscript><p><a href="{pdf}">50+ 이용자·사업 분석 보고서 (PDF · 7쪽)</a></p></noscript>
+<noscript><p><a href="{pdf}">50+ 이용자·사업 분석 보고서 (PDF · 10쪽)</a></p></noscript>
 {END}"""
     if START in html:
         first = html.index(START)
@@ -55,6 +63,8 @@ def build():
     if 'src="assets/site/lifeon-research.js' not in html:
         html = html.replace("</body>", '<script src="assets/site/lifeon-research.js"></script></body>', 1)
     html = html.replace('src="assets/site/lifeon.js?v=2"', 'src="assets/site/lifeon.js?v=3"')
+    for asset in ("lifeon-research.css", "lifeon-research.js"):
+        html = re.sub(rf'assets/site/{re.escape(asset)}(?:\?v=[^"]*)?"', f'assets/site/{asset}?v=2"', html)
     if html != page.read_text(encoding="utf-8"):
         page.write_text(html, encoding="utf-8")
 
