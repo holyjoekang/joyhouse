@@ -118,6 +118,30 @@ def season_hero(season):
 <a class="hero-scroll" href="#garden-frame">아래로 · 3D 정원</a></section>'''
 
 
+CHAPTERS = ["about", "journal", "travel", "work", "faith", "lab", "learn"]  # menu order
+
+def home_chapters(registry):
+    """One full-screen 3D chapter per menu. Station links work without JavaScript."""
+    import json
+    from pathlib import Path
+    tours = json.loads((Path(__file__).resolve().parents[1] / "content/hub-tours.json").read_text(encoding="utf-8"))["hubs"]
+    names = dict(registry["navigation"]) | {"learn.html": "배움과 실습"}
+    keys = [k for k in CHAPTERS if k in tours]
+    out = []
+    for n, key in enumerate(keys, 1):
+        t = tours[key]
+        hub = key + ".html"
+        nxt = f"#chapter-{keys[n]}" if n < len(keys) else "#identity-title"
+        items = "".join(f'<li data-color="{escape(s["color"], quote=True)}"><a href="{escape(s["href"], quote=True)}"><b>{escape(s["label"])}</b><span>{escape(s["say"])}</span></a></li>' for s in t["stations"])
+        out.append(f'''<section class="hub-tour home-chapter" id="chapter-{key}" data-hub="{key}" data-theme="{escape(t["theme"], quote=True)}" data-accent="{escape(t["accent"], quote=True)}" aria-labelledby="chapter-{key}-title">
+<div class="hub-tour-frame"><div class="hub-tour-stage"><div class="hub-tour-pins" aria-hidden="true"></div></div>
+<header class="hub-tour-heading"><p class="hub-tour-eyebrow">{n} / {len(keys)} · {escape(t["place"])}</p><h2 id="chapter-{key}-title">{escape(t["title"])}</h2><p>{escape(t["subtitle"])}</p><a class="hub-tour-hub" href="{hub}">{escape(names.get(hub, key))} 모든 공간 보기 →</a></header>
+<div class="hub-tour-caption"><p class="hub-tour-step"></p><h3></h3><p class="hub-tour-say"></p><a class="hub-tour-enter" href="{hub}">들어가기 →</a>
+<div class="hub-tour-controls" hidden><button type="button" data-tour="prev" aria-label="이전 장소">‹ 이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next" aria-label="다음 장소">다음 ›</button></div></div>
+<ol class="hub-tour-stations">{items}</ol><a class="hub-tour-scroll" href="{nxt}">아래로 · 다음 장</a></div></section>''')
+    return '<div class="home-chapters">' + "".join(out) + "</div>"
+
+
 def hub_head():
     """Season boot and styles for a menu's first page with Tori's tour."""
     return '<link rel="stylesheet" href="assets/site/hub-season.css">' + season_boot(season_data())
