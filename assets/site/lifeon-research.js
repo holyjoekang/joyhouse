@@ -13,6 +13,13 @@
   panel.querySelector(".research-intro").textContent = data.summary;
   panel.querySelector("time").textContent = data.date.replaceAll("-", ".");
   panel.querySelector("time").dateTime = data.date;
+  for (const button of panel.querySelectorAll("[data-research-jump]")) {
+    button.addEventListener("click", () => {
+      const section = document.getElementById(button.dataset.researchJump);
+      section.focus({preventScroll: true});
+      section.scrollIntoView({block: "start"});
+    });
+  }
 
   function link(label, url, className) {
     const anchor = element("a", label, className);
