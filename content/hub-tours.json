@@ -207,6 +207,62 @@
       "theme": "autumn",
       "place": "단풍 서재",
       "subtitle": "단풍잎이 내리는 서재 정원에서 책과 글, 그림을 펼쳐요."
+    },
+    "travel": {
+      "title": "토리와 함께 여행길 걷기",
+      "theme": "dusk",
+      "place": "달맞이 문 나루",
+      "ground": "#cdd6dc",
+      "accent": "#e3a15c",
+      "subtitle": "해 질 녘 나루에서 토리가 1996년부터 이어진 여행과 베이징·중국 13년으로 안내해요.",
+      "stations": [
+        {
+          "href": "china.html",
+          "label": "중국관",
+          "color": "#b5483a",
+          "say": "베이징 7년, 중국 총경리 6년. 일곱 해의 생활과 해외사업에서 얻은 경험이 모여 있어요."
+        },
+        {
+          "href": "china-bukjunghoe.html",
+          "label": "북정회 포토 에세이",
+          "color": "#6f8fb3",
+          "say": "베이징에서 함께한 사람들과 걸은 길을 사진과 글로 남긴 에세이예요."
+        },
+        {
+          "href": "travel.html#main",
+          "label": "다녀간 도시들",
+          "color": "#c9a24a",
+          "say": "1996년부터 다녀간 도시를 지도 위에 점으로 찍었어요. 도시마다 그때의 이야기가 있어요."
+        }
+      ]
+    },
+    "faith": {
+      "title": "토리와 함께 새벽 뜰 거닐기",
+      "theme": "dawn",
+      "place": "새벽 기도 뜰",
+      "ground": "#d8e2cf",
+      "accent": "#7a8f5a",
+      "subtitle": "새벽빛이 드는 뜰에서 토리가 말씀 노트와 가족의 이야기로 안내해요.",
+      "stations": [
+        {
+          "href": "family.html",
+          "label": "가족의 방",
+          "color": "#c98b5f",
+          "say": "고향과 가족, 다음 세대에 남기는 이야기가 있는 방이에요."
+        },
+        {
+          "href": "legacy.html",
+          "label": "자녀에게 쓰는 편지",
+          "color": "#8a6fa8",
+          "say": "시간을 건너 아들과 딸에게 전하고 싶은 마음을 편지로 썼어요."
+        },
+        {
+          "href": "faith-series.html",
+          "label": "말씀 시리즈",
+          "color": "#5f8a7a",
+          "say": "말씀과 일터, 매일의 삶을 잇는 묵상 노트를 시리즈로 모았어요."
+        }
+      ]
     }
   }
 }

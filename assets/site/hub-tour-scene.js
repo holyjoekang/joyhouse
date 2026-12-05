@@ -41,6 +41,22 @@ const THEMES = {
     light:{sky:"#ffffff", ground:"#6aa0b0", hemi:1.7, sun:"#fff1d6", sunI:1.4}, glowWindows:false,
     center:"book", motes:{kind:"drift", color:"#ffffff", count:24, size:16}
   },
+  dusk: { // 달맞이 문 나루: travel at dusk
+    sky: [[0,"#141c3c"],[.38,"#2f3f78"],[.6,"#7a5a8f"],[.74,"#e08a6a"],[.87,"#5f6f99"],[1,"#20304f"]],
+    moon: {x:.2, y:.22, color:"#ffe7c0", halo:"rgba(255,214,170,.4)"}, stars: 90,
+    hills: [["#7c6a92",.74],["#5a6588",.8],["#3c4d6c",.88]],
+    ground:"#6b8a7a", edge:"#3e4f52", path:"#d8c4a0", trees:["#3d6656","#4a7461","#2f5547"], treeShape:"pine",
+    light:{sky:"#b9c4ff", ground:"#3a4050", hemi:1.3, sun:"#ffc89a", sunI:1}, glowWindows:true,
+    center:"moongate", motes:{kind:"float", color:"#ffd9a0", count:28, size:9}
+  },
+  dawn: { // 새벽 기도 뜰: faith and family at dawn
+    sky: [[0,"#3b4a7a"],[.35,"#8a8fc0"],[.58,"#f0c6c0"],[.74,"#fde2b8"],[.88,"#c9d6c8"],[1,"#7d9a94"]],
+    sun: {x:.7, y:.6, color:"#fff0c8"}, stars: 12,
+    hills: [["#a9a8c8",.74],["#8fa2b0",.8],["#6f8a88",.88]],
+    ground:"#8fae86", edge:"#5b6e55", path:"#efe3c6", trees:["#7fa36d","#9cb87a","#6e9363"], treeShape:"round",
+    light:{sky:"#fff4e0", ground:"#6a7a60", hemi:1.6, sun:"#fff0d0", sunI:1.3}, glowWindows:false,
+    center:"book", motes:{kind:"drift", color:"#ffffff", count:22, size:14}
+  },
   autumn: { // 단풍 서재: autumn library garden
     sky: [[0,"#33223d"],[.35,"#7d4352"],[.6,"#d47f57"],[.75,"#f0b77e"],[.88,"#c98b6a"],[1,"#4f3432"]],
     moon: {x:.78, y:.24, color:"#ffe0b0", halo:"rgba(255,200,150,.35)"}, stars: 50,
@@ -115,9 +131,9 @@ function batch(faces) {
   return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide}));
 }
 
-function makeToriFigure() {
+function makeToriFigure(extra = []) {
   const root = new THREE.Group(), parts = {}, zones = new Map();
-  for (const f of makeTori()) { if (!zones.has(f.zone)) zones.set(f.zone, []); zones.get(f.zone).push(f); }
+  for (const f of [...makeTori(), ...extra]) { if (!zones.has(f.zone)) zones.set(f.zone, []); zones.get(f.zone).push(f); }
   root.scale.setScalar(DOG);
   for (const name of ["", ...Object.keys(joints)]) {
     const pivot = joints[name] || [0, 0, 0];
@@ -250,7 +266,7 @@ function particles(theme, sources) {
   return {points, update};
 }
 
-export function mountTour(section) {
+export function mountTour(section, decor = null) {
   const stage = section.querySelector(".hub-tour-stage");
   const pinLayer = section.querySelector(".hub-tour-pins");
   const caption = section.querySelector(".hub-tour-caption");
@@ -310,10 +326,11 @@ export function mountTour(section) {
   const glow = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.24, 48), basic(accent, {transparent: true, opacity: .9, depthWrite: false}));
   glow.rotation.x = -Math.PI / 2; glow.position.y = theme.water ? .16 : .03;
   scene.add(glow);
-  const {root: dog, parts} = makeToriFigure();
+  const {root: dog, parts} = makeToriFigure(decor?.hat ? decor.hat() : []);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(.38, 18), basic("#000", {transparent: true, opacity: .18}));
   shadow.rotation.x = -Math.PI / 2;
   scene.add(dog, shadow);
+  const festive = decor?.tour ? decor.tour(scene, {stations: stations.map(s => ({x: Math.cos(s.angle) * STATION_R, z: Math.sin(s.angle) * STATION_R, lift: theme.water ? .12 : 0})), ground: theme.water ? .12 : 0, island: ISLAND, pathR: PATH_R, batch}) : null;
   const ground = theme.water ? .12 : 0;
 
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 80);
@@ -393,6 +410,7 @@ export function mountTour(section) {
     parts.tail.rotation.z = Math.sin(clock * (moving || hop ? 16 : 8)) * .6;
     glow.scale.setScalar(1 + .06 * Math.sin(t * 2.4));
     motes.update(t);
+    festive?.update(clock, dt, reduced.matches);
     if (anim.blades) anim.blades.rotation.z = -t * .9;
     if (anim.spin) anim.spin.rotation.y = t * .15;
     if (anim.float) anim.float.position.y = Math.sin(t * 1.2) * .06;
@@ -449,7 +467,7 @@ export function mountTour(section) {
   document.addEventListener("visibilitychange", () => document.hidden ? halt() : kick());
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); destroy(); });
   function destroy() {
-    dead = true; halt(); sizeObserver.disconnect(); seen.disconnect();
+    dead = true; halt(); festive?.dispose(); sizeObserver.disconnect(); seen.disconnect();
     scene.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     scene.background?.dispose?.();
     renderer.dispose(); canvas.remove(); pins.forEach(p => p.remove()); announce.remove();

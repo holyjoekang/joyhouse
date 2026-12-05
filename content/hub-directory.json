@@ -1,0 +1,349 @@
+{
+  "note": "scripts/hub_pages_season.py가 site-registry.json과 living-lab.json에서 생성합니다. 직접 고치지 마세요.",
+  "hubs": {
+    "about": {
+      "eyebrow": "ABOUT",
+      "title": "소개의 모든 공간",
+      "color": "#086c63",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "vision.html",
+              "title": "다음 30년 비전",
+              "summary": "비전 나눔 삶 철학"
+            },
+            {
+              "href": "gallery.html#career",
+              "title": "커리어 일곱 장면",
+              "summary": "Joyhouse 그랜드 홀. 빈센트 반 고흐의 퍼블릭 도메인 원작 9점과 삼성SDS에서 보낸 30년의 커리어."
+            },
+            {
+              "href": "contact.html",
+              "title": "연락·협업",
+              "summary": "사업 상담, 멘토링, AI 워크숍·강연 제안을 이메일로 받습니다"
+            },
+            {
+              "href": "guide.html",
+              "title": "처음 오신 분께",
+              "summary": "서비스 시안 운영 안내"
+            },
+            {
+              "href": "sitemap.html",
+              "title": "사이트맵",
+              "summary": "전체 방 지도"
+            },
+            {
+              "href": "about.html#english",
+              "title": "English introduction",
+              "summary": "배움·채움·나눔. 경험에서 질문을 찾고 AI와 함께 답을 만드는 토리아빠의 개인 실험장."
+            }
+          ]
+        },
+        {
+          "title": "더 둘러보기",
+          "items": [
+            {
+              "href": "3d.html",
+              "title": "3D Joyhouse",
+              "summary": "공간 체험 정원 집 둘러보기"
+            },
+            {
+              "href": "credits.html",
+              "title": "사진·그림 출처",
+              "summary": "사진 라이선스 출처"
+            }
+          ]
+        }
+      ]
+    },
+    "journal": {
+      "eyebrow": "LIBRARY & WRITING",
+      "title": "서재와 글의 모든 공간",
+      "color": "#a17549",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "library.html",
+              "title": "나의 서재",
+              "summary": "읽고 생각하며 쌓아 온 배움의 기록."
+            },
+            {
+              "href": "blog.html",
+              "title": "블로그",
+              "summary": "오십 이후의 일, 배움과 생각을 씁니다."
+            },
+            {
+              "href": "gallery.html",
+              "title": "그랜드 홀 갤러리",
+              "summary": "좋아하는 그림과 커리어의 일곱 장면."
+            },
+            {
+              "href": "global-sales-book.html",
+              "title": "책 준비 · AI 플러스 해외영업",
+              "summary": "30년 해외영업 경험을 정리하는 책의 장별 요약."
+            },
+            {
+              "href": "https://holyjoekang.github.io/mybookshelf/app/",
+              "title": "3D 서고 앱",
+              "summary": "집 책장에 꽂힌 책과 블로그에 쓴 독후감을 한데 모았습니다. 2D 책장을 펼치거나 3D 서고를 걸으며 책을 골라 보세요."
+            }
+          ]
+        }
+      ]
+    },
+    "travel": {
+      "eyebrow": "TRAVEL & CHINA",
+      "title": "여행·중국의 모든 공간",
+      "color": "#b5483a",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "china.html",
+              "title": "중국관",
+              "summary": "일곱 해의 생활과 해외사업에서 얻은 경험."
+            },
+            {
+              "href": "china-bukjunghoe.html",
+              "title": "북정회 포토 에세이",
+              "summary": "중국 주재 시절을 함께한 전우들의 모임 북정회(北情會), 2026년 가을밤의 포토 에세이."
+            },
+            {
+              "href": "https://holyjoekang.github.io/my-travel-map/",
+              "title": "나의 여행 지도 앱",
+              "summary": "1996년부터 쌓아 온 출장·주재·여행 기록을 지도와 연표로 돌아봅니다."
+            }
+          ]
+        }
+      ]
+    },
+    "work": {
+      "eyebrow": "WORKSHOP",
+      "title": "작업실의 모든 공간",
+      "color": "#446e68",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "studio.html",
+              "title": "만든 앱과 경력",
+              "summary": "직접 만든 앱 멘토링 컨설팅 커리어"
+            },
+            {
+              "href": "projects.html",
+              "title": "대표 사업",
+              "summary": "Keep50+ Keep121 이음브릿지"
+            },
+            {
+              "href": "ideas.html",
+              "title": "사업 아이디어",
+              "summary": "사업모델 창업 아이디어 캔버스"
+            },
+            {
+              "href": "validation.html",
+              "title": "아이디어 검증 대장",
+              "summary": "가설 검증 계획 증거"
+            },
+            {
+              "href": "mentoring.html",
+              "title": "스타트업 멘토링",
+              "summary": "진단 실행 방법론"
+            },
+            {
+              "href": "casebook.html",
+              "title": "실행 예시와 템플릿",
+              "summary": "실무 사례 업무 템플릿"
+            },
+            {
+              "href": "keep50plus.html",
+              "title": "Keep50+",
+              "summary": "일·배움·관계·건강·사회공헌을 연결하는 50플러스 생활 서비스 구상."
+            },
+            {
+              "href": "senior-neighborhood.html",
+              "title": "라이프온 50+",
+              "summary": "취향과 위치를 바탕으로 동네의 활동과 일정을 탐색하는 시안."
+            },
+            {
+              "href": "retirement-bridge.htm",
+              "title": "다음의 시간",
+              "summary": "입력한 가정으로 정년과 연금 사이의 소득 공백을 살펴보는 계산 도구."
+            },
+            {
+              "href": "https://keep121.co.kr/",
+              "title": "Keep121",
+              "summary": "단체 이동과 생활 안전을 위한 서비스의 문제와 해결 방향을 소개합니다."
+            },
+            {
+              "href": "https://keepmentor.vercel.app/",
+              "title": "KeepMentor",
+              "summary": "현장의 멘토링 경험을 진단과 실행 과제로 연결하는 외부 서비스."
+            }
+          ]
+        },
+        {
+          "title": "더 둘러보기",
+          "items": [
+            {
+              "href": "committee.html",
+              "title": "사업운영위원회",
+              "summary": "창업지원금 사업운영위원회 참석 기록 (암호 필요)"
+            },
+            {
+              "href": "consulting-hella.html",
+              "title": "헬라코리아",
+              "summary": "중소기업 신사업 개발 컨설팅 운영실 (암호 필요)"
+            },
+            {
+              "href": "consulting-museo.html",
+              "title": "카페뮤제오",
+              "summary": "카페뮤제오 AX 과제 도출 멀티에이전트 워크숍 (암호 필요)"
+            },
+            {
+              "href": "ieum.html",
+              "title": "이음브릿지",
+              "summary": "이음브릿지 · 다음성장: B2B 기술기업의 고객 확보와 사업화를 지원하는 전문가 협업 사업의 공동 창업 검토안."
+            },
+            {
+              "href": "simda.html",
+              "title": "심다 파트너스",
+              "summary": "심다 파트너스: 동문들의 경험과 네트워크를 청년 창업가에게 연결하는 투자·멘토링 파트너십 사업 제안."
+            }
+          ]
+        }
+      ]
+    },
+    "faith": {
+      "eyebrow": "FAITH & FAMILY",
+      "title": "신앙·가족의 모든 공간",
+      "color": "#7a8f5a",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "family.html",
+              "title": "가족의 방",
+              "summary": "고향과 가족, 다음 세대에 남기는 이야기."
+            },
+            {
+              "href": "legacy.html",
+              "title": "자녀에게 쓰는 편지",
+              "summary": "시간을 건너 전하고 싶은 마음."
+            }
+          ]
+        },
+        {
+          "title": "더 둘러보기",
+          "items": [
+            {
+              "href": "faith-series.html",
+              "title": "말씀 연재 전체",
+              "summary": "Joyhouse 신앙 방 — 쉽게 읽는 성경 · 성경 이야기 연재 전체 목록."
+            }
+          ]
+        }
+      ]
+    },
+    "lab": {
+      "eyebrow": "AI LAB",
+      "title": "AI 실험실의 모든 공간",
+      "color": "#bc6044",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "learn.html",
+              "title": "배움과 실습",
+              "summary": "AI 교육 요청문 프롬프트 30분 실습 강의"
+            },
+            {
+              "href": "experiment.html?id=weekly-ranking",
+              "title": "주간 순위 실험",
+              "summary": "11월 30일 시연판의 상품 100개를 직전 주와 비교했습니다. 상승 48개, 하락 43개, 유지 9개였습니다."
+            },
+            {
+              "href": "experiment.html?id=living-lab",
+              "title": "홈페이지 제작 실험",
+              "summary": "Joyhouse의 정체성, 메뉴, 프로젝트와 교육의 연결을 다시 설계합니다."
+            },
+            {
+              "href": "oiso.html",
+              "title": "OISO 주간 순위",
+              "summary": "10개 쇼핑몰의 상품을 모아 주간 순위와 최근 4주를 비교하는 큐레이션 시안."
+            },
+            {
+              "href": "making.html",
+              "title": "이 집을 지은 방법",
+              "summary": "Claude Code 초기 제작 과정"
+            },
+            {
+              "href": "updates.html",
+              "title": "업데이트 기록",
+              "summary": "업데이트 릴리스 개선 이력"
+            }
+          ]
+        },
+        {
+          "title": "실험 노트",
+          "items": [
+            {
+              "href": "experiment.html?id=evidence-guide",
+              "title": "출처를 제시하는 Joyhouse 안내자",
+              "summary": "공개된 글과 프로젝트에서 답을 찾고 근거를 함께 보여주는 안내자를 시험합니다."
+            },
+            {
+              "href": "experiment.html?id=voice-notes",
+              "title": "음성 메모를 실행 가능한 기록으로",
+              "summary": "여행과 업무 메모를 날짜·주제·할 일로 정리하는 과정을 비교합니다."
+            },
+            {
+              "href": "experiment.html?id=mentoring-actions",
+              "title": "멘토링 기록에서 다음 실행으로",
+              "summary": "익명 예제로 AI 초안과 사람의 판단을 구분해 실행 과제를 만듭니다."
+            },
+            {
+              "href": "experiment.html?id=spatial-ui",
+              "title": "같은 콘텐츠, 2D와 3D의 길찾기",
+              "summary": "수채화 지도와 3D 집을 비교해 공간의 즐거움과 탐색 편의를 함께 살핍니다."
+            }
+          ]
+        }
+      ]
+    },
+    "learn": {
+      "eyebrow": "LEARNING",
+      "title": "배움과 실습의 모든 공간",
+      "color": "#2f7d8c",
+      "groups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "href": "lesson.html?id=my-first-lab",
+              "title": "내 사이트 개선하기",
+              "summary": "같은 요구사항으로 ChatGPT·Claude의 대안을 받아 보고, 사람이 기준을 세워 선택합니다."
+            },
+            {
+              "href": "lesson.html?id=evidence-first",
+              "title": "근거 있는 AI 요약",
+              "summary": "원문에 있는 사실, 제안, 모르는 내용을 분리해 신뢰할 수 있는 업무 요약을 만듭니다."
+            },
+            {
+              "href": "lesson.html?id=weekly-data",
+              "title": "주간 데이터 비교",
+              "summary": "4주간의 기록에서 순위 변화와 신규 진입을 구분하는 규칙을 설계합니다."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
