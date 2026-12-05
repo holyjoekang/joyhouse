@@ -5,7 +5,7 @@ import json
 import re
 import site_chrome
 from build_lifeon_research import build as build_lifeon_research
-from courtyard_home import garden_hero, home_footer, home_header, identity_strip, menu_groups, season_boot, season_hero
+from courtyard_home import hub_head, garden_hero, home_footer, home_header, identity_strip, menu_groups, season_boot, season_hero
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
 PAGES = {
@@ -48,11 +48,11 @@ def hub_tour(page):
  if page not in tours: return ""
  t=tours[page]
  items="".join(f'<li data-color="{escape(s["color"],quote=True)}"><a href="{escape(s["href"],quote=True)}"><b>{escape(s["label"])}</b><span>{escape(s["say"])}</span></a></li>' for s in t["stations"])
- return f'''<section class="hub-tour" data-theme="{escape(t["theme"],quote=True)}" aria-labelledby="hub-tour-title" data-ground="{escape(t["ground"],quote=True)}" data-accent="{escape(t["accent"],quote=True)}">
+ return f'''<section class="hub-tour" data-hub="{escape(page,quote=True)}" data-theme="{escape(t["theme"],quote=True)}" aria-labelledby="hub-tour-title" data-ground="{escape(t["ground"],quote=True)}" data-accent="{escape(t["accent"],quote=True)}">
 <div class="hub-tour-frame"><div class="hub-tour-stage" id="hub-tour-stage"><div class="hub-tour-pins" aria-hidden="true"></div></div>
 <header class="hub-tour-heading"><p class="hub-tour-eyebrow">TORI'S TOUR · {escape(t["place"])}</p><h2 id="hub-tour-title">{escape(t["title"])}</h2><p>{escape(t["subtitle"])}</p></header>
 <div class="hub-tour-caption" id="hub-tour-caption"><p class="hub-tour-step"></p><h3></h3><p class="hub-tour-say"></p><a class="hub-tour-enter" href="#">들어가기 →</a>
-<div class="hub-tour-controls" hidden><button type="button" data-tour="prev" aria-label="이전 장소">‹ 이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next" aria-label="다음 장소">다음 ›</button></div></div></div>
+<div class="hub-tour-controls" hidden><button type="button" data-tour="prev" aria-label="이전 장소">‹ 이전</button><button type="button" data-tour="pause" aria-pressed="false">움직임 멈춤</button><button type="button" data-tour="next" aria-label="다음 장소">다음 ›</button></div></div><a class="hub-tour-scroll" href="#hub-directory">아래로 · 모든 공간</a></div>
 <ol class="hub-tour-stations">{items}</ol></section>'''
 
 def generate_pages(data,registry):
@@ -77,7 +77,7 @@ def generate_pages(data,registry):
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{BASE}{filename}">
 <meta property="og:image" content="{BASE}{'assets/site/courtyard.webp' if home else 'assets/photos/garden-pond.webp'}"><meta name="twitter:card" content="summary_large_image">{robot}{ld}
 <link rel="stylesheet" href="assets/site/{css}.css"><link rel="stylesheet" href="assets/site/living-lab.css">
-<link rel="stylesheet" href="assets/site/fieldnotes.css">{cover_style}
+<link rel="stylesheet" href="assets/site/fieldnotes.css">{cover_style}{hub_head() if page in HUB_TOUR_PAGES else ""}
 <script type="module" src="assets/site/{entry}.js"></script>{'<script type="module" src="assets/site/season.js"></script>' if home else ""}{'<script type="module" src="assets/site/hub-tour.js"></script>' if page in HUB_TOUR_PAGES else ""}<script type="module" src="assets/site/living-lab.js"></script>
 </head><body class="living-lab" data-lab-page="{page}">
 {home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) if home else ""}{hub_tour(page)}<div id="lab-app">

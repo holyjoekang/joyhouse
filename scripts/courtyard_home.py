@@ -118,6 +118,11 @@ def season_hero(season):
 <a class="hero-scroll" href="#garden-frame">아래로 · 3D 정원</a></section>'''
 
 
+def hub_head():
+    """Season boot and styles for a menu's first page with Tori's tour."""
+    return '<link rel="stylesheet" href="assets/site/hub-season.css">' + season_boot(season_data())
+
+
 def home_footer():
     import site_chrome  # the same footer as every other page
     return site_chrome.footer_html()

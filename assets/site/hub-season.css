@@ -1,0 +1,34 @@
+/* Menu first pages: Tori's 3D tour fills the first screen; scrolling down lists every related page.
+   December adds Christmas touches. Source: scripts/assets/hub-season.css (copied by scripts/hub_pages_season.py). */
+.hub-tour{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw)}
+.hub-tour-frame{height:calc(100svh - var(--hub-mast,76px));min-height:480px;border-radius:0;box-shadow:none}
+.hub-tour-stations{width:min(1280px,calc(100% - 32px));margin:12px auto 0}
+.hub-tour-scroll{position:absolute;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:2px;color:var(--tour-ink,#fff6e0);font:700 .78rem/1.3 var(--sans,"Noto Sans KR",sans-serif);text-decoration:none;text-shadow:0 1px 6px #0a1230}
+.hub-tour-scroll::after{content:"";width:18px;height:18px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);animation:hub-bob 1.8s ease-in-out infinite}
+@keyframes hub-bob{50%{translate:0 6px}}
+@media(max-width:760px){.hub-tour{width:100vw;margin-left:calc(50% - 50vw)}.hub-tour-frame{height:calc(100svh - var(--hub-mast,64px));min-height:520px;border-radius:0}.hub-tour-scroll{display:none}}
+/* Everything in this menu, as linked cards */
+.hub-directory{width:min(1280px,calc(100vw - 32px));margin:clamp(28px,4vw,52px) auto clamp(20px,3vw,40px);font-family:var(--sans,"Noto Sans KR",sans-serif);color:#183033;scroll-margin-top:90px}
+.hub-directory-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:16px;border-bottom:1px solid #d7ddd6;padding-bottom:12px}
+.hub-directory-head p{margin:0;color:#086c63;font-weight:700;letter-spacing:.06em;font-size:.82rem}
+.hub-directory-head h2{margin:2px 0 0;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.25 var(--field-serif,"Noto Serif KR",serif);letter-spacing:-.04em}
+.hub-directory-head span{color:#566765;font-size:.92rem}
+.hub-directory-group{margin:22px 0 0}
+.hub-directory-group h3{margin:0 0 10px;font-size:1rem;color:#3d5351}
+.hub-directory-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.hub-directory-grid a{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px 18px;border:1px solid #d7ddd6;border-radius:14px;background:#fff;color:#183033;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.hub-directory-grid a::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--dot,#086c63)}
+.hub-directory-grid b{font-size:1.02rem;line-height:1.35}
+.hub-directory-grid small{color:#566765;font-size:.86rem;line-height:1.55}
+.hub-directory-grid em{margin-top:auto;font-style:normal;font-weight:700;font-size:.84rem;color:#086c63}
+.hub-directory-grid a:hover{transform:translateY(-2px);box-shadow:0 10px 24px #10223d1f;border-color:#086c63}
+.hub-directory-grid a:focus-visible{outline:3px solid #b46122;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hub-directory-grid a{transition:none}.hub-tour-scroll::after{animation:none}}
+/* December */
+html[data-season=christmas] .hub-tour-frame::after{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:3;pointer-events:none;background:radial-gradient(circle at 12px 12px,#ff4d5e 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 36px 16px,#ffd166 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 60px 12px,#3ddc97 4px,transparent 5px) 0 0/96px 26px,radial-gradient(circle at 84px 16px,#5ec8ff 4px,transparent 5px) 0 0/96px 26px;filter:drop-shadow(0 0 4px #ffd166)}
+html[data-season=christmas] .hub-tour-eyebrow::after{content:" · MERRY CHRISTMAS";color:#ff9aa6}
+html[data-season=christmas] .hub-tour-caption{border-color:#ffd166;background:linear-gradient(140deg,#5a0f1cf0,#1a1d44eb)}
+html[data-season=christmas] .hub-tour-enter{background:#ffd166!important;color:#2a1c12!important}
+html[data-season=christmas] .hub-directory-grid a::before{background:linear-gradient(90deg,#c8102e 0 50%,#2f7d4f 50%)}
+html[data-season=christmas] .hub-directory-head p::before{content:"🎄 "}
+@media(max-width:600px){html[data-season=christmas] .hub-tour-eyebrow::after{content:none}}
