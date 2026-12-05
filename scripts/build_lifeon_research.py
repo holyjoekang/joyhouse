@@ -1,0 +1,62 @@
+"""Add the research view to the existing LifeOn shell and refresh its inline data."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+START = "<!-- lifeon:research -->"
+END = "<!-- /lifeon:research -->"
+
+def build():
+    page = ROOT / "senior-neighborhood.html"
+    html = page.read_text(encoding="utf-8")
+    data = json.loads((ROOT / "content/lifeon-research.json").read_text(encoding="utf-8"))
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    pdf = "downloads/senioronline-50plus-strategy.pdf"
+    if not (ROOT / pdf).is_file():
+        raise FileNotFoundError(pdf)
+
+    if 'data-view="research"' not in html:
+        html, count = re.subn(
+            r'(<nav class="life-tabs"[^>]*>.*?)(</nav>)',
+            r'\1<button type="button" data-view="research" aria-controls="researchView" aria-pressed="false">50+ 이용자·사업 분석</button>\2',
+            html, count=1, flags=re.S)
+        if not count:
+            raise ValueError("LifeOn navigation missing")
+
+    block = f"""{START}
+<section id="researchView" hidden aria-labelledby="researchTitle">
+  <div class="research-head">
+    <time></time>
+    <h1 id="researchTitle"></h1>
+    <p class="research-intro"></p>
+    <a href="{pdf}" download>전체 보고서 내려받기 (PDF · 7쪽)</a>
+  </div>
+  <div class="research-facts">
+    <dl class="research-metrics" aria-label="시온 서비스 규모"></dl>
+    <p class="research-caption"></p>
+  </div>
+  <div class="research-sections"></div>
+</section>
+<script type="application/json" id="lifeon-research-data">{payload}</script>
+<noscript><p><a href="{pdf}">50+ 이용자·사업 분석 보고서 (PDF · 7쪽)</a></p></noscript>
+{END}"""
+    if START in html:
+        first = html.index(START)
+        last = html.index(END, first) + len(END)
+        html = html[:first] + block + html[last:]
+    else:
+        anchor = '<div id="lifeApp">'
+        if anchor not in html:
+            raise ValueError("LifeOn app container missing")
+        html = html.replace(anchor, block + "\n" + anchor, 1)
+    if 'href="assets/site/lifeon-research.css' not in html:
+        html = html.replace("</head>", '<link rel="stylesheet" href="assets/site/lifeon-research.css"></head>', 1)
+    if 'src="assets/site/lifeon-research.js' not in html:
+        html = html.replace("</body>", '<script src="assets/site/lifeon-research.js"></script></body>', 1)
+    html = html.replace('src="assets/site/lifeon.js?v=2"', 'src="assets/site/lifeon.js?v=3"')
+    if html != page.read_text(encoding="utf-8"):
+        page.write_text(html, encoding="utf-8")
+
+if __name__ == "__main__":
+    build()
