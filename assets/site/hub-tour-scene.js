@@ -3,6 +3,7 @@
 // a painted sky backdrop, flat-coloured low-poly forms and a few moving lights.
 import * as THREE from "../three-r180/three.module.min.js";
 import {makeTori} from "./garden-model.js";
+import {wireHover} from "./scene-hover.js";
 
 const joints = {frontL:[-.14,.24,.16],frontR:[.14,.24,.16],backL:[-.14,.24,-.17],backR:[.14,.24,-.17],tail:[0,.36,-.257]};
 const ISLAND = 5.4, STATION_R = 3.75, PATH_R = 2.45, DOG = 2.1, WALK = 1.7, DWELL = 5.2;
@@ -307,12 +308,12 @@ export function mountTour(section, decor = null) {
   const {group: centre, anim} = landmark(theme, accent);
   scene.add(centre);
 
-  const tops = [], chimneys = [];
+  const tops = [], chimneys = [], pavs = [];
   stations.forEach((s, i) => {
     const p = pavilion(s.color, theme);
     const x = Math.cos(s.angle) * STATION_R, z = Math.sin(s.angle) * STATION_R;
     p.position.set(x, 0, z); p.rotation.y = Math.atan2(x, z) + Math.PI;
-    scene.add(p);
+    scene.add(p); pavs.push(p);
     tops.push(new THREE.Vector3(x, 2.35, z));
     p.updateMatrixWorld(true);
     if (p.userData.chimney) chimneys.push(p.localToWorld(p.userData.chimney.clone()));
@@ -339,10 +340,30 @@ export function mountTour(section, decor = null) {
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
   stage.prepend(canvas);
+  // Hover a pavilion or the centre landmark for a card beside it; click to open it.
+  const heading = section.querySelector(".hub-tour-heading");
+  const hubHref = section.querySelector(".hub-tour-hub")?.getAttribute("href") || (section.dataset.hub ? "#hub-directory" : "#");
+  const stationInfo = s => ({key: "s" + s.i, eyebrow: "토리의 안내 " + (s.i + 1) + " / " + stations.length, title: s.label, text: s.say, href: s.href});
+  const centreInfo = () => ({key: "centre", eyebrow: heading?.querySelector(".hub-tour-eyebrow")?.textContent || "", title: heading?.querySelector("h2")?.textContent || "",
+    text: heading?.querySelector("p:not(.hub-tour-eyebrow)")?.textContent || "", href: hubHref,
+    links: stations.slice(0, 3).map(s => ({href: s.href, label: s.label}))});
+  const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
+  function pickAt(cx, cy) {
+    const r = canvas.getBoundingClientRect();
+    pointer.set(2 * (cx - r.left) / r.width - 1, 1 - 2 * (cy - r.top) / r.height);
+    ray.setFromCamera(pointer, camera);
+    const hit = ray.intersectObjects([...pavs, centre], true)[0];
+    let o = hit?.object;
+    while (o && !pavs.includes(o) && o !== centre) o = o.parent;
+    if (!o) return null;
+    return o === centre ? centreInfo() : stationInfo(stations[pavs.indexOf(o)]);
+  }
+  const hover = wireHover(canvas, stage, pickAt, {onTap: info => { if (info.key[0] === "s") go(+info.key.slice(1), true); }});
   const pins = stations.map(s => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "hub-tour-pin"; b.tabIndex = -1; b.textContent = s.label;
-    b.addEventListener("click", () => go(s.i, true));
+    const b = document.createElement("a");
+    b.className = "hub-tour-pin"; b.tabIndex = -1; b.href = s.href; b.textContent = s.label;
+    b.addEventListener("mouseenter", () => hover.card.show(stationInfo(s), b.offsetLeft + b.offsetWidth / 2 + 8, b.offsetTop - b.offsetHeight / 2));
+    b.addEventListener("mouseleave", () => hover.card.hide(true));
     pinLayer.append(b);
     return b;
   });
@@ -468,7 +489,7 @@ export function mountTour(section, decor = null) {
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); destroy(); });
   function destroy() {
     if (dead) return;
-    dead = true; halt(); festive?.dispose(); sizeObserver.disconnect(); seen.disconnect();
+    dead = true; halt(); festive?.dispose(); hover.dispose(); sizeObserver.disconnect(); seen.disconnect();
     scene.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     scene.background?.dispose?.();
     renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); pins.forEach(p => p.remove()); announce.remove();

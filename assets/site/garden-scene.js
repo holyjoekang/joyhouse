@@ -2,6 +2,7 @@ import * as THREE from "../three-r180/three.module.min.js";
 import {makeGarden,makeTori,view,houses,stops,spawn,dogScale} from "./garden-model.js";
 
 import {nightGarden} from "./garden-night.js";
+import {wireHover} from "./scene-hover.js";
 
 function batch(faces) {
   const positions = [], colors = [], zones = [];
@@ -267,11 +268,26 @@ export function mountGarden(stage, onLost, onNearby, decor=null) {
     night.resize(stage.clientWidth,stage.clientHeight);
     previous=0;animate();
   }
-  for (const pin of pins) pin.addEventListener("click",event=>{
-    if (event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
-    event.preventDefault();
-    choose(pin.dataset.room);
-  },events);
+  // Rooms: hover for a card beside the building, click to open (scene-hover.js).
+  function roomInfo(room) {
+    const detail=document.getElementById("room-"+room.id);
+    const links=detail?[...detail.querySelectorAll(".room-content nav > a")].slice(1,4).map(a=>({href:a.getAttribute("href"),label:a.textContent.replace(" ↗","")})):[];
+    return {key:room.id,eyebrow:"토리의 정원",title:detail?.querySelector("summary")?.textContent||room.name,text:detail?.querySelector(".room-content p")?.textContent||"",href:room.href,links};
+  }
+  function roomAt(cx,cy) {
+    const rect=canvas.getBoundingClientRect();
+    pointer.set(2*(cx-rect.left)/rect.width-1,1-2*(cy-rect.top)/rect.height);
+    ray.setFromCamera(pointer,camera);
+    const hit=ray.intersectObject(garden,false)[0];
+    const room=hit&&stops.find(h=>h.id===garden.userData.zones[hit.faceIndex]);
+    return room?roomInfo(room):null;
+  }
+  const hover=wireHover(canvas,stage,roomAt,{onTap:info=>choose(info.key)});
+  for (const pin of pins) {
+    const show=()=>{const s=stage.getBoundingClientRect(),p=pin.getBoundingClientRect();hover.card.show(roomInfo(stops.find(h=>h.id===pin.dataset.room)),p.right-s.left,p.top-s.top+p.height/2);};
+    pin.addEventListener("mouseenter",show,events);pin.addEventListener("focus",show,events);
+    pin.addEventListener("mouseleave",()=>hover.card.hide(true),events);pin.addEventListener("blur",()=>hover.card.hide(true),events);
+  }
   canvas.addEventListener("keydown",event=>{
     if(event.ctrlKey||event.metaKey||event.altKey)return;
     if (/^(Arrow(Up|Left|Down|Right)|[wasd])$/.test(event.key)) {
@@ -295,7 +311,7 @@ export function mountGarden(stage, onLost, onNearby, decor=null) {
     const hit=ray.intersectObject(garden,false)[0];
     if(!hit)return;
     const room=stops.find(h=>h.id===garden.userData.zones[hit.faceIndex]);
-    if(room){choose(room.id);return;}
+    if(room)return;  // scene-hover.js shows the card or opens the room
     if(!walkable(hit.point.x,hit.point.z))return;
     clearSelection();mode="fetch";status.textContent="토리가 공을 쫓아가요!";
     throwBall({x:hit.point.x,z:hit.point.z});
@@ -307,7 +323,7 @@ export function mountGarden(stage, onLost, onNearby, decor=null) {
   reduced.addEventListener("change",animate,events);
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();onLost();},events);
   function destroy() {
-    dead=true;pause();festive?.dispose();clearSelection();controller.abort();sizeObserver.disconnect();visibility.disconnect();
+    dead=true;pause();festive?.dispose();hover.dispose();clearSelection();controller.abort();sizeObserver.disconnect();visibility.disconnect();
     scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
     night.dispose();
     pins.forEach(pin=>{pin.style.removeProperty("left");pin.style.removeProperty("top");pin.style.removeProperty("visibility");pin.removeAttribute("data-near");});
