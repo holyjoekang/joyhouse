@@ -88,13 +88,34 @@ def garden_hero(stops,registry,data):
 <div class="garden-frame" id="garden-frame"><div class="garden-stage" id="garden-stage" data-state="map">
 <div class="map-plane"><img class="garden-poster" src="assets/site/courtyard.webp" width="1166" height="720" fetchpriority="high" alt="달빛 아래 떠 있는 한옥 정원. 토리가 사랑채 앞뜰과 달맞이 문 사이를 걷는다.">
 <nav class="garden-pins" aria-label="정원 공간">{pins}</nav></div></div>
-<header class="garden-heading"><a class="garden-author" href="about.html">토리아빠의 Joyhouse</a>
-<h1 id="garden-title">토리의 별빛 정원</h1><p>커리어 30년, 걸어온 길과 갈 길을 담은 토리아빠의 집</p></header>
+<header class="garden-heading"><h2 id="garden-title"><span id="garden-label">{escape(season_data()["default"]["gardenLabel"])}</span></h2></header>
 <details class="garden-guide" id="garden-guide"><summary>공간 메뉴</summary><aside aria-label="정원 안내">{sections}<div class="garden-utils"><a href="search.html">통합 검색</a><a href="3d.html">기존 3D 투어</a></div></aside></details>
 <div class="garden-whisper" id="garden-whisper" hidden><strong></strong><p></p><div class="whisper-links"></div><button type="button">세부 메뉴 모두 보기 →</button></div>
 <div class="garden-controls"><div class="garden-actions"><button hidden type="button" id="garden-pick">토리가 골라줘</button><button hidden type="button" id="garden-expand" aria-pressed="false">토리 가까이</button><button hidden type="button" id="garden-start" aria-pressed="false">3D 산책 시작</button><a id="garden-enter" hidden href="lab.html">방에 들어가기 →</a></div>
 <p id="garden-help">길을 누르거나 방향키로 산책하세요. 가까이 가면 공간의 이야기가 열려요.</p><span id="garden-status" role="status"></span></div>
 </div></section>'''
+
+
+def season_data():
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).resolve().parents[1] / "content/season.json").read_text(encoding="utf-8"))
+
+def season_boot(season):
+    """Pick the theme before first paint: ?season=<id|none> wins, otherwise the current month."""
+    import json
+    months = json.dumps({t["id"]: t["months"] for t in season["themes"]}, separators=(",", ":"))
+    return ('<script>(()=>{const t=' + months + ',q=new URLSearchParams(location.search).get("season"),'
+            'm=new Date().getMonth()+1,s=q&&(q in t||q==="none")?q:Object.keys(t).find(k=>t[k].includes(m));'
+            'if(s&&s!=="none")document.documentElement.dataset.season=s})()</script>')
+
+def season_hero(season):
+    """First screen. Text is the default theme; season.js swaps in the active theme and draws the art."""
+    d = season["default"]
+    return f'''<section class="season-hero" id="season-hero" aria-labelledby="hero-title"><div class="hero-art" aria-hidden="true"></div>
+<div class="hero-copy"><p class="hero-eyebrow">{escape(d["eyebrow"])}</p><h1 id="hero-title">{escape(d["title"])}</h1>
+<p class="hero-lede">{escape(d["lede"])}</p><div class="hero-actions"><a class="hero-cta" href="#garden-frame"><span>{escape(d["cta"])}</span> <b aria-hidden="true">↓</b></a><a class="hero-secondary" href="{escape(d["secondary"]["href"], quote=True)}">{escape(d["secondary"]["label"])}</a></div></div>
+<a class="hero-scroll" href="#garden-frame">아래로 · 3D 정원</a></section>'''
 
 
 def home_footer():
