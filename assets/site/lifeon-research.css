@@ -1,0 +1,30 @@
+#researchView { max-width: 960px; margin: 0 auto; color: var(--ink); overflow-wrap: break-word; }
+.research-head { background: #153d30; color: white; border-radius: 20px; padding: clamp(20px, 4vw, 38px); }
+.research-head time { color: #c9dfd1; font-size: .92em; }
+.research-head h1 { color: white; font-size: clamp(1.8rem, 4vw, 2.7rem); margin: .35em 0; line-height: 1.28; }
+.research-intro { line-height: 1.65; max-width: 46em; }
+.research-head a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 8px 15px; color: #193f2f; background: #f7e4c7; border-radius: 10px; font-weight: 700; }
+.research-facts { margin: 20px 0; }
+.research-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 0; }
+.research-metrics div { display: flex; flex-direction: column-reverse; padding: 14px 18px; border: 1px solid var(--line); background: white; border-radius: 12px; }
+.research-metrics dt { color: #425a4c; font-size: .95em; }
+.research-metrics dd { color: #17583f; font-weight: 800; font-size: 1.5em; margin: 0; }
+.research-caption { color: #4a6054; margin: 9px 0; font-size: .95em; }
+.research-sections { display: grid; gap: 10px; }
+.research-sections details { background: white; border: 1px solid var(--line); border-radius: 12px; }
+.research-sections summary { padding: 15px 18px; min-height: 48px; cursor: pointer; font-weight: 750; font-size: 1.12em; }
+.research-sections summary:focus-visible { outline: 3px solid #a95f16; outline-offset: 2px; border-radius: 10px; }
+.research-section-body { padding: 0 19px 18px; line-height: 1.7; }
+.research-section-body dl { margin: 10px 0 0; }
+.research-section-body dl div { padding: 12px 0; border-top: 1px solid var(--line); }
+.research-section-body dt { font-weight: 700; color: #17583f; }
+.research-section-body dd { margin: 3px 0 0; }
+.research-sources { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.research-sources a, .research-caption a { color: #17583f; text-decoration: underline; text-underline-offset: 3px; }
+.research-sources a { display: inline-flex; min-height: 44px; align-items: center; }
+.big-text #researchView { font-size: 1.25rem; }
+@media (max-width: 550px) {
+  .research-metrics { grid-template-columns: 1fr; gap: 5px; }
+  .research-metrics div { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 14px; }
+  .research-metrics dd { font-size: 1.25em; }
+}

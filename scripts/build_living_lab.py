@@ -4,6 +4,7 @@ from html import escape
 import json
 import re
 import site_chrome
+from build_lifeon_research import build as build_lifeon_research
 from courtyard_home import garden_hero, home_footer, home_header, identity_strip, menu_groups
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
@@ -248,7 +249,7 @@ def main():
  generate_pages(data,registry); generate_navigation(registry); generate_downloads(data)
  update_discovery(registry); update_making()
  build_idea_search_index()
+ build_lifeon_research()
  site_chrome.apply()  # one footer and font set on every page
  print(f"Built {len(PAGES)} pages, shared navigation, {len(data['lessons'])} lessons and discovery data.")
 if __name__=="__main__": main()
-
