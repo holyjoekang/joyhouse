@@ -15,8 +15,9 @@ import { createMinimap } from './ui3d/minimap.js';
 import { loadTextures, OUTDOOR_TEX, INDOOR_TEX } from './world/materials.js';
 import { createOverlay, openTab } from './portal/overlay.js';
 import { createAtmosphere } from './world/atmosphere.js';
-import { STREAM_SPOT } from './world/stream.js';
-import { createVillage } from './world/village.js';
+import { STREAM_SPOT, BEND } from './world/stream.js';
+import { PATH as BUKCHON_PATH } from './world/bukchon.js';
+import { christmasOn, createChristmas } from './world/christmas.js';
 import { TRAVEL_BOUNDS } from './world/travel-layout.js';
 
 const cache = new Map();
@@ -137,7 +138,7 @@ let garden = null, gardenJob = null;
 function loadGarden() {
   gardenJob ??= Promise.all([data('content/garden.json'), import('./world/garden/index.js')])
     .then(([spec, mod]) => spec && mod.buildGarden(scene, spec, { blocks, clickables }))
-    .then(gd => { garden = gd; renderer.shadowMap.needsUpdate = true; setTimeout(() => minimap.snapshot(), 1800); })
+    .then(gd => { garden = gd; xmasArea('pandora'); renderer.shadowMap.needsUpdate = true; setTimeout(() => minimap.snapshot(), 1800); })
     .catch(e => console.warn('garden', e));
   return gardenJob;
 }
@@ -153,7 +154,7 @@ let park = null, parkJob = null, parkSky = 0;
 function loadPark() {
   parkJob ??= Promise.all([data('content/olympic.json'), import('./world/olympic.js')])
     .then(([spec, mod]) => spec && mod.buildOlympic(scene, spec, { blocks, clickables }))
-    .then(p => { park = p; renderer.shadowMap.needsUpdate = true; setTimeout(() => minimap.snapshot(), 1500); })
+    .then(p => { park = p; xmasArea('olympic'); renderer.shadowMap.needsUpdate = true; setTimeout(() => minimap.snapshot(), 1500); })
     .catch(e => console.warn('olympic', e));
   return parkJob;
 }
@@ -185,9 +186,26 @@ const collider = makeCollider(blocks, TRAVEL_BOUNDS);
 const hud = new Hud();
 const outdoorGround = (x, z) => Math.max(site.groundAt(x, z), park ? park.ground(x, z) : 0, travelRing?.nature?.plan.height(x, z) || 0);
 const walker = createWalker(camera, collider, house.start, { onFade: v => hud.fade(v), ground: outdoorGround });
-// 마을 주민: 전국 각지 출신 20명이 앞마당을 거닐고, 접속자도 동네 이름표를 단 캐릭터로 나타난다
-const village = createVillage(scene, { ground: outdoorGround, collider, camera, walker, data, renderer });
-tickers.push(village.update);
+// 사람 캐릭터(주민·접속자)는 두지 않는다: 거리는 트리와 장식으로 채우고, 화면은 가볍게
+const village = { people: [], targets: [], chat: { open() {}, open_: false } };
+// 12월: 거리마다 트리·장식·꼬마전구, 내리는 눈 (content/christmas-3d.json)
+let xmas = null;
+const xmasLate = new Set();
+function xmasArea(id) { if (xmas) xmas.decorate(id); else xmasLate.add(id); }
+async function mountChristmas() {
+  const [season, cfg] = await Promise.all([data('content/season.json'), data('content/christmas-3d.json')]);
+  if (!cfg || !christmasOn(season)) return;
+  const boxes = Object.fromEntries(house.outdoor.filter(o => o.box).map(o => [o.id, o.box]));
+  const x = createChristmas(scene, { ...cfg, boxes }, { ground: outdoorGround, collider, paths: { bukchon: BUKCHON_PATH, stream: BEND }, phone: engine.phone });
+  await renderer.compileAsync(x.group, camera, scene).catch(() => {});
+  xmas = x;
+  const fit = () => xmas.resize(renderer.getDrawingBufferSize(new THREE.Vector2()).y / 1.37);
+  fit(); engine.onResize(fit);
+  tickers.push(dt => xmas.update(dt, camera, Math.max(0.4, scene.userData.lit ?? 1)));
+  for (const id of xmasLate) xmas.decorate(id);
+  renderer.shadowMap.needsUpdate = true;
+  document.documentElement.dataset.season = 'christmas';
+}
 
 function whereIs(x, z) {
   const r = building.roomAt(x, z);
@@ -427,6 +445,9 @@ function afterFirstFrame() {
   setTimeout(() => site.gate.open(), 900);
   // 본채와 나머지 정원은 첫 화면이 뜬 뒤 차례로 들인다
   const grown = growWorld().catch(e => console.warn('grow', e));
+  grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
+  grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
+  grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
   // Load the city panorama after the first scene, without delaying controls or indoor textures.
   setTimeout(() => loadTravelRing().catch(e => console.warn('travel ring', e)), 2500);
   // 바깥 텍스처 → (집에 들어서면) 실내 텍스처 순서로. 도착하면 같은 재질에 갈아 끼운다.
@@ -467,6 +488,9 @@ renderer.setAnimationLoop(() => {
   minimap.update();
   if (hint) hint.visible = (!moved || elapsed < 12) && !menu.open_;
   if (label) label.visible = !menu.open_;
+  if (engine.slow && post.composer) { post = { render: () => renderer.render(scene, camera), setSize() {} }; }   // 느린 기기: 후처리를 끈다
+  if (engine.slow && post.composer) { post = { render: () => renderer.render(scene, camera), setSize() {} }; }   // 느린 기기: 후처리를 끈다
+  if (engine.slow && post.composer) { post = { render: () => renderer.render(scene, camera), setSize() {} }; }   // 느린 기기: 후처리를 끈다
   post.render();
   hud.render(renderer);
   engine.measure();
