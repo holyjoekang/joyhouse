@@ -26,6 +26,7 @@ function homeOverview(o) {
   const platform = (o.platform || []).map(s => `<li><span>${esc(s.when)}</span><b>${esc(s.title)}</b><p>${esc(s.text)}</p></li>`).join("");
   return `<section class="field-section home-overview" id="overview" aria-labelledby="overview-title">
       <header class="ov-head"><p class="field-kicker">${esc(o.eyebrow)}</p><h2 id="overview-title">${esc(o.title)}</h2><p>${esc(o.lead)}</p></header>
+      ${o.foundation ? `<div class="ov-foundation"><figure>${img(o.foundation.img, o.foundation.alt)}</figure><div><p class="field-kicker">${esc(o.foundation.kicker)}</p><h3>${esc(o.foundation.title)}</h3><p>${esc(o.foundation.text)}</p><ul>${(o.foundation.items || []).map(x => `<li><b>${esc(x.n)}</b><span>${esc(x.t)}</span><small>${esc(x.d)}</small></li>`).join("")}</ul></div></div>` : ""}
       <div class="ov-profile"><figure class="ov-photo">${img(p.img, p.alt)}<figcaption>${esc(p.caption)}</figcaption></figure>
         <div class="ov-profile-copy"><p class="field-kicker">${esc(p.kicker)}</p><h3>${esc(p.name)}<small>${esc(p.role)}</small></h3>
           ${(p.paragraphs || []).map(t => `<p>${esc(t)}</p>`).join("")}
@@ -34,7 +35,7 @@ function homeOverview(o) {
       <h3 class="ov-sub">${esc(o.purposeTitle)}</h3><div class="ov-purpose">${purpose}</div>
       <h3 class="ov-sub">${esc(o.inventoryTitle)}</h3><ul class="ov-inventory">${inventory}</ul><p class="ov-note">${esc(o.inventoryNote)}</p>
       <div class="ov-direction"><figure class="ov-direction-photo">${img(o.directionImg, o.directionAlt)}<figcaption><b>${esc(o.directionTitle)}</b>${esc(o.directionLead)}</figcaption></figure>
-        <div><p class="field-kicker">2027–2037 · 첫 열 해의 단계</p><ol class="ov-steps">${steps}</ol>
+        <div><p class="field-kicker">첫 열 해의 단계</p><ol class="ov-steps">${steps}</ol>
           <ol class="ov-decades">${decades}</ol></div></div>
       <h3 class="ov-sub">플랫폼으로서의 Joyhouse</h3><ol class="ov-platform">${platform}</ol><p class="ov-note">${esc(o.platformNote)}</p>
       <nav class="ov-cta" aria-label="더 알아보기">${(o.cta || []).map(([href, label], i) => `<a class="${i ? "" : "is-primary"}" href="${esc(safeHref(href))}">${esc(label)} →</a>`).join("")}</nav>

@@ -151,6 +151,15 @@
 .ov-platform li{position:relative;padding:16px 18px 16px 18px;border-radius:12px;background:linear-gradient(160deg,#f3f6f2,#fff);border:1px solid var(--lab-line)}
 .ov-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ov-cta a.is-primary{background:#183033;color:#fff;border-color:#183033}.ov-cta a.is-primary:hover{background:#086c63;color:#fff}
+.ov-foundation{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin-bottom:clamp(22px,3vw,34px);padding:clamp(20px,3vw,32px);border-radius:14px;background:linear-gradient(135deg,#183033,#24474a);color:#e8efe9}
+.ov-foundation figure{margin:0}.ov-foundation img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.ov-foundation .field-kicker{color:#f0c987}.ov-foundation h3{font:700 clamp(1.3rem,2.2vw,1.75rem)/1.35 var(--field-serif);letter-spacing:-.04em;color:#fff;margin:0 0 10px}
+.ov-foundation>div>p:not(.field-kicker){line-height:1.85;margin:0 0 16px;color:#d9e4dc}
+.ov-foundation ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ov-foundation li{padding:12px;border:1px solid #ffffff2e;border-radius:10px;background:#ffffff0f}
+.ov-foundation li b{display:block;font:700 1.1rem var(--field-serif);color:#f0c987}.ov-foundation li span{display:block;font-weight:700;color:#fff;font-size:.92rem}.ov-foundation li small{display:block;font-size:.78rem;color:#c5d3c9;line-height:1.5;margin-top:2px}
+@media(max-width:860px){.ov-foundation{grid-template-columns:1fr}}
+@media(max-width:560px){.ov-foundation ul{grid-template-columns:1fr}}
 @media(max-width:860px){.ov-profile,.ov-direction{grid-template-columns:1fr}.ov-direction-photo img{min-height:260px}}
 @media(max-width:560px){.ov-steps{grid-template-columns:1fr;border-top:0;border-left:2px solid #b08d57;padding-left:10px}.ov-steps li{padding:6px 6px 6px 14px}.ov-steps li::before{top:10px;left:-18px}
 .ov-inventory{grid-template-columns:repeat(2,1fr)}.ov-inventory li{border-bottom:1px solid var(--lab-line)}.ov-inventory li:nth-child(2n){border-right:0}}
