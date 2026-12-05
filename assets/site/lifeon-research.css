@@ -3,6 +3,11 @@
 .research-head time { color: #c9dfd1; font-size: .92em; }
 .research-head h1 { color: white; font-size: clamp(1.8rem, 4vw, 2.7rem); margin: .35em 0; line-height: 1.28; }
 .research-intro { line-height: 1.65; max-width: 46em; }
+.research-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+.research-head .research-actions a { margin-top: 0; }
+.research-actions button { color: #fff; background: transparent; border: 1px solid #acc3b8; border-radius: 10px; min-height: 46px; padding: 8px 13px; font: inherit; font-weight: 650; cursor: pointer; }
+.research-actions button:hover, .research-actions button:focus-visible { background: #37614f; }
+#simulationStudy, #interviewStudy, #researchGalleryTitle { scroll-margin-top: 95px; }
 .research-head a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 8px 15px; color: #193f2f; background: #f7e4c7; border-radius: 10px; font-weight: 700; }
 .research-facts { margin: 20px 0; }
 .research-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 0; }
