@@ -53,7 +53,7 @@ CHAPTERS = [
   lessons=["AI 초안은 얼개로 쓰고, 고유명사·수치·제도는 반드시 다시 확인한다.", "현장 경험은 AI가 대신할 수 없는 검증 장치다. 이상한 문장을 알아보는 감각이 경험이다.", "'AI는 이건 못 해'라는 단정은 빨리 낡는다. 의심하되 지레짐작하지 않는다."],
   exercises=[
    ex("신입사원 테스트: 얼개를 받고 검증하기", 25, "AI가 만든 시장 얼개에서 틀린 곳을 직접 찾아 본다.",
-      frame("진입 검토", "우리는 {company}이고 {product}을(를) 만든다.", "{market} 시장에서 {product} 수요가 커지고 있는지, 성장 요인 3가지, 한국 제조사가 진입할 때 걸림돌이 되는 규제·인증·관세를 정리하라.", ["기관명·제도명·수치마다 출처를 붙일 것"], "표 1개 + 요약 5줄"),
+      frame("진입 검토", "회사: {company} / 제품: {product}", "{market} 시장에서 {product} 수요가 커지고 있는지, 성장 요인 3가지, 한국 제조사가 진입할 때 걸림돌이 되는 규제·인증·관세를 정리하라.", ["기관명·제도명·수치마다 출처를 붙일 것"], "표 1개 + 요약 5줄"),
       "시장 얼개 1쪽과 '다시 확인할 것' 목록", ["기관명·제도명 3개를 공식 사이트에서 직접 확인했다", "수치 2개의 출처를 끝까지 따라가 봤다", "틀린 곳이 있으면 유형(옛 정보·없는 출처·과장)을 기록했다"]),
    ex("경험을 검증 질문으로 바꾸기", 15, "AI가 모르는 내 현장 경험을 앞으로 쓸 질문으로 만든다.",
       "아래는 내가 해외영업 현장에서 겪은 일 세 가지다. 각 경험을 '앞으로 AI의 답이나 파트너의 제안을 검증할 때 던질 질문'으로 바꿔라.\n예: 대리상은 가격보다 회사의 지속성을 먼저 본다 → 이 파트너가 우리에게 기대하는 장기 약속은 무엇인가?\n1) \n2) \n3) ",
@@ -76,7 +76,7 @@ CHAPTERS = [
   oneLine="따로따로 그럴듯했던 세 개의 답, 사실은 한 뿌리에서 나온 세 개의 문제였다.",
   summary=["2016년 어느 월요일, 화동에서는 '온라인 최저가가 공급가보다 낮다', 화남에서는 '다른 권역 대리상이 우리 지역 프로젝트에 견적을 넣었다', 화북에서는 '인센티브가 큰 대리상에게만 유리하다'는 메일이 왔다. 저자는 세 통에 서로 다른 논리로 답했다.",
            "15년 동안 지리 권역, 제품·기술 예외, 누구나 입찰할 수 있는 건설사 프로젝트라는 세 기준이 기록 없이 겹쳐 쌓였다. 2015년 온라인 쇼핑몰이 가격을 투명하게 만들면서 '정보의 벽'으로 버티던 권역이 무너졌고, 가격을 무너뜨린 쪽은 계약 관계조차 없는 2급 리셀러였다. 저자는 답하지 못한 질문 목록을 들고 AI에게 다시 묻기로 한다."],
-  lessons=["증상이 여러 곳에서 동시에 오면 구조를 의심한다.", "기록되지 않은 예외가 쌓이면 원칙이 무너진다. F1, 목표가 원칙을 이긴다.", "문제를 케이스로 써야 AI에게도, 동료에게도 물을 수 있다."],
+  lessons=["증상이 여러 곳에서 동시에 오면 구조를 의심한다.", "기록되지 않은 예외가 쌓이면 원칙이 무너진다(F1 목표가 원칙을 이긴다).", "문제를 케이스로 써야 AI에게도, 동료에게도 물을 수 있다."],
   exercises=[
    ex("나의 케이스 시트 쓰기", 40, "막연한 고통을 AI와 함께 볼 수 있는 케이스 한 장으로 만든다.",
       "[요청] 아래 메모로 '나의 케이스 시트'를 작성하라.\n항목: 배경(언제·어디서·누구와), 구조(채널·권역·거래조건이 어떻게 쌓였나), 최근 증상(불만·클레임 3건), 그동안의 대응, 아직 답하지 못한 질문 5개.\n[제약] 비난이나 결론은 넣지 말고 사실과 질문만 쓴다. 추측은 [추정]으로 표시한다. 파트너 이름은 A·B·C로 바꾼다.\n[맥락] {company} · {product} · {market}\n[메모] ",
@@ -92,7 +92,7 @@ CHAPTERS = [
   lessons=["조사는 질문의 화려함보다 목차의 정직함이 중요하다.", "데이터는 하위 분류까지 좁혀야 비교가 된다(예: HS코드 세번).", "AI가 지나치게 매끄럽게 답하면 출처를 끝까지 따라가 본다.", "가중치는 AI가 아니라 내가 정한다."],
   exercises=[
    ex("리서치 목차부터 설계하기", 20, "조사를 시키기 전에 '무엇을 확인할지'를 먼저 승인한다.",
-      frame("기존시장 재활성화", "회사 컨텍스트 파일(2장 실습) — 이전 산출물 없음", "우리는 {company}이고 {product}을(를) 판다. {market} 사업이 정체 상태다.\n1) '{market} 사업 성장 정체 원인 진단' 리서치 목차를 8~10개 항목으로 설계하라.\n2) 항목마다 데이터 소스를 함께 제시하라.\n3) 아직 조사는 하지 마라.", ["항목마다 {team} 체제 기준 예상 소요 시간을 한 줄로 표시"], "표 우선, 200줄 이내"),
+      frame("기존시장 재활성화", "회사 컨텍스트 파일(2장 실습) — 이전 산출물 없음", "회사: {company} / 제품: {product} / {market} 사업이 정체 상태다.\n1) '{market} 사업 성장 정체 원인 진단' 리서치 목차를 8~10개 항목으로 설계하라.\n2) 항목마다 데이터 소스를 함께 제시하라.\n3) 아직 조사는 하지 마라.", ["항목마다 {team} 체제 기준 예상 소요 시간을 한 줄로 표시"], "표 우선, 200줄 이내"),
       "승인된 리서치 목차", ["내부 자료가 필요한 항목에 '익명화해서 넣을 것' 메모를 붙였다", "목차를 직접 고친 뒤 다음 실습으로 넘어갔다"]),
    ex("무역 데이터로 1차 가설 세우기", 30, "우리만의 문제인지 업계 전체의 문제인지 가른다.",
       frame("기존시장 재활성화", "앞 실습에서 승인한 리서치 목차", "관세청 수출입 통계, KOSIS, 공공데이터포털, KOTRA 해외시장뉴스에서 {product}의 대({market}) 수출 추이(최근 5년)와 시장 동향을 정리하라. HS코드는 [HS코드 기입] 계열을 하위 세번까지 나눠 세번별로 표를 따로 만들어라.", ["웹검색이 꺼져 있으면 결과 대신 '[웹검색 필요 — 미실행]'만 표시", "HS 세번을 뭉뚱그리면 스스로 다시 나눌 것"], "세번별 표 + 마지막에 1차 가설 3줄"),
@@ -105,7 +105,7 @@ CHAPTERS = [
   oneLine="진짜 경쟁자는 다른 브랜드가 아니라 '고르지 않아도 되는 구조'일 수 있다.",
   summary=["가격순으로 브랜드를 늘어놓은 깔끔한 경쟁 지도는 틀렸다. 신축 단지에서 건설사가 저가 제품을 표준 시공해 버리자 소비자에게는 고를 기회조차 없었다. 저자는 경쟁을 직접(같은 제품), 간접(다른 방식으로 같은 문제를 해결), 잠재(대기업의 스마트홈 확장) 세 겹으로 다시 보고, 건설사와의 B2B 관계에 시간을 옮긴다.",
            "대리상은 매출 숫자가 아니라 '손익을 한 번도 물어본 적 없는 사람'으로 다시 본다. 공개 정보로 파트너 손익을 역산했다가 창고 임대료와 재고 금융비용을 빠뜨려 신뢰를 잃은 뒤로, 역산 결과는 내부 판단에만 쓰고 파트너 앞에는 숫자 대신 질문을 들고 간다."],
-  lessons=["경쟁자는 직접·간접·잠재 세 겹으로 본다. 가장 위험한 쪽은 대개 간접 경쟁이다.", "B2B 구매자는 납기·하자보수·표준 단가로 판단한다.", "파트너 손익 역산은 내부 판단용이다. 파트너 앞에서는 질문으로 바꾼다.", "'판단 불가'라는 결론도 10년간 몰랐던 상태보다는 진전이다. F2, 보이지 않는 현장."],
+  lessons=["경쟁자는 직접·간접·잠재 세 겹으로 본다. 가장 위험한 쪽은 대개 간접 경쟁이다.", "B2B 구매자는 납기·하자보수·표준 단가로 판단한다.", "파트너 손익 역산은 내부 판단용이다. 파트너 앞에서는 질문으로 바꾼다.", "'판단 불가'라는 결론도 10년간 몰랐던 상태보다는 진전이다(F2 보이지 않는 현장)."],
   exercises=[
    ex("경쟁 3겹 지도 그리기", 30, "같은 제품만이 아니라 고객이 택할 수 있는 모든 대안을 본다.",
       frame("기존시장 재활성화", "회사 컨텍스트 파일, 4장 리서치 결과", "{market}에서 {product}의 경쟁을 ① 직접(같은 제품 브랜드) ② 간접(다른 방식으로 같은 문제를 해결하는 대안, 예: 건설사 표준 시공) ③ 잠재(인접 산업 대기업의 진입) 세 겹으로 정리하라. 각 경쟁자의 국적·주요 채널·가격대와, 우리 고객이 그쪽을 택하는 이유를 적어라.", ["출처 없는 브랜드·점유율은 [미확인]", "가장 위협적인 겹을 하나 고르고 이유를 3줄로"], "3겹 표 + 위협 요약 3줄"),
@@ -134,7 +134,7 @@ CHAPTERS = [
   oneLine="15년간 합리적인 결정이 쌓여 만든 채널 구조를, 처음으로 한 장의 도면에 그린다.",
   summary=["지리 권역, 제품·기술 예외, 권역이 없는 프로젝트 채널, 어느새 커진 온라인 채널을 네 겹의 도면으로 그리자 분쟁이 날 자리가 한눈에 보였다. 첫 만남의 호감만으로 5년 독점 총판 계약에 가서명했다가 위약금을 물고 회수했던 오래전 상처는 '초기 계약은 성과 조건부·비독점'이라는 원칙으로 남았다.",
            "연 1회 발표하면 되돌릴 수 없는 인센티브 정책(F6)은 발표 전에 작년 실적에 대안을 대입해 대리상별 수령액과 마진율, 예상 반응을 시뮬레이션했다. 왜 이 안을 골랐는지, 다른 안은 왜 배제했는지, 예상되는 반발과 답, 정책의 한계를 문서로 남기자 발표 당일의 말이 '정책이니 이해해 달라'에서 '이렇게 검토해 이렇게 결정했다'로 바뀌었다."],
-  lessons=["채널 구조는 겹으로 그려야 충돌 지점이 보인다.", "첫 미팅의 호감은 데이터가 아니다. 초기 계약은 성과 조건부·비독점으로.", "F6, 되돌릴 수 없는 연 1회 결정은 시뮬레이션 비용이 거의 0이다.", "전원을 만족시키는 정책은 없다. 누가 불만을 가질지 발표 전에 아는 것이 핵심이다."],
+  lessons=["채널 구조는 겹으로 그려야 충돌 지점이 보인다.", "첫 미팅의 호감은 데이터가 아니다. 초기 계약은 성과 조건부·비독점으로.", "되돌릴 수 없는 연 1회 결정일수록 발표 전 시뮬레이션은 공짜에 가깝다(F6).", "전원을 만족시키는 정책은 없다. 누가 불만을 가질지 발표 전에 아는 것이 핵심이다."],
   exercises=[
    ex("채널 4겹 도면과 충돌 지점", 30, "우리 채널 구조를 한 장에 그리고 분쟁이 날 자리를 미리 찾는다.",
       frame("기존시장 재활성화", "케이스 시트(3장), 파트너 목록(익명)", "{market}의 우리 채널 구조를 ① 지리 권역 ② 제품·기술 예외 ③ 권역이 없는 프로젝트 채널 ④ 온라인 채널 네 겹으로 나눠 도면처럼 정리하라. 네 겹이 겹치는 지점, 곧 분쟁이 날 만한 자리를 모두 찾고, 자리마다 지금 적용되는 규칙과 비어 있는 규칙을 적어라.", ["규칙이 문서로 없으면 '[관행]'으로 표시"], "겹별 표 + 충돌 지점 목록"),
@@ -150,7 +150,7 @@ CHAPTERS = [
   oneLine="표면 단가 순위와 실제 손에 남는 마진 순위는 전혀 다를 수 있다.",
   summary=["'온라인 최저가가 본사 공급가보다 낮다'는 메일에 답하려면 두 가지를 알아야 했다. 대리상마다 인코텀즈·결제조건·통화·클레임 비율이 달라 '공급가'가 하나의 숫자가 아니었고(F3), 이런 클레임에 답하는 표준이 없어 담당자마다 답이 달랐다(F4).",
            "조건을 정규화하자 표면 단가로는 중간이던 거래선이 실질 마진 1위, 가장 높아 보이던 거래선은 꼴찌였고, 매출이 가장 큰 거래선은 누진 리베이트 때문에 가장 적게 남는 축이었다. AI로 반박을 미리 받아 보고 양보의 조합을 그려 보고 낯선 언어의 문장을 다듬었지만, 테이블에서 마지막 신뢰를 만드는 일은 사람의 몫이었다. 화동에는 근거와 일정이 붙은 답, 할 수 없는 것까지 분명히 적은 답을 보냈다."],
-  lessons=["F3, 비교 불가능한 조건: 실효 단가로 정규화해야 파트너를 비교할 수 있다.", "F4, 매뉴얼 없는 대응: 가격 클레임은 유형별 48시간 표준 대응을 둔다.", "할 수 없는 일도 일정과 함께 분명히 적는다.", "협상 준비는 AI와, 마지막 신뢰는 사람이."],
+  lessons=["실효 단가로 정규화해야 파트너를 비교할 수 있다(F3 비교 불가능한 조건).", "가격 클레임은 유형별 48시간 표준 대응을 둔다(F4 매뉴얼 없는 대응).", "할 수 없는 일도 일정과 함께 분명히 적는다.", "협상 준비는 AI와, 마지막 신뢰는 사람이."],
   exercises=[
    ex("실효 단가로 파트너 순위 다시 매기기", 40, "표면 단가가 아니라 실제 손에 남는 마진으로 줄 세운다.",
       frame("기존시장 재활성화", "파트너 스코어카드(7장)", "파트너별 표면 단가, 인코텀즈(FOB·CIF 등), 결제조건(선불·L/C·외상 일수), 결제 통화, 최근 2년 클레임·반품 비율, 리베이트를 아래에 붙인다. 물류비·보험료·자금 조달 비용률·환율 가정을 적용해 실효 단가와 실질 마진을 계산하고, 표면 단가 순위와 실질 마진 순위를 나란히 보여라.\n[데이터] ", ["공통 가정을 표 맨 위에 따로 밝힐 것", "순위가 크게 바뀐 파트너는 이유를 한 줄로"], "실효 단가표 + 순위 비교"),
@@ -180,7 +180,7 @@ CHAPTERS = [
   ]),
  dict(id="ch10", no=10, part="scale", title="혼자서 팀을 꾸리다",
   oneLine="여덟 명을 한 번에 뽑지 않는다. 한 명이 제 몫을 하면 다음을 세운다.",
-  summary=["한 달 업무를 세어 보니 새로운 판단에 쓴 시간은 며칠뿐이었다(F5, 전략 시간의 부재). 조사·정리·초안을 넘기려고 여덟 개의 AI 담당을 한꺼번에 세웠다가, 형식이 제각각인 보고서 여덟 개를 아무도 읽지 않는 실패를 겪는다.",
+  summary=["한 달 업무를 세어 보니 새로운 판단에 쓴 시간은 며칠뿐이었다(F5 전략 시간의 부재). 조사·정리·초안을 넘기려고 여덟 개의 AI 담당을 한꺼번에 세웠다가, 형식이 제각각인 보고서 여덟 개를 아무도 읽지 않는 실패를 겪는다.",
            "두 개만 남기고 다시 시작했다. 밤사이 판매자 가격을 훑는 '채널 감시자'가 먼저 자리를 잡았고, 그다음 담당을 하나씩 늘렸다. 지시서는 목적·입력·절차·산출·금지·검수 여섯 항목으로 쓰고, 담당끼리 일을 넘기는 조건과 결정 로그를 정했다. 결과물 일부는 원자료까지 내려가 확인하고, 버려지는 결과가 많은 담당은 늘리지 않고 지시서를 고친다."],
   lessons=["여덟 담당: 시장 리서처, 채널 감시자, 가격·마진 분석가, 인센티브 설계자, 파트너 평가관, 클레임 대응관, 법무 스크리너, 오케스트레이터.", "효과가 눈에 보이는 담당 하나부터 세운다.", "보고서 첫 줄에는 '결정해 달라는 것'을 쓰게 한다.", "버려지는 결과가 많다면 담당을 늘릴 때가 아니라 지시서를 고칠 때다."],
   exercises=[
@@ -219,21 +219,14 @@ BOOK = {
  "status": "출간 준비 중인 원고의 요약입니다. 원고는 계속 다듬고 있어 제목과 장 구성은 바뀔 수 있습니다.",
  "source": "2026년 8월 서술형 개정 원고(프롤로그·11장·에필로그)를 바탕으로 요약했습니다. 실습은 원고의 실행 프롬프트를 독자 회사에 맞게 일반화한 것입니다.",
  "thesis": "30년 해외사업 현장의 실제 문제를, AI 에이전트 팀으로 다시 푸는 법.",
- "lead": "중국 대리상 사업의 정체라는 한 케이스를 처음부터 끝까지 따라가며, 시장조사·경쟁·파트너·가격·계약·조직 운영을 AI와 함께 다시 설계합니다. 장마다 요약을 읽고, 내 회사 정보로 실습 프롬프트를 바로 복사해 쓸 수 있습니다.",
- "propositions": [
-  ["덧붙이면 아무 일도 없다", "AI를 기존 업무에 얹는 것만으로는 성과가 나지 않습니다. 업무의 순서를 다시 짜야 합니다."],
-  ["고통은 덩어리로 온다", "해외사업의 문제는 흐름이 아니라 동시에 터지는 케이스로 옵니다. 케이스로 써야 풀 수 있습니다."],
-  ["개인은 팀이 될 수 있다", "반복 실행이 대부분인 해외영업 담당자는 역할을 나눈 AI 담당들로 팀을 꾸릴 수 있습니다."],
- ],
+ "lead": "중국 대리상 사업의 정체라는 한 케이스를 처음부터 끝까지 따라가며, 시장조사·경쟁·파트너·가격·계약·조직 운영을 AI와 함께 다시 설계합니다. 29개 실습마다 샘플 입력, 복사할 프롬프트, 완성 결과 예시가 있어 그대로 따라 하면 내 회사의 산출물이 손에 남습니다.",
  "readers": [
   ["스타트업", "제품은 있지만 해외 레퍼런스가 없는 창업자·초기 사업개발 담당", "최소 자원으로 '될 나라 하나'를 골라내는 필터"],
   ["중소기업", "사장이 직접 챙기는 수출 담당 1~2인", "파트너 발굴·검증 자동화, 계약·인증 1차 스크리닝"],
   ["중견기업", "법인·지사를 가진 해외사업팀", "국가·파트너 우선순위, 경영진 보고 산출물, 팀 AI 운영 규칙"],
  ],
- "notThis": ["AI 도구 사용 설명서가 아닙니다.", "코드 없이 끝까지 따라올 수 있습니다.", "개론서가 아니라, 읽고 나면 실행 산출물이 손에 남습니다.", "성공 자랑보다 실패의 구조를 먼저 보여 줍니다."],
  "prologue": {"title": "프롤로그 · 그날 세 통의 메일", "text": "2016년 어느 월요일 아침, 화동·화남·화북에서 가격, 권역, 인센티브에 관한 세 통의 불만 메일이 동시에 도착합니다. 15년에 걸쳐 지리·제품·프로젝트라는 세 기준이 기록 없이 겹쳐 쌓인 구조가, 온라인 가격이 투명해지는 순간 갈등으로 터져 나옵니다. 책은 묻습니다. 이 메일이 오늘 도착한다면, AI 팀이 있다면 무엇이 달라지는가."},
  "epilogue": {"title": "에필로그 · 낡지 않는 것", "text": "도구의 이름은 몇 번이고 바뀔 것입니다. 30년이든 10년이든, 이제 막 시작한 몇 년이든 경험을 질문으로 바꾸는 법을 익혔다면 그 능력만은 다음 도구로 그대로 가지고 넘어갑니다. 매 분기 90일짜리 전략 과제 하나를 달력에 올려 두는 것에서 시작하라고 권합니다."},
- "contrast": {"loud": ["시끄러운 실패", "가격 붕괴와 영토 분쟁에 매일 시달리며 시간을 다 빼앗깁니다."], "quiet": ["조용한 실패", "아무 일도 없어 문제로 느끼지 못하다가 10년이 지나서야 정체를 압니다."], "lesson": "시끄러운 문제만 쫓다 보면 조용한 문제를 10년 동안 방치하게 됩니다."},
  "failures": [
   ["F1", "목표가 원칙을 이긴다", "분기 목표가 급할 때마다 원칙이 조금씩 바뀌고, 그 예외가 기록되지 않습니다.", "ch10"],
   ["F2", "보이지 않는 현장", "파트너의 손익과 하위 유통의 실제 판매를 오랫동안 모릅니다.", "ch05"],
@@ -303,25 +296,23 @@ function bindContext() {
   document.getElementById('gs-ctx-clear').addEventListener('click', () => { store.set('gsb-context', {}); form.reset(); form.querySelectorAll('input').forEach(i => i.value = ''); status.textContent = '지웠습니다.'; });
 }
 
-function hub(data) {
+function hub(data, workbook) {
   document.title = `${data.title} · 책 준비 · Joyhouse`;
   const chapterCard = ch => { const d = countDone(ch), a = countAll(ch); return `<li><a class="gs-card" href="${CH(ch.id)}"><span class="gs-card-no">${String(ch.no).padStart(2,'0')}</span><strong>${esc(ch.title)}</strong><span>${esc(ch.oneLine)}</span><small>실습 ${ch.exercises.length}개${d ? ` · 확인 ${d}/${a}` : ''}</small></a></li>`; };
   root.innerHTML = `<header class="gs-hero"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <span aria-current="page">해외영업 책 준비</span></nav>
-  <p class="gs-eyebrow">BOOK IN PROGRESS · 출간 준비</p><h1>${esc(data.title)}</h1><p class="gs-sub">${esc(data.subtitle)}</p><p class="gs-lead">${esc(data.lead)}</p>
+  <p class="gs-eyebrow">BOOK IN PROGRESS · 해외영업 실무 워크북</p><h1>${esc(data.title)}</h1><p class="gs-sub">${esc(data.subtitle)}</p><p class="gs-lead">${esc(data.lead)}</p>
   <p class="gs-status">${esc(data.status)}</p><div class="gs-actions"><a class="gs-btn light" href="${CH(data.chapters[0].id)}">1장부터 읽기</a><a class="gs-btn line" href="#gs-ctx-title">실습 준비하기</a><a class="gs-btn line" href="global-sales-intro.html">집필 배경과 목차</a></div></div></header>
   <div class="gs-wrap">
-  <section class="gs-section gs-thesis"><p class="gs-eyebrow">ONE LINE</p><blockquote>${esc(data.thesis)}</blockquote><div class="gs-three">${data.propositions.map(([t, s]) => `<article><h3>${esc(t)}</h3><p>${esc(s)}</p></article>`).join('')}</div></section>
+  <section class="gs-section gs-thesis"><p class="gs-eyebrow">ONE LINE</p><blockquote>${esc(data.thesis)}</blockquote></section>
+  ${wb.hub(data, workbook)}
   <section class="gs-section"><p class="gs-eyebrow">PROLOGUE</p><h2>${esc(data.prologue.title)}</h2><p class="gs-big">${esc(data.prologue.text)}</p></section>
   <section class="gs-section" aria-labelledby="gs-toc"><p class="gs-eyebrow">CONTENTS</p><h2 id="gs-toc">장별 요약과 실습</h2>
   ${data.parts.map(p => `<div class="gs-part"><div class="gs-part-head"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div><ol class="gs-cards">${data.chapters.filter(c => c.part === p.id).map(chapterCard).join('')}</ol></div>`).join('')}</section>
-  <section class="gs-section gs-tinted"><p class="gs-eyebrow">THE CONTRAST</p><h2>시끄러운 실패와 조용한 실패</h2><div class="gs-two"><article><h3>${esc(data.contrast.loud[0])}</h3><p>${esc(data.contrast.loud[1])}</p></article><article><h3>${esc(data.contrast.quiet[0])}</h3><p>${esc(data.contrast.quiet[1])}</p></article></div><p class="gs-big">${esc(data.contrast.lesson)}</p></section>
-  <section class="gs-section"><p class="gs-eyebrow">F1 — F6</p><h2>책을 관통하는 여섯 가지 실패 구조</h2><div class="gs-table" role="region" tabindex="0" aria-label="실패 구조 표"><table><thead><tr><th scope="col">구조</th><th scope="col">무슨 일이 생기나</th><th scope="col">다루는 장</th></tr></thead><tbody>${data.failures.map(([k, t, s, ch]) => { const c = data.chapters.find(x => x.id === ch); return `<tr><th scope="row">${esc(k)} ${esc(t)}</th><td>${esc(s)}</td><td><a href="${CH(ch)}">${esc(c ? label(c) : ch)}</a></td></tr>`; }).join('')}</tbody></table></div></section>
   <section class="gs-section"><p class="gs-eyebrow">AI TEAM</p><h2>혼자서 꾸리는 여덟 명의 AI 팀</h2><p>한 번에 세우지 않고, 효과가 눈에 보이는 담당부터 하나씩 세웁니다. 사람이 판단하는 지점은 넘기지 않습니다.</p><ol class="gs-agents">${data.agents.map(([n, d, h]) => `<li><strong>${esc(n)}</strong><span>${esc(d)}</span><small>사람의 몫: ${esc(h)}</small></li>`).join('')}</ol></section>
-  <section class="gs-section gs-two"><div><p class="gs-eyebrow">FOR WHOM</p><h2>이런 분께</h2><ul class="gs-readers">${data.readers.map(([t, w, g]) => `<li><strong>${esc(t)}</strong> ${esc(w)}<br><span>→ ${esc(g)}</span></li>`).join('')}</ul></div><div><p class="gs-eyebrow">WHAT IT IS NOT</p><h2>이 책이 아닌 것</h2><ul>${data.notThis.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></section>
   <section class="gs-section gs-tinted"><p class="gs-eyebrow">PROMPT FRAME</p><h2>모든 실습 프롬프트의 공통 골격</h2><dl class="gs-frame">${data.promptFrame.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
   ${contextForm(data)}
   <section class="gs-section"><p class="gs-eyebrow">EPILOGUE</p><h2>${esc(data.epilogue.title)}</h2><p class="gs-big">${esc(data.epilogue.text)}</p><p>${esc(data.appendix)}</p><p class="gs-note">${esc(data.source)}</p>
-  <div class="gs-actions"><a class="gs-btn" href="contact.html">해외·중국 사업 상담하기</a><a class="gs-btn ghost" href="casebook.html">실행 예시와 템플릿</a></div></section></div>`;
+  <div class="gs-actions"><a class="gs-btn" href="contact.html">강의·사내 워크숍·상담 문의</a><a class="gs-btn ghost" href="casebook.html">실행 예시와 템플릿</a></div></section></div>`;
   bindContext();
 }
 
@@ -335,16 +326,16 @@ function chapter(data, id, workbook) {
   root.innerHTML = `<header class="gs-hero gs-hero-ch"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <a href="${HUB}">${esc(data.title)}</a> / <a href="global-sales-intro.html">책 소개</a> / <span aria-current="page">${ch.no}장</span></nav>
   <p class="gs-eyebrow">${esc(part.name)} · CHAPTER ${ch.no}</p><h1>${esc(ch.title)}</h1><p class="gs-lead">${esc(ch.oneLine)}</p></div></header>
   <div class="gs-wrap"><nav class="gs-chips" aria-label="장 이동">${list.map(x => `<a href="${CH(x.id)}"${x.id === ch.id ? ' aria-current="page"' : ''}>${x.no}</a>`).join('')}</nav>
-  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">SUMMARY</p><h2>이 장의 이야기</h2>${ch.summary.map(s => `<p>${esc(s)}</p>`).join('')}${wb.story(w)}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
-  ${wb.diagram(w)}${wb.calculator(ch)}${wb.project(w,ch,fill)}
+  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">SUMMARY</p><h2>이 장의 이야기</h2>${ch.summary.map(s => `<p>${esc(s)}</p>`).join('')}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
+  ${wb.visuals(w)}${wb.calculator(ch)}
   <section class="gs-section" aria-labelledby="gs-practice"><p class="gs-eyebrow">PRACTICE</p><h2 id="gs-practice">실습 ${ch.exercises.length}개</h2>
   ${workbook ? `<p class="gs-note">${esc(workbook.disclaimer)}</p>` : ''}
   ${empty ? `<p class="gs-note">프롬프트의 <code>[우리 회사]</code> 같은 빈칸을 미리 채우려면 <a href="${HUB}#gs-ctx-title">내 회사 정보</a>를 먼저 입력하세요.</p>` : ''}
   ${ch.exercises.map((e, n) => `<article class="gs-ex" aria-labelledby="ex-${n}"><header><span class="gs-ex-no">실습 ${n + 1}</span><h3 id="ex-${n}">${esc(e.title)}</h3><span class="gs-time">약 ${e.minutes}분</span></header><p><b>목표</b> ${esc(e.goal)}</p>
-  ${wb.lab(w,e,n,ch)}<div class="gs-prompt"><div class="gs-prompt-bar"><span>프롬프트 · ChatGPT나 Claude에 붙여 넣기</span><button type="button" class="gs-btn small" data-copy="${n}">복사</button></div><pre tabindex="0" id="prompt-${n}">${esc(fill(e.prompt))}</pre></div>
-  <p class="gs-copy-status" id="copy-${n}" role="status" aria-live="polite"></p><p><b>산출물</b> ${esc(e.output)}</p>
+  <p><b>산출물</b> ${esc(e.output)}</p>${w?.labs?.[n] ? wb.lab(w,e,n,ch,fill,empty) : `<div class="gs-prompt"><div class="gs-prompt-bar"><span>프롬프트 · ChatGPT나 Claude에 붙여 넣기</span><button type="button" class="gs-btn small" data-copy="${n}">복사</button></div><pre tabindex="0" id="prompt-${n}">${esc(fill(e.prompt))}</pre></div>
+  <p class="gs-copy-status" id="copy-${n}" role="status" aria-live="polite"></p>`}
   <fieldset class="gs-checks"><legend>스스로 확인하기</legend>${e.checks.map((s, j) => { const k = keyOf(ch.id, n, j); return `<label><input type="checkbox" data-key="${esc(k)}"${p[k] ? ' checked' : ''}> ${esc(s)}</label>`; }).join('')}</fieldset></article>`).join('')}
-  <p class="gs-note">${esc(data.privacy)}</p></section>
+  ${wb.project(w,ch,fill)}<p class="gs-note">${esc(data.privacy)}</p></section>
   <nav class="gs-pager" aria-label="이전·다음 장">${prev ? `<a href="${CH(prev.id)}">← ${esc(label(prev))}</a>` : `<a href="${HUB}">← 책 소개와 목차</a>`}${next ? `<a href="${CH(next.id)}">${esc(label(next))} →</a>` : `<a href="${HUB}">책 소개와 목차 →</a>`}</nav></div>`;
   wb.bind(w,ch,root);
   root.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
@@ -361,7 +352,7 @@ try {
   const data = await res.json();
   if (!Array.isArray(data.chapters) || !data.chapters.length) throw new Error('empty');
   const workbook = await wb.loadWorkbook();
-  if (kind === 'intro') wb.intro(data, root); else if (kind === 'chapter') chapter(data, new URLSearchParams(location.search).get('id'), workbook); else hub(data);
+  if (kind === 'intro') wb.intro(data, root); else if (kind === 'chapter') chapter(data, new URLSearchParams(location.search).get('id'), workbook); else hub(data, workbook);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
   root.innerHTML = `<div class="gs-wrap gs-loading"><h1>내용을 불러오지 못했습니다.</h1><p>잠시 후 다시 시도해 주세요.</p><button type="button" class="gs-btn" id="gs-retry">다시 시도</button> <a href="learn.html">배움으로 돌아가기</a></div>`;
@@ -395,7 +386,7 @@ CSS = '''@import url('global-sales-workbook.css');
 .gs-agents li{counter-increment:a;border:1px solid var(--gs-line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:4px}.gs-agents li::before{content:counter(a);font-weight:700;color:var(--gs-gold)}.gs-agents span{font-size:15px}.gs-agents small{color:#5b6676}
 .gs-readers{list-style:none;padding:0}.gs-readers li{padding:10px 0;border-bottom:1px solid var(--gs-line)}.gs-readers span{color:#4d5a6c;font-size:15px}
 .gs-frame{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 28px;margin:0}.gs-frame dt{font-family:ui-monospace,monospace;font-weight:700}.gs-frame dd{margin:0 0 8px}
-.gs-ctx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gs-ctx-grid label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:6px}
+.gs-ctx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.gs-ctx-grid label{min-width:0}.gs-ctx-grid input{min-width:0;width:100%;box-sizing:border-box}.gs-ctx-grid label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:6px}
 .gs-ctx-grid input{font:inherit;font-weight:400;padding:10px;border:1px solid #aab4c1;border-radius:6px}.gs-ctx-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .gs-note{font-size:14px;color:#4d5a6c}.gsb code{background:var(--gs-paper);padding:1px 5px;border-radius:4px;font-size:.92em}
 .gs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}.gs-chips a{min-width:40px;text-align:center;padding:6px 10px;border:1px solid var(--gs-line);border-radius:20px;text-decoration:none;color:inherit;font-weight:700}.gs-chips a[aria-current]{background:var(--gs-ink);color:#fff;border-color:var(--gs-ink)}
@@ -407,7 +398,7 @@ CSS = '''@import url('global-sales-workbook.css');
 .gs-copy-status{min-height:1.2em;font-size:13px;margin:0}.gs-checks{border:0;border-top:1px dashed var(--gs-line);padding:12px 0 0;margin:12px 0 0}.gs-checks legend{font-weight:700;font-size:15px;padding:0}
 .gs-checks label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;cursor:pointer}.gs-checks input{margin-top:6px;width:18px;height:18px;flex:none}
 .gs-pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:36px 0 64px}.gs-pager a{font-weight:700;text-underline-offset:5px}
-@media(max-width:820px){.gs-three,.gs-two,.gs-part{grid-template-columns:1fr;gap:20px}.gs-ctx-grid{grid-template-columns:1fr 1fr}.gs-tinted{padding:28px 20px}.gsb{font-size:16px}.gs-hero{padding:44px 0}}
+@media(max-width:820px){.gs-three,.gs-two,.gs-part{grid-template-columns:1fr;gap:20px}.gs-ctx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gs-tinted{padding:28px 20px}.gsb{font-size:16px}.gs-hero{padding:44px 0}}
 @media(max-width:520px){.gs-ctx-grid{grid-template-columns:1fr}.gs-ex{padding:18px}.gs-time{margin-left:0}}
 @media print{.gs-actions,.gs-chips,.gs-prompt-bar button,.gs-context{display:none}.gs-hero{background:none;color:inherit}.gs-hero a{color:inherit}}
 '''
