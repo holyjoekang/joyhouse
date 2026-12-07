@@ -17,6 +17,8 @@
 import json
 from pathlib import Path
 
+from global_sales_stories import CAST, STORIES, STORY_NOTE
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
 HUB, CHAPTER = "global-sales-book.html", "global-sales-chapter.html"
@@ -249,6 +251,8 @@ BOOK = {
  "appendix": "원고의 부록은 성숙시장(싱가포르·대만·홍콩·호주) 재진단과 신규시장(인도·중남미) 진입 워크스루, 실패 구조와 AI 팀 지도를 담고 있습니다. 출간 시점에 맞춰 이 섹션에 이어 붙일 예정입니다.",
  "privacy": "입력한 회사 정보와 실습 체크 표시는 이 브라우저에만 저장되며 어디에도 전송되지 않습니다. AI 도구에 붙여 넣기 전에 파트너 실명, 연락처, 계약 금액 같은 민감 정보는 익명화하세요.",
  "parts": PARTS,
+ "cast": CAST,
+ "storyNote": STORY_NOTE,
  "chapters": CHAPTERS,
 }
 
@@ -326,7 +330,7 @@ function chapter(data, id, workbook) {
   root.innerHTML = `<header class="gs-hero gs-hero-ch"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <a href="${HUB}">${esc(data.title)}</a> / <a href="global-sales-intro.html">책 소개</a> / <span aria-current="page">${ch.no}장</span></nav>
   <p class="gs-eyebrow">${esc(part.name)} · CHAPTER ${ch.no}</p><h1>${esc(ch.title)}</h1><p class="gs-lead">${esc(ch.oneLine)}</p></div></header>
   <div class="gs-wrap"><nav class="gs-chips" aria-label="장 이동">${list.map(x => `<a href="${CH(x.id)}"${x.id === ch.id ? ' aria-current="page"' : ''}>${x.no}</a>`).join('')}</nav>
-  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">SUMMARY</p><h2>이 장의 이야기</h2>${ch.summary.map(s => `<p>${esc(s)}</p>`).join('')}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
+  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">STORY</p><h2>이 장의 이야기</h2>${ch.cast ? `<p class="gs-cast"><b>등장인물</b> ${ch.cast.map(n => { const c = (data.cast || []).find(x => x[0] === n); return `<span title="${esc(c ? c[1] : '')}">${esc(n)}</span>`; }).join('')}</p>` : ''}${ch.summary.map(s => `<p${/^[“"]/.test(s) ? ' class="gs-say"' : ''}>${esc(s)}</p>`).join('')}${data.storyNote ? `<p class="gs-note">${esc(data.storyNote)}</p>` : ''}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
   ${wb.visuals(w)}${wb.calculator(ch)}
   <section class="gs-section" aria-labelledby="gs-practice"><p class="gs-eyebrow">PRACTICE</p><h2 id="gs-practice">실습 ${ch.exercises.length}개</h2>
   ${workbook ? `<p class="gs-note">${esc(workbook.disclaimer)}</p>` : ''}
@@ -390,6 +394,7 @@ CSS = '''@import url('global-sales-workbook.css');
 .gs-ctx-grid input{font:inherit;font-weight:400;padding:10px;border:1px solid #aab4c1;border-radius:6px}.gs-ctx-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .gs-note{font-size:14px;color:#4d5a6c}.gsb code{background:var(--gs-paper);padding:1px 5px;border-radius:4px;font-size:.92em}
 .gs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}.gs-chips a{min-width:40px;text-align:center;padding:6px 10px;border:1px solid var(--gs-line);border-radius:20px;text-decoration:none;color:inherit;font-weight:700}.gs-chips a[aria-current]{background:var(--gs-ink);color:#fff;border-color:var(--gs-ink)}
+.gs-say{padding-left:16px;border-left:3px solid #dbc398;color:#26324a}.wb-reading p.gs-say{margin-bottom:.8em}.gs-cast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.gs-cast b{margin-right:4px}.gs-cast span{border:1px solid var(--gs-line);border-radius:14px;padding:1px 10px;background:#fff;cursor:help}
 .gs-summary aside{background:var(--gs-paper);padding:24px;border-radius:8px}.gs-lessons{padding-left:1.2em}.gs-lessons li{margin-bottom:10px}
 .gs-ex{border:1px solid var(--gs-line);border-radius:10px;padding:24px;margin:0 0 22px;background:#fff}.gs-ex header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}.gs-ex h3{margin:0;font-size:21px}
 .gs-ex-no{font-size:13px;font-weight:700;color:var(--gs-gold)}.gs-time{font-size:13px;color:#5b6676;margin-left:auto}
@@ -411,6 +416,12 @@ def load(path):
 
 def write(path, text):
     p = ROOT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text, encoding="utf-8", newline="\n")
+
+def apply_stories():
+    for c in CHAPTERS:
+        st = STORIES[c["id"]]
+        c["summary"] = st["text"]
+        c["cast"] = st["cast"]
 
 def pages():
     toc = "".join(f'<li><a href="{CHAPTER}?id={c["id"]}">{c["no"]}장. {c["title"]}</a></li>' for c in CHAPTERS)
@@ -470,7 +481,7 @@ def discovery():
         write(path, s)
 
 def main():
-    pages(); registry(); discovery()
+    apply_stories(); pages(); registry(); discovery()
     n = sum(len(c["exercises"]) for c in CHAPTERS)
     print(f"Built {HUB} + {len(CHAPTERS)} chapter routes with {n} exercises; registry, sitemap and search wired.")
 
