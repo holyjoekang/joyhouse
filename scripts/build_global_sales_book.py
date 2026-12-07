@@ -17,7 +17,7 @@
 import json
 from pathlib import Path
 
-from global_sales_stories import CAST, STORIES, STORY_NOTE
+from global_sales_stories import ART, CAST, STORIES, STORY_NOTE
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://holyjoekang.github.io/joyhouse/"
@@ -302,7 +302,7 @@ function bindContext() {
 
 function hub(data, workbook) {
   document.title = `${data.title} · 책 준비 · Joyhouse`;
-  const chapterCard = ch => { const d = countDone(ch), a = countAll(ch); return `<li><a class="gs-card" href="${CH(ch.id)}"><span class="gs-card-no">${String(ch.no).padStart(2,'0')}</span><strong>${esc(ch.title)}</strong><span>${esc(ch.oneLine)}</span><small>실습 ${ch.exercises.length}개${d ? ` · 확인 ${d}/${a}` : ''}</small></a></li>`; };
+  const chapterCard = ch => { const d = countDone(ch), a = countAll(ch); return `<li><a class="gs-card" href="${CH(ch.id)}">${ch.art ? `<img class="gs-card-art" src="${esc(ch.art.src)}" alt="" width="800" height="400" loading="lazy">` : ''}<span class="gs-card-no">${String(ch.no).padStart(2,'0')}</span><strong>${esc(ch.title)}</strong><span>${esc(ch.oneLine)}</span><small>실습 ${ch.exercises.length}개${d ? ` · 확인 ${d}/${a}` : ''}</small></a></li>`; };
   root.innerHTML = `<header class="gs-hero"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <span aria-current="page">해외영업 책 준비</span></nav>
   <p class="gs-eyebrow">BOOK IN PROGRESS · 해외영업 실무 워크북</p><h1>${esc(data.title)}</h1><p class="gs-sub">${esc(data.subtitle)}</p><p class="gs-lead">${esc(data.lead)}</p>
   <p class="gs-status">${esc(data.status)}</p><div class="gs-actions"><a class="gs-btn light" href="${CH(data.chapters[0].id)}">1장부터 읽기</a><a class="gs-btn line" href="#gs-ctx-title">실습 준비하기</a><a class="gs-btn line" href="global-sales-intro.html">집필 배경과 목차</a></div></div></header>
@@ -330,7 +330,7 @@ function chapter(data, id, workbook) {
   root.innerHTML = `<header class="gs-hero gs-hero-ch"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <a href="${HUB}">${esc(data.title)}</a> / <a href="global-sales-intro.html">책 소개</a> / <span aria-current="page">${ch.no}장</span></nav>
   <p class="gs-eyebrow">${esc(part.name)} · CHAPTER ${ch.no}</p><h1>${esc(ch.title)}</h1><p class="gs-lead">${esc(ch.oneLine)}</p></div></header>
   <div class="gs-wrap"><nav class="gs-chips" aria-label="장 이동">${list.map(x => `<a href="${CH(x.id)}"${x.id === ch.id ? ' aria-current="page"' : ''}>${x.no}</a>`).join('')}</nav>
-  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">STORY</p><h2>이 장의 이야기</h2>${ch.cast ? `<p class="gs-cast"><b>등장인물</b> ${ch.cast.map(n => { const c = (data.cast || []).find(x => x[0] === n); return `<span title="${esc(c ? c[1] : '')}">${esc(n)}</span>`; }).join('')}</p>` : ''}${ch.summary.map(s => `<p${/^[“"]/.test(s) ? ' class="gs-say"' : ''}>${esc(s)}</p>`).join('')}${data.storyNote ? `<p class="gs-note">${esc(data.storyNote)}</p>` : ''}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
+  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">STORY</p><h2>이 장의 이야기</h2>${ch.art ? `<figure class="gs-art"><img src="${esc(ch.art.src)}" alt="${esc(ch.art.alt)}" width="800" height="400" loading="eager"><figcaption>${esc(ch.art.caption)}</figcaption></figure>` : ''}${ch.cast ? `<p class="gs-cast"><b>등장인물</b> ${ch.cast.map(n => { const c = (data.cast || []).find(x => x[0] === n); return `<span title="${esc(c ? c[1] : '')}">${esc(n)}</span>`; }).join('')}</p>` : ''}${ch.summary.map(s => `<p${/^[“"]/.test(s) ? ' class="gs-say"' : ''}>${esc(s)}</p>`).join('')}${data.storyNote ? `<p class="gs-note">${esc(data.storyNote)}</p>` : ''}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
   ${wb.visuals(w)}${wb.calculator(ch)}
   <section class="gs-section" aria-labelledby="gs-practice"><p class="gs-eyebrow">PRACTICE</p><h2 id="gs-practice">실습 ${ch.exercises.length}개</h2>
   ${workbook ? `<p class="gs-note">${esc(workbook.disclaimer)}</p>` : ''}
@@ -394,6 +394,7 @@ CSS = '''@import url('global-sales-workbook.css');
 .gs-ctx-grid input{font:inherit;font-weight:400;padding:10px;border:1px solid #aab4c1;border-radius:6px}.gs-ctx-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .gs-note{font-size:14px;color:#4d5a6c}.gsb code{background:var(--gs-paper);padding:1px 5px;border-radius:4px;font-size:.92em}
 .gs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}.gs-chips a{min-width:40px;text-align:center;padding:6px 10px;border:1px solid var(--gs-line);border-radius:20px;text-decoration:none;color:inherit;font-weight:700}.gs-chips a[aria-current]{background:var(--gs-ink);color:#fff;border-color:var(--gs-ink)}
+.gs-art{margin:6px 0 26px}.gs-art img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--gs-line)}.gs-art figcaption{font-size:14px;color:#5b6676;margin-top:8px;text-align:center}.gs-card-art{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 8px;height:auto;border-radius:8px 8px 0 0;border-bottom:1px solid var(--gs-line)}
 .gs-say{padding-left:16px;border-left:3px solid #dbc398;color:#26324a}.wb-reading p.gs-say{margin-bottom:.8em}.gs-cast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.gs-cast b{margin-right:4px}.gs-cast span{border:1px solid var(--gs-line);border-radius:14px;padding:1px 10px;background:#fff;cursor:help}
 .gs-summary aside{background:var(--gs-paper);padding:24px;border-radius:8px}.gs-lessons{padding-left:1.2em}.gs-lessons li{margin-bottom:10px}
 .gs-ex{border:1px solid var(--gs-line);border-radius:10px;padding:24px;margin:0 0 22px;background:#fff}.gs-ex header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}.gs-ex h3{margin:0;font-size:21px}
@@ -422,6 +423,7 @@ def apply_stories():
         st = STORIES[c["id"]]
         c["summary"] = st["text"]
         c["cast"] = st["cast"]
+        c["art"] = dict(src=f"assets/site/global-sales-art/{c['id']}.svg", alt=ART[c["id"]][0], caption=ART[c["id"]][1])
 
 def pages():
     toc = "".join(f'<li><a href="{CHAPTER}?id={c["id"]}">{c["no"]}장. {c["title"]}</a></li>' for c in CHAPTERS)
