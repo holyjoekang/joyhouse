@@ -35,7 +35,9 @@ try:
             go("global-sales-book.html")
             expect(page.locator('a[href="global-sales-intro.html"]').first).to_be_visible()
             expect(page.locator(".wb-deliver li")).to_have_count(len(WORK["hub"]["deliverables"]))
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),("hub",width)
+            page.wait_for_load_state("load")
+            wide=page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.gs-table,.wb-svg,.wb-gantt')).slice(0,6).map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().right))")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),("hub",width,wide)
             for ch in BOOK["chapters"]:
                 go("global-sales-chapter.html?id="+ch["id"])
                 expect(page.locator(".gs-ex")).to_have_count(len(ch["exercises"]))
