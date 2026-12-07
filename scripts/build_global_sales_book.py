@@ -440,6 +440,8 @@ def registry():
     r["pages"].insert(i + 1, entry)
     r["groups"][CHAPTER] = "learn"
     r["groups"]["global-sales-intro.html"] = "learn"
+    r["pages"] = [p for p in r["pages"] if p["href"] != "global-sales-intro.html"]
+    r["pages"].insert(i + 2, {"href": "global-sales-intro.html", "title": "AI 플러스 해외영업 · 집필 배경과 목차", "group": "learn", "summary": "책 집필 배경 목적 독자 목차 실습 안내"})
     sub = [s for s in r["subnavigation"]["learn.html"] if s[0] != HUB]
     sub.insert(0, [HUB, "해외영업 책 준비"])
     r["subnavigation"]["learn.html"] = sub
@@ -451,10 +453,13 @@ def discovery():
     grp = next(g for g in sm["groups"] if any(p["href"] == "casebook.html" for p in g["pages"]))
     grp["pages"] = [p for p in grp["pages"] if p["href"] != HUB]
     grp["pages"].insert(next(i for i, p in enumerate(grp["pages"]) if p["href"] == "casebook.html"), item)
+    grp["pages"] = [p for p in grp["pages"] if p["href"] != "global-sales-intro.html"]
+    grp["pages"].insert(next(i for i, p in enumerate(grp["pages"]) if p["href"] == HUB) + 1, {"href": "global-sales-intro.html", "title": "해외영업 책 소개", "description": "집필 배경·목적·독자·전체 목차와 실습 안내.", "art": 12})
     dump("content/sitemap.json", sm)
     g = load("content/guide.json")
     rows = [[HUB, "AI 플러스 해외영업 · 책 준비", "tools", "공개 안내", "해외영업 책 요약과 장별 AI 실습", "해외영업 수출 대리상 중국 시장조사 가격 계약 인센티브 AI 프롬프트 실습 책"]]
     rows += [[f"{CHAPTER}?id={c['id']}", f"{c['no']}장. {c['title']} · AI 플러스 해외영업", "tools", "공개 안내", c["oneLine"], c["oneLine"] + " " + " ".join(e["title"] for e in c["exercises"])] for c in CHAPTERS]
+    rows.append(["global-sales-intro.html", "AI 플러스 해외영업 · 집필 배경과 목차", "tools", "공개 안내", "책 집필 배경, 목적, 독자와 11장 목차", "해외영업 책 집필 배경 목적 목차 저자 실습 워크북"])
     targets = {x[0] for x in rows}
     g["entries"] = [e for e in g["entries"] if e[0] not in targets] + rows
     dump("content/guide.json", g)
