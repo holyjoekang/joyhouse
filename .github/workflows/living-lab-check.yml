@@ -43,6 +43,7 @@ jobs:
         run: |
           python tests/browser_living_lab.py
           python tests/browser_courtyard.py
+          python tests/browser_global_sales_book.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
