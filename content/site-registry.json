@@ -70,6 +70,12 @@
       "summary": "해외영업 수출 대리상 AI 책 요약 장별 실습 프롬프트"
     },
     {
+      "href": "global-sales-intro.html",
+      "title": "AI 플러스 해외영업 · 집필 배경과 목차",
+      "group": "journal",
+      "summary": "책 집필 배경 목적 독자 목차 실습 안내"
+    },
+    {
       "href": "journal.html",
       "title": "서재와 글",
       "group": "journal",
@@ -226,7 +232,8 @@
     "retirement-bridge.htm": "work",
     "global-sales-chapter.html": "journal",
     "ieum.html": "work",
-    "simda.html": "work"
+    "simda.html": "work",
+    "global-sales-intro.html": "journal"
   },
   "subnavigation": {
     "about.html": [

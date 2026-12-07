@@ -271,7 +271,8 @@ def page(name, title, desc, kind, canonical, fallback):
 <script type="module" src="assets/site/site.js"></script><script type="module" src="assets/site/global-sales-book.js"></script></body></html>
 '''
 
-JS = r'''const root = document.getElementById('main');
+JS = r'''import * as wb from './global-sales-workbook.js';
+const root = document.getElementById('main');
 const kind = document.body.dataset.gsPage;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HUB = 'global-sales-book.html', CH = id => 'global-sales-chapter.html?id=' + encodeURIComponent(id);
@@ -307,7 +308,7 @@ function hub(data) {
   const chapterCard = ch => { const d = countDone(ch), a = countAll(ch); return `<li><a class="gs-card" href="${CH(ch.id)}"><span class="gs-card-no">${String(ch.no).padStart(2,'0')}</span><strong>${esc(ch.title)}</strong><span>${esc(ch.oneLine)}</span><small>실습 ${ch.exercises.length}개${d ? ` · 확인 ${d}/${a}` : ''}</small></a></li>`; };
   root.innerHTML = `<header class="gs-hero"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <span aria-current="page">해외영업 책 준비</span></nav>
   <p class="gs-eyebrow">BOOK IN PROGRESS · 출간 준비</p><h1>${esc(data.title)}</h1><p class="gs-sub">${esc(data.subtitle)}</p><p class="gs-lead">${esc(data.lead)}</p>
-  <p class="gs-status">${esc(data.status)}</p><div class="gs-actions"><a class="gs-btn light" href="${CH(data.chapters[0].id)}">1장부터 읽기</a><a class="gs-btn line" href="#gs-ctx-title">실습 준비하기</a></div></div></header>
+  <p class="gs-status">${esc(data.status)}</p><div class="gs-actions"><a class="gs-btn light" href="${CH(data.chapters[0].id)}">1장부터 읽기</a><a class="gs-btn line" href="#gs-ctx-title">실습 준비하기</a><a class="gs-btn line" href="global-sales-intro.html">집필 배경과 목차</a></div></div></header>
   <div class="gs-wrap">
   <section class="gs-section gs-thesis"><p class="gs-eyebrow">ONE LINE</p><blockquote>${esc(data.thesis)}</blockquote><div class="gs-three">${data.propositions.map(([t, s]) => `<article><h3>${esc(t)}</h3><p>${esc(s)}</p></article>`).join('')}</div></section>
   <section class="gs-section"><p class="gs-eyebrow">PROLOGUE</p><h2>${esc(data.prologue.title)}</h2><p class="gs-big">${esc(data.prologue.text)}</p></section>
@@ -324,24 +325,28 @@ function hub(data) {
   bindContext();
 }
 
-function chapter(data, id) {
+function chapter(data, id, workbook) {
   const list = data.chapters, i = Math.max(0, list.findIndex(c => c.id === id)), ch = list[i];
+  const w = workbook?.chapters?.[ch.id];
   const part = data.parts.find(p => p.id === ch.part), prev = list[i - 1], next = list[i + 1];
   document.title = `${label(ch)} · ${data.title} · Joyhouse`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', ch.oneLine);
   const p = progress(), c = ctx(), empty = !FIELDS.some(([k]) => (c[k] || '').trim());
-  root.innerHTML = `<header class="gs-hero gs-hero-ch"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <a href="${HUB}">${esc(data.title)}</a> / <span aria-current="page">${ch.no}장</span></nav>
+  root.innerHTML = `<header class="gs-hero gs-hero-ch"><div class="gs-wrap"><nav class="gs-crumb" aria-label="현재 위치"><a href="learn.html">배움</a> / <a href="${HUB}">${esc(data.title)}</a> / <a href="global-sales-intro.html">책 소개</a> / <span aria-current="page">${ch.no}장</span></nav>
   <p class="gs-eyebrow">${esc(part.name)} · CHAPTER ${ch.no}</p><h1>${esc(ch.title)}</h1><p class="gs-lead">${esc(ch.oneLine)}</p></div></header>
   <div class="gs-wrap"><nav class="gs-chips" aria-label="장 이동">${list.map(x => `<a href="${CH(x.id)}"${x.id === ch.id ? ' aria-current="page"' : ''}>${x.no}</a>`).join('')}</nav>
-  <section class="gs-section gs-two gs-summary"><div><p class="gs-eyebrow">SUMMARY</p><h2>이 장의 이야기</h2>${ch.summary.map(s => `<p>${esc(s)}</p>`).join('')}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
+  <section class="gs-section gs-summary wb-reading"><div><p class="gs-eyebrow">SUMMARY</p><h2>이 장의 이야기</h2>${ch.summary.map(s => `<p>${esc(s)}</p>`).join('')}${wb.story(w)}</div><aside><p class="gs-eyebrow">KEY LESSONS</p><h2>가져갈 것</h2><ul class="gs-lessons">${ch.lessons.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside></section>
+  ${wb.diagram(w)}${wb.calculator(ch)}${wb.project(w,ch,fill)}
   <section class="gs-section" aria-labelledby="gs-practice"><p class="gs-eyebrow">PRACTICE</p><h2 id="gs-practice">실습 ${ch.exercises.length}개</h2>
+  ${workbook ? `<p class="gs-note">${esc(workbook.disclaimer)}</p>` : ''}
   ${empty ? `<p class="gs-note">프롬프트의 <code>[우리 회사]</code> 같은 빈칸을 미리 채우려면 <a href="${HUB}#gs-ctx-title">내 회사 정보</a>를 먼저 입력하세요.</p>` : ''}
   ${ch.exercises.map((e, n) => `<article class="gs-ex" aria-labelledby="ex-${n}"><header><span class="gs-ex-no">실습 ${n + 1}</span><h3 id="ex-${n}">${esc(e.title)}</h3><span class="gs-time">약 ${e.minutes}분</span></header><p><b>목표</b> ${esc(e.goal)}</p>
-  <div class="gs-prompt"><div class="gs-prompt-bar"><span>프롬프트 · ChatGPT나 Claude에 붙여 넣기</span><button type="button" class="gs-btn small" data-copy="${n}">복사</button></div><pre tabindex="0" id="prompt-${n}">${esc(fill(e.prompt))}</pre></div>
+  ${wb.lab(w,e,n,ch)}<div class="gs-prompt"><div class="gs-prompt-bar"><span>프롬프트 · ChatGPT나 Claude에 붙여 넣기</span><button type="button" class="gs-btn small" data-copy="${n}">복사</button></div><pre tabindex="0" id="prompt-${n}">${esc(fill(e.prompt))}</pre></div>
   <p class="gs-copy-status" id="copy-${n}" role="status" aria-live="polite"></p><p><b>산출물</b> ${esc(e.output)}</p>
   <fieldset class="gs-checks"><legend>스스로 확인하기</legend>${e.checks.map((s, j) => { const k = keyOf(ch.id, n, j); return `<label><input type="checkbox" data-key="${esc(k)}"${p[k] ? ' checked' : ''}> ${esc(s)}</label>`; }).join('')}</fieldset></article>`).join('')}
   <p class="gs-note">${esc(data.privacy)}</p></section>
   <nav class="gs-pager" aria-label="이전·다음 장">${prev ? `<a href="${CH(prev.id)}">← ${esc(label(prev))}</a>` : `<a href="${HUB}">← 책 소개와 목차</a>`}${next ? `<a href="${CH(next.id)}">${esc(label(next))} →</a>` : `<a href="${HUB}">책 소개와 목차 →</a>`}</nav></div>`;
+  wb.bind(w,ch,root);
   root.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const n = b.dataset.copy, s = document.getElementById('copy-' + n);
     try { await navigator.clipboard.writeText(document.getElementById('prompt-' + n).textContent); s.textContent = '프롬프트를 복사했습니다.'; }
@@ -355,7 +360,8 @@ try {
   if (!res.ok) throw new Error('load');
   const data = await res.json();
   if (!Array.isArray(data.chapters) || !data.chapters.length) throw new Error('empty');
-  if (kind === 'chapter') chapter(data, new URLSearchParams(location.search).get('id')); else hub(data);
+  const workbook = await wb.loadWorkbook();
+  if (kind === 'intro') wb.intro(data, root); else if (kind === 'chapter') chapter(data, new URLSearchParams(location.search).get('id'), workbook); else hub(data);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
   root.innerHTML = `<div class="gs-wrap gs-loading"><h1>내용을 불러오지 못했습니다.</h1><p>잠시 후 다시 시도해 주세요.</p><button type="button" class="gs-btn" id="gs-retry">다시 시도</button> <a href="learn.html">배움으로 돌아가기</a></div>`;
@@ -363,7 +369,8 @@ try {
 }
 '''
 
-CSS = '''.gsb{--gs-ink:#14213d;--gs-gold:#9b753f;--gs-paper:#f5f3ee;--gs-line:#d9dfe6;color:var(--gs-ink);font-size:17px;line-height:1.8}
+CSS = '''@import url('global-sales-workbook.css');
+.gsb{--gs-ink:#14213d;--gs-gold:#9b753f;--gs-paper:#f5f3ee;--gs-line:#d9dfe6;color:var(--gs-ink);font-size:17px;line-height:1.8}
 .gs-wrap{max-width:1120px;margin:0 auto;padding:0 24px}.gs-loading{padding:80px 24px;min-height:60vh}
 .gs-hero{background:var(--gs-ink);color:#fff;padding:64px 0 56px}.gs-hero a{color:#fff}.gs-hero-ch{padding:48px 0 40px}
 .gs-crumb{font-size:14px;color:#cdd5e0;margin-bottom:28px}.gs-crumb a{text-underline-offset:4px}
@@ -420,6 +427,7 @@ def pages():
                     f"<h1>{BOOK['title']}</h1><p>{BOOK['thesis']}</p><ol>{toc}</ol><p><a href=\"content/global-sales-book.json\">원본 요약 데이터 보기</a></p>"))
     write(CHAPTER, page(CHAPTER, "장별 요약과 실습 · AI 플러스 해외영업 · Joyhouse", "《AI 플러스 해외영업》 장별 요약과 AI 실습 프롬프트.", "chapter", CHAPTER,
                         f"<p><a href=\"{HUB}\">책 소개와 목차</a></p><ol>{toc}</ol>"))
+    write("global-sales-intro.html", page("global-sales-intro.html", "집필 배경과 목차 · AI 플러스 해외영업 · Joyhouse", "책의 집필 배경, 목적, 독자 및 11개 장 목차와 실습 안내.", "intro", "global-sales-intro.html", f"<h1>{BOOK['title']} — 책 소개</h1><p>{BOOK['thesis']}</p><ol>{toc}</ol>"))
     write("content/global-sales-book.json", json.dumps(BOOK, ensure_ascii=False, indent=2) + "\n")
     write("assets/site/global-sales-book.js", JS)
     write("assets/site/global-sales-book.css", CSS)
@@ -431,6 +439,9 @@ def registry():
     i = next(i for i, p in enumerate(r["pages"]) if p["href"] == "learn.html")
     r["pages"].insert(i + 1, entry)
     r["groups"][CHAPTER] = "learn"
+    r["groups"]["global-sales-intro.html"] = "learn"
+    r["pages"] = [p for p in r["pages"] if p["href"] != "global-sales-intro.html"]
+    r["pages"].insert(i + 2, {"href": "global-sales-intro.html", "title": "AI 플러스 해외영업 · 집필 배경과 목차", "group": "learn", "summary": "책 집필 배경 목적 독자 목차 실습 안내"})
     sub = [s for s in r["subnavigation"]["learn.html"] if s[0] != HUB]
     sub.insert(0, [HUB, "해외영업 책 준비"])
     r["subnavigation"]["learn.html"] = sub
@@ -442,10 +453,13 @@ def discovery():
     grp = next(g for g in sm["groups"] if any(p["href"] == "casebook.html" for p in g["pages"]))
     grp["pages"] = [p for p in grp["pages"] if p["href"] != HUB]
     grp["pages"].insert(next(i for i, p in enumerate(grp["pages"]) if p["href"] == "casebook.html"), item)
+    grp["pages"] = [p for p in grp["pages"] if p["href"] != "global-sales-intro.html"]
+    grp["pages"].insert(next(i for i, p in enumerate(grp["pages"]) if p["href"] == HUB) + 1, {"href": "global-sales-intro.html", "title": "해외영업 책 소개", "description": "집필 배경·목적·독자·전체 목차와 실습 안내.", "art": 12})
     dump("content/sitemap.json", sm)
     g = load("content/guide.json")
     rows = [[HUB, "AI 플러스 해외영업 · 책 준비", "tools", "공개 안내", "해외영업 책 요약과 장별 AI 실습", "해외영업 수출 대리상 중국 시장조사 가격 계약 인센티브 AI 프롬프트 실습 책"]]
     rows += [[f"{CHAPTER}?id={c['id']}", f"{c['no']}장. {c['title']} · AI 플러스 해외영업", "tools", "공개 안내", c["oneLine"], c["oneLine"] + " " + " ".join(e["title"] for e in c["exercises"])] for c in CHAPTERS]
+    rows.append(["global-sales-intro.html", "AI 플러스 해외영업 · 집필 배경과 목차", "tools", "공개 안내", "책 집필 배경, 목적, 독자와 11장 목차", "해외영업 책 집필 배경 목적 목차 저자 실습 워크북"])
     targets = {x[0] for x in rows}
     g["entries"] = [e for e in g["entries"] if e[0] not in targets] + rows
     dump("content/guide.json", g)
