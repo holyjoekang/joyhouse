@@ -241,13 +241,40 @@ def build_idea_search_index():
         }
         for idea in ideas
     ]
+    portfolio = load("content/keep-portfolio.json")
+    services = [s for group in portfolio["groups"] for s in group["services"]]
+    records.append({
+        "title": portfolio["title"], "summary": portfolio["headline"],
+        "keywords": " ".join(["킵시그널 킵엑스퍼트 킵가이드 킵뉴스 킵트렌드 킵홈 중국 물류 수출 AI 강의",
+                              *(" ".join(s[:3]) for s in services)]),
+        "category": "idea", "href": "ideas.html#keep121",
+    })
     dump("content/search-ideas.json", records)
+
+def build_keep_section():
+    """Keep the portfolio separate from the numbered canvases, including after regeneration."""
+    path = "ideas.html"
+    page = read(path)
+    anchor = '<section class="block" id="ideas">'
+    css = '<link rel="stylesheet" href="assets/site/keep-portfolio.css">'
+    if css not in page:
+        page = page.replace('</head>', css+'\n</head>', 1)
+    if 'id="keep121"' not in page:
+        assert anchor in page
+        page = page.replace(anchor, '<section id="keep121" class="wrap" data-render="keepPortfolio" aria-labelledby="keep-heading"></section>\n'+anchor, 1)
+    title = '아이디어 랩 · Keep121과 창업 아이디어 36 — Joyhouse'
+    desc = 'KeepSignal 해외영업 실습과 Keep121 관련 서비스 아홉 가지의 활용 계획, 창업 노트 36편의 사업 모델과 검증 과제를 살펴봅니다.'
+    page = re.sub(r'<title>.*?</title>', '<title>'+title+'</title>', page)
+    for key, text in [('name="description"',desc), ('property="og:description"',desc), ('property="og:title"',title)]:
+        page = re.sub(r'<meta '+key+r' content="[^"]*">','<meta '+key+' content="'+text+'">',page)
+    write(path, page)
 
 def main():
  data=load("content/living-lab.json"); registry=load("content/site-registry.json")
  assert data["schemaVersion"]==registry["schemaVersion"]==1
  generate_pages(data,registry); generate_navigation(registry); generate_downloads(data)
  update_discovery(registry); update_making()
+ build_keep_section()
  build_idea_search_index()
  build_lifeon_research()
  site_chrome.apply()  # one footer and font set on every page

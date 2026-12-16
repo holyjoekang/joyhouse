@@ -1,0 +1,53 @@
+{
+  "title": "Keep121에서 시작한 아홉 가지 실험",
+  "intro": "중국에서 거래선을 찾고 물류 현장에서 납기를 조율하며 배운 판단 기준을 AI로 어디까지 가르칠 수 있을까요? 창업팀을 만나며 자주 들었던 판로 고민부터 풀어 봅니다.",
+  "focus": "첫 사업화 과제 · 2027년 검증 예정",
+  "headline": "중국 대리상이 독점권과 납기를 함께 묻는다면?",
+  "case": "“초도 물량은 200대, 목적지는 상하이입니다. 3주 내 납품이 가능할까요? 중국 전역의 독점 판매권도 원합니다.”",
+  "response": "AI 초안에 ‘3주 내 도착을 보장합니다’라고 적혀 있다면 어떻게 고칠까요? 납기 기준일, 운임 부담과 판매 실적을 묻고 독점권은 검토 후 답하겠다고 씁니다.",
+  "steps": [
+    ["3시간 실습", "수출팀이 가상의 문의를 읽고 중문 회신 한 통과 견적 전 확인표를 완성합니다."],
+    ["4주 현업 적용", "한 품목에 적용해 회신 준비 시간과 빠뜨린 조건을 도입 전후로 비교합니다."],
+    ["월간 검토", "팀이 직접 쓴 회신을 다시 검토하고 다음 달에도 유료 검토가 필요한지 확인합니다."]
+  ],
+  "actions": [
+    ["KeepSignal 실습실", "https://keep121.co.kr/signal/sales-lab/"],
+    ["검증 계획 보기", "experiment.html?id=export-reply"],
+    ["강의·협업 문의", "contact.html"]
+  ],
+  "catalog": "어떤 일에 쓰는 서비스인가요?",
+  "groups": [
+    {
+      "title": "해외영업과 창업",
+      "services": [
+        ["KeepSignal", "해외영업 기회와 공식 접점 조사", "수출팀 교육과 회신 검토", "https://keep121.co.kr/signal/"],
+        ["KeepMentor", "창업팀의 고민과 다음 과제 정리", "기관별 멘토링과 후속 점검", "https://keepmentor.vercel.app/"],
+        ["KeepExpert", "전문가 프로필과 맞춤 브리프", "강사·멘토의 소개 페이지 제작", "https://keep121.co.kr/expert/"]
+      ]
+    },
+    {
+      "title": "사람과 이동",
+      "services": [
+        ["Keep121", "단체 이동 중 누락을 줄이는 점호", "기관 한 곳과 현장 실증", "https://keep121.co.kr/"],
+        ["KeepGuide", "인솔자의 승하차 확인과 출발 판단", "Keep121과 묶어 운영 시간 측정", "https://keep121.co.kr/guide/"],
+        ["KeepTrip", "일정과 방문지를 한곳에서 안내", "단체 여행의 안내 자료로 활용", "https://holyjoekang.github.io/keeptrip/"]
+      ]
+    },
+    {
+      "title": "콘텐츠와 개인 홈페이지",
+      "services": [
+        ["KeepNews", "매일 읽는 국내외 뉴스", "강의에서 원문 확인 사례로 활용", "https://keep121.co.kr/news/"],
+        ["KeepTrend", "퀴즈로 익히는 최신 흐름", "워크숍을 여는 참여형 퀴즈", "https://keep121.co.kr/trend/"],
+        ["KeepHome", "관심사와 기록을 담는 홈페이지", "개인 홈페이지 제작 실습", "https://keep121.co.kr/home/"]
+      ]
+    }
+  ],
+  "note": "서비스 이름을 누르면 해당 사이트가 열립니다. 서비스별 설명의 마지막 줄은 앞으로 시험할 활용 방안입니다. 수업 예시는 가상이며 유료 판매 성과는 아직 측정하지 않았습니다.",
+  "related": [
+    ["물류 컨설팅", "idea.html?id=nextgen-logistics"],
+    ["수출 플랫폼", "idea.html?id=sme-export-platform"],
+    ["기업 AI 교육", "idea.html?id=sme-ax-consulting"],
+    ["창업팀 실습", "idea.html?id=genai-bootcamp"],
+    ["Keep121을 시작한 이유", "vision.html"]
+  ]
+}

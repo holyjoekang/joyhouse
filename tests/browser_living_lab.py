@@ -173,6 +173,22 @@ try:
   expect(groups.nth(0)).not_to_have_attribute("open","")
   groups.nth(3).get_by_role("link",name="사업 아이디어").click()
   expect(page).to_have_url(BASE+"ideas.html")
+  for width in (1366, 390):
+   page.set_viewport_size({"width":width,"height":900})
+   go("search.html?q=KeepSignal&type=idea")
+   page.locator('#search-results a[href="ideas.html#keep121"]').click()
+   expect(page.locator("#keep121 a.keep-service")).to_have_count(9)
+   expect(page.locator(".idea-card")).to_have_count(36)
+   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
+   page.locator("#keep121").screenshot(path=str(OUT/f"keep-portfolio-{width}.png"))
+   page.locator('#keep121 a[href="experiment.html?id=export-reply"]').click()
+   expect(page.locator(".lab-metrics article")).to_have_count(3)
+   expect(page.locator(".lab-metrics")).to_contain_text("미측정")
+   page.locator('.lab-evidence a[href="ideas.html#keep121"]').click()
+   page.locator('.idea-filter [data-f="D"]').click()
+   expect(page.locator('.idea-card:visible:not([data-theme="D"])')).to_have_count(0)
+   page.locator('.keep-related a[href*="sme-ax-consulting"]').click()
+   expect(page.locator('.idea-ps')).to_be_visible()
   assert not errors,errors
   private.close();context.close()
   check_readers(browser,BASE)

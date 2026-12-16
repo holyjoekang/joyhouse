@@ -1,4 +1,12 @@
 # Joyhouse — Toripapa-house
+## 2026-12-17 · 아이디어 랩과 Keep121
+
+[아이디어 랩](https://holyjoekang.github.io/joyhouse/ideas.html#keep121)의 기존 36개 캔버스 앞에 9개 서비스의 쓰임과 검증할 사업 모델을 추가했다. KeepSignal의 해외영업 수업은 [실험 계획](https://holyjoekang.github.io/joyhouse/experiment.html?id=export-reply)과 연결된다. 서비스 설명과 계획은 [포트폴리오 데이터](content/keep-portfolio.json), 측정 기준은 [실험 기록](content/living-lab.json)에서 관리한다. 실적은 아직 미측정이다.
+
+- Python 빌드가 페이지에 영역을 만들고 통합 검색용 항목 한 건을 생성한다. 서비스가 늘면 데이터와 검증 항목을 함께 갱신한다.
+- ChatGPT가 이번 구성과 구현을 보조했다. 공개 페이지에는 가상 교육 사례와 미측정 검증 항목만 올린다.
+- 검증 명령은 [운영 기준](docs/living-ai-lab-principles.md)을 따른다. 브라우저 검사에서 서비스 링크, 검색, 캔버스 이동, 모바일 너비를 확인한다.
+
 ## 프로젝트 연혁 및 현재 상태 (2026-12-02)
 
 - [개발 연혁 및 버전별 상세 변경 이력](CHANGELOG.md) — 2026-10-18 최초 커밋부터 날짜별 변경·PR·자동 동기화 기록 및 원본 커밋 링크.
