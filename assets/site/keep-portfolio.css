@@ -1,5 +1,5 @@
 #keep121,#ideas{scroll-margin-top:88px}
-#keep121{margin-top:44px;color:#1a3836;overflow-wrap:anywhere}
+#keep121{margin-top:32px;color:#1a3836;overflow-wrap:anywhere}
 #keep121 h2,#keep121 h3,#keep121 h4,#keep121 p,#keep121 ol{margin:0}
 #keep121 h2{margin:.15em 0 .38em;letter-spacing:-.045em}
 #keep121 .keep-intro p{max-width:47em;color:#465951;line-height:1.75}
@@ -35,3 +35,12 @@
 @media(max-width:900px){#keep121 .keep-case{grid-template-columns:1fr}#keep121 .keep-groups{gap:16px}}
 @media(max-width:720px){#keep121 .keep-groups{grid-template-columns:1fr;gap:23px}#keep121 .keep-related b{flex-basis:100%}#keep121 .keep-plan nav{column-gap:14px}#keep121 li{padding-left:34px}#keep121 .keep-case{margin:20px 0 28px}#keep121 .keep-intro h2{font-size:1.58rem}}
 @media(max-width:420px){#keep121 .keep-plan nav a:first-child{width:100%;justify-content:center}#keep121 .keep-plan nav{justify-content:space-between}#keep121 .keep-plan,#keep121 .keep-question{padding:21px 17px}}
+
+/* Keep the existing idea-lab shortcuts distinct and easy to tap. */
+[data-professional-links] .jh-studio-shortcuts{display:flex;align-items:center;gap:3px 24px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #cdd8cf;font-size:.96rem}
+[data-professional-links] .jh-studio-shortcuts strong{color:#354f4b}
+[data-professional-links] .jh-studio-shortcuts a{display:flex;align-items:center;min-height:44px;color:#085f55;text-decoration:underline;text-underline-offset:5px}
+[data-professional-links] .jh-studio-shortcuts a:focus-visible{outline:3px solid #b46122;outline-offset:3px}
+.page-hero .btn-primary{background:#86652f}
+.page-hero .btn-primary:hover{background:#735323}
+@media(max-width:650px){[data-professional-links] .jh-studio-shortcuts{display:grid;gap:0;padding:18px 0 9px}[data-professional-links] .jh-studio-shortcuts a{justify-content:space-between}[data-professional-links] .jh-studio-shortcuts a:after{content:"→";margin-left:10px}}
