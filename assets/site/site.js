@@ -125,14 +125,18 @@ const ideaCard = (it, th) => `
     </div>
   </a>`;
 
+R.keepPortfolio = async el => {
+  const [{default: render}, data] = await Promise.all([import("./keep-portfolio.js"), json("content/keep-portfolio.json")]);
+  render(el, data);
+};
 R.ideas = async el => {
   const { themes, ideas, featured } = await json("content/ideas.json");
   const chips = [["all", "전체", ideas.length], ...Object.entries(themes).map(([k, t]) => [k, t.name, ideas.filter(i => i.theme === k).length])];
   el.innerHTML = `
-    <a class="idea-featured" href="${esc(featured.href)}">
+    ${document.getElementById("keep121") ? "" : `<a class="idea-featured" href="${esc(featured.href)}">
       <img src="${photo(featured.img)}" alt="" loading="lazy">
       <div><span class="card-kicker">${esc(featured.stage)} · 아이디어에서 사업으로</span><h3>${esc(featured.title)}</h3><p>${esc(featured.one)}</p></div>
-    </a>
+    </a>`}
     <div class="idea-filter" role="toolbar" aria-label="테마로 거르기">${chips.map(([k, n, c], i) =>
       `<button data-f="${k}" aria-pressed="${i === 0}"${k !== "all" ? ` style="--tc:${themes[k].color}"` : ""}>${esc(n)} <small>${c}</small></button>`).join("")}</div>
     <div class="idea-grid">${ideas.map(it => ideaCard(it, themes[it.theme])).join("")}</div>`;
