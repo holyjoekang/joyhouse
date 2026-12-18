@@ -1,5 +1,5 @@
 const root = document.querySelector('.atlas');
-const path = name => 'assets/photos/china-2026/' + name + '.webp';
+const path = name => 'assets/photos/' + (name.startsWith('my-')?'malaysia':'china') + '-2026/' + name + '.webp';
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const two = n => String(n).padStart(2,'0');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +44,7 @@ function issue(data) {
         <a class="atlas-open"></a>
       </div>
     </section>
-    <nav class="atlas-index" aria-label="여행기 바로 가기">${trips.map((t,i)=>`<a href="#${t.id}"><span>${two(i+1)}　${esc(t.date.split('월')[0])}월</span>${esc(t.city)}</a>`).join('')}</nav>
+    <nav class="atlas-index" aria-label="여행기 바로 가기">${trips.map((t,i)=>`<a href="#${t.id}"><span><span class="atlas-no">${two(i+1)}　</span>${esc(t.date.split('월')[0])}월</span>${esc(t.city)}</a>`).join('')}</nav>
     <div class="atlas-body">${trips.map(chapter).join('')}</div>
     <section class="atlas-last"><div><div class="atlas-kicker">2026　 /　 여행을 마치며</div>
       <h2>의자 두 개를 더 놓고</h2><p>${esc(data.closing)}</p>
@@ -129,7 +129,7 @@ function issue(data) {
     globe.setTrip(current);
   }).catch(()=>{canvas.hidden=true;pause.hidden=true;});
 }
-read('content/travel-2026.json').then(issue).catch(()=>{
+read('content/travel-2026.json'+new URL(import.meta.url).search).then(issue).catch(()=>{
   const p=document.createElement('p');
   p.textContent='여행기를 불러오지 못했습니다. ';
   const retry=document.createElement('button');
