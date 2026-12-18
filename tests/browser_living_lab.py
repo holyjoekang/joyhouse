@@ -149,7 +149,7 @@ try:
    page.locator("#nav summary",has_text="서재와 글").click()
    expect(page.locator("#nav").get_by_role("link",name="나의 서재",exact=True)).to_be_visible()
   page.set_viewport_size({"width":1440,"height":980})
-  go("index.html")
+  go("index.html?season=christmas")
   # A small wheel notch advances one screen; a continuous gesture stays on its landing.
   page.mouse.move(720, 450)
   page.mouse.wheel(0, 20)

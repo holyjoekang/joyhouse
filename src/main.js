@@ -193,8 +193,9 @@ let xmas = null;
 const xmasLate = new Set();
 function xmasArea(id) { if (xmas) xmas.decorate(id); else xmasLate.add(id); }
 async function mountChristmas() {
-  const [season, cfg] = await Promise.all([data('content/season.json'), data('content/christmas-3d.json')]);
-  if (!cfg || !christmasOn(season)) return;
+  if (!christmasOn()) return;
+  const cfg = await data('content/christmas-3d.json');
+  if (!cfg) return;
   const boxes = Object.fromEntries(house.outdoor.filter(o => o.box).map(o => [o.id, o.box]));
   const x = createChristmas(scene, { ...cfg, boxes }, { ground: outdoorGround, collider, paths: { bukchon: BUKCHON_PATH, stream: BEND }, phone: engine.phone });
   await renderer.compileAsync(x.group, camera, scene).catch(() => {});
@@ -445,8 +446,6 @@ function afterFirstFrame() {
   setTimeout(() => site.gate.open(), 900);
   // 본채와 나머지 정원은 첫 화면이 뜬 뒤 차례로 들인다
   const grown = growWorld().catch(e => console.warn('grow', e));
-  grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
-  grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
   grown.then(() => mountChristmas()).catch(e => console.warn('christmas', e));
   // Load the city panorama after the first scene, without delaying controls or indoor textures.
   setTimeout(() => loadTravelRing().catch(e => console.warn('travel ring', e)), 2500);

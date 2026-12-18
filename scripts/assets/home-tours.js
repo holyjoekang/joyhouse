@@ -5,7 +5,7 @@ const chapters = [...document.querySelectorAll(".home-chapter")];
 
 // Page through the full-screen scenes with a wheel, including the poster fallback.
 const sceneSelector = ".season-hero, .garden-cover, .home-chapter";
-const stops = [...document.querySelectorAll(sceneSelector + ", .identity-strip")];
+const stops = [...document.querySelectorAll(sceneSelector + ", .identity-strip")].filter(el => el.offsetHeight);
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const wheelIdleMs = 180;
 let lastWheelTime = -Infinity;
@@ -13,7 +13,7 @@ let lastWheelTime = -Infinity;
 document.getElementById("main").addEventListener("wheel", event => {
   if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.altKey || event.deltaY <= Math.abs(event.deltaX) ||
-      event.target.closest(".garden-guide[open]")) {
+      event.target.closest(".garden-guide[open],dialog") || document.documentElement.hasAttribute("data-front")) {
     lastWheelTime = -Infinity;
     return;
   }

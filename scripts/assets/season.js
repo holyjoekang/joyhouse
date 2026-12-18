@@ -1,5 +1,4 @@
-// Seasonal home: hero text and art come from content/season.json. The theme id is chosen in
-// <head> (month or ?season=) so CSS can style the page before this module runs.
+// The original illustrated tour is opt-in. Only the weather cover follows the calendar.
 const root = document.documentElement;
 const hero = document.getElementById("season-hero");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -284,7 +283,7 @@ function renderArt(theme) {
   if (!holder) return;
   const draw = () => {
     const wide = holder.clientWidth / Math.max(1, holder.clientHeight) > 1.05;
-    const body = theme.art === "christmas" ? christmasArt(wide, !reduced.matches, theme.banner) : starlightArt();
+    const body = theme.art === "christmas" ? christmasArt(wide, !reduced.matches && !root.hasAttribute("data-front"), theme.banner) : starlightArt();
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 1600 900");
     svg.setAttribute("preserveAspectRatio", wide ? "xMidYMid slice" : "xMidYMax slice");
@@ -319,11 +318,54 @@ function immerse() {
 async function start() {
   immerse();
   const data = await loadThemes();
-  if (!data) { root.dataset.seasonReady = ""; return; }
-  const id = root.dataset.season;
-  const theme = {...data.default, ...(data.themes.find(t => t.id === id) || {})};
+  if (!data) {
+    root.removeAttribute("data-front");
+    root.dataset.seasonReady = "";
+    renderArt({art:"starlight"});
+    return;
+  }
+  const front = root.hasAttribute("data-front");
+  const date = new Date(Date.now()+9*3600000).toISOString().slice(5,10);
+  const current = data.themes.find(t => t.dates ? t.dates.includes(date) : t.months?.includes(+date.slice(0,2)));
+  const choice = front ? current : data.themes.find(t => t.id === root.dataset.season);
+  const theme = {...data.default, ...choice};
+  const links = document.querySelectorAll(".home-chapter .hub-tour-hub");
+  if (!front && choice) links.forEach(a => a.search = "?season=" + choice.id);
+  if (front) {
+    root.dataset.cover = theme.id;
+    theme.lede = theme.homeLede || theme.lede;
+    theme.cta = "3D 정원 산책";
+    theme.secondary = {href:"#themes", label:"특집 테마"};
+    const go = hero.querySelector(".hero-cta");
+    go.href = "index.html?season=none#garden-frame";
+    go.querySelector("b").textContent = "→";
+    const scroll = hero.querySelector(".hero-scroll");
+    scroll.href = "#identity-title";
+    scroll.textContent = "토리아빠 소개";
+  }
   applyCopy(theme);
-  renderArt(theme);
+  if (front && theme.title.startsWith("토리의 ")) {
+    const prefix = document.createElement("span");
+    prefix.textContent = "토리의 ";
+    hero.querySelector("h1").replaceChildren(prefix,theme.title.slice(4));
+  }
   root.dataset.seasonReady = "";
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      const card = entry.target, special = data.themes.find(t => t.id === card.dataset.special);
+      const art = special.art === "christmas" ? christmasArt(true,false,special.banner) : starlightArt();
+      const thumb = art.replace(/(xm-|sl-)/g, "preview-"+special.id+"-$1");
+      card.querySelector(".special-art").innerHTML = '<svg aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">'+thumb+'</svg>';
+      observer.unobserve(card);
+    }
+  }, {rootMargin:"300px"});
+  document.querySelectorAll("[data-special]").forEach(card => observer.observe(card));
+  if (!front) return renderArt(theme);
+  // Keep the illustration visible if WebGL or the module itself is unavailable.
+  renderArt({...theme, decorations:[]});
+  try {
+    const {weather} = await import("./weather.js");
+    weather(hero, data, theme, sleighGroup);
+  } catch { /* The original illustrated cover remains usable. */ }
 }
 start();

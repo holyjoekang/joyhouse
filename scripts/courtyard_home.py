@@ -102,12 +102,12 @@ def season_data():
     return json.loads((Path(__file__).resolve().parents[1] / "content/season.json").read_text(encoding="utf-8"))
 
 def season_boot(season):
-    """Pick the theme before first paint: ?season=<id|none> wins, otherwise the current month."""
+    """Full tours are opt-in, even in December. Keep old deep links usable."""
     import json
-    months = json.dumps({t["id"]: t["months"] for t in season["themes"]}, separators=(",", ":"))
-    return ('<script>(()=>{const t=' + months + ',q=new URLSearchParams(location.search).get("season"),'
-            'm=new Date().getMonth()+1,s=q&&(q in t||q==="none")?q:Object.keys(t).find(k=>t[k].includes(m));'
-            'if(s&&s!=="none")document.documentElement.dataset.season=s})()</script>')
+    ids = json.dumps([t["id"] for t in season["themes"]])
+    return ('<script>(()=>{const ids=' + ids + ',q=new URLSearchParams(location.search).get("season"),'
+            'd=document.documentElement.dataset;if(ids.includes(q))d.season=q;'
+            'else if(q!=="none"&&!/^#(chapter-|room-|garden-)/.test(location.hash))d.front=""})()</script>')
 
 def season_hero(season):
     """First screen. Text is the default theme; season.js swaps in the active theme and draws the art."""
@@ -115,7 +115,36 @@ def season_hero(season):
     return f'''<section class="season-hero" id="season-hero" aria-labelledby="hero-title"><div class="hero-art" aria-hidden="true"></div>
 <div class="hero-copy"><p class="hero-eyebrow">{escape(d["eyebrow"])}</p><h1 id="hero-title">{escape(d["title"])}</h1>
 <p class="hero-lede">{escape(d["lede"])}</p><div class="hero-actions"><a class="hero-cta" href="#garden-frame"><span>{escape(d["cta"])}</span> <b aria-hidden="true">↓</b></a><a class="hero-secondary" href="{escape(d["secondary"]["href"], quote=True)}">{escape(d["secondary"]["label"])}</a></div></div>
-<a class="hero-scroll" href="#garden-frame">아래로 · 3D 정원</a></section>'''
+<a class="hero-scroll" href="#garden-frame">아래로 · 3D 정원</a>
+<div class="sky-bar" hidden>
+<div class="sky-place"><button type="button" id="place" aria-haspopup="dialog"><span aria-live="polite"></span> <i></i></button>
+<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></div>
+<div id="skies" role="group" aria-label="날씨 미리보기"></div>
+<button type="button" id="motion" aria-label="움직임 멈춤"></button>
+</div>
+<dialog id="locations" aria-labelledby="location-title"><form method="dialog"><h2 id="location-title">날씨 지역 설정</h2>
+<button aria-label="닫기">×</button></form><p>선택한 도시만 이 기기에 저장합니다.</p><div></div></dialog>
+</section>'''
+
+
+def specials(season, registry):
+    """Archive links are plain HTML so even a slow connection can enter a tour."""
+    names = dict(registry["navigation"]) | {"learn.html": "배움"}
+    cards = []
+    for theme in season["themes"]:
+        key = theme["id"]
+        if not key.isascii() or not key.replace("-", "").isalnum() or key == "none":
+            raise ValueError(f"Invalid season id: {key}")
+        query = "?season=" + key
+        url = "index.html" + query
+        links = "".join(f'<a href="{url}#chapter-{k}">{escape(names[k+".html"])}</a>' for k in CHAPTERS)
+        if theme.get("village"):
+            links += f'<a href="{escape(theme["village"])}{query}">3D 마을 ↗</a>'
+        cards.append(f'''<article data-special="{key}"><a class="special-art" href="{url}" aria-label="{escape(theme["title"])} 보기"></a>
+<div><h3>{escape(theme["title"])}</h3><p>{escape(theme["lede"])}</p>
+<a class="special-start" href="{url}">{escape(theme["name"])} 특집 처음부터 보기 →</a>
+<nav aria-label="{escape(theme["name"])} 장면"><a href="{url}#garden-frame">3D 정원</a>{links}</nav></div></article>''')
+    return '<section id="themes" tabindex="-1"><h2>특집 테마</h2>' + "".join(cards) + '</section>'
 
 
 CHAPTERS = ["about", "journal", "travel", "work", "faith", "lab", "learn"]  # menu order

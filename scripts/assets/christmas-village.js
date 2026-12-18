@@ -5,11 +5,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // 배치는 content/christmas-3d.json(거리 선·구역)에서 읽는다. 모든 장식은 종류별 InstancedMesh 하나,
 // 전구와 눈은 Points 하나씩이라 장식이 수백 개여도 그리기 호출은 열 몇 번뿐이다. 눈은 셰이더가 떨어뜨려 CPU를 쓰지 않는다.
 
-export function christmasOn(season) {
-  const q = new URLSearchParams(location.search).get('season');
-  if (q) return q === 'christmas';
-  const months = (season?.themes || []).find(t => t.id === 'christmas')?.months || [12];
-  return months.includes(new Date().getMonth() + 1);
+export function christmasOn() {
+  return new URLSearchParams(location.search).get('season') === 'christmas';
 }
 
 const C = { green: 0x3f9a5c, deep: 0x2e7a4c, spruce: 0x3a7a78, snow: 0xf4f8ff, trunk: 0x6b4a2f, gold: 0xffd45c, red: 0xd8323c, blue: 0x3d7bd9, silver: 0xdfe6ef, orange: 0xff8a2a, black: 0x222222 };
