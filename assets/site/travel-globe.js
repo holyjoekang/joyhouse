@@ -1,7 +1,7 @@
 // A near-side perspective view of a unit sphere. The camera is close enough
-// for the horizon to frame East Asia. The local world atlas supplies the coastlines.
+// for the horizon to frame both East and Southeast Asia. The local world atlas supplies the coastlines.
 const rad=Math.PI/180, distance=1.155, horizon=1/distance, scale=Math.sqrt(distance**2-1);
-const radius=350, center=390;
+const radius=350, center=390, centerLat=21;
 const sin=Math.sin, cos=Math.cos;
 function xyz([lon,lat]){
   const a=lon*rad,b=lat*rad;
@@ -35,20 +35,20 @@ function gradient(g,stops,x=320,y=245){
 // samples the visible surface at every pixel, including near the curved limb.
 function surface(countries){
   const mask=document.createElement('canvas');
-  mask.width=1800;mask.height=1240;
+  mask.width=1800;mask.height=1440;
   const pen=mask.getContext('2d');
   for(const c of countries){
     for(const ring of c.rings){
-      if(!ring.some(([x,y])=>x>57&&x<172&&y>-5&&y<72)) continue;
+      if(!ring.some(([x,y])=>x>57&&x<172&&y>-18&&y<72)) continue;
       const outline=ring.map(([x,y])=>[(x-58)*16,(72-y)*16]);
-      line(pen,outline,'#89aea5',1.2,c.name==='China'?'#44796f':'#315e60');
+      line(pen,outline,'#89aea5',1.2,['China','Malaysia'].includes(c.name)?'#44796f':'#315e60');
     }
   }
   const pixels=pen.getImageData(0,0,mask.width,mask.height).data;
   const base=document.createElement('canvas');
   base.width=base.height=center*2;
   const g=base.getContext('2d'), dest=g.createImageData(base.width,base.height);
-  const tilt=34*rad;
+  const tilt=centerLat*rad;
   for(let j=-radius;j<=radius;j++) for(let i=-radius;i<=radius;i++){
     const r2=(i*i+j*j)/(radius*radius);
     if(r2>1)continue;
@@ -79,7 +79,7 @@ function arc(a,b){
   });
 }
 export function mount(canvas,pause,trips,places,countries,reduced,advance){
-  const ctx=canvas.getContext('2d'), base=surface(countries), project=camera(114,34);
+  const ctx=canvas.getContext('2d'), base=surface(countries), project=camera(114,centerLat);
   const nodes=Object.fromEntries(Object.entries(places).map(([name,p])=>[name,project(xyz(p))]));
   const paths=trips.map(t=>t.route.slice(1).map((name,j)=>arc(places[t.route[j]],places[name]).map(project)));
   let visible=false,paused=reduced.matches,timer=0,last=0,frame=0,index=0;
@@ -99,15 +99,15 @@ export function mount(canvas,pause,trips,places,countries,reduced,advance){
       line(ctx,p,'#ffcf8177',3);
       if(i<=active)line(ctx,i===active?p.slice(0,step+1):p,'#ffdf92',4);
     });
-    const focus=[trip.route[0],trip.route[1]];
-    if(index===4)focus.push('청두');
+    const focus=trip.labels || trip.route.slice(0,2);
     for(const name of new Set(trip.route)){
       const [x,y,z]=nodes[name];
       if(z<horizon)continue;
       circle(ctx,x,y,7,'#ffdb96','#ffefc7');
       if(!focus.includes(name))continue;
       circle(ctx,x,y,14+3*sin(timer/280),'#ffce6c20','#ffce6c99');
-      const east=name==='인천', up=name==='청두'||name==='다롄'||east;
+      const east=name==='인천'||name==='쿠알라룸푸르';
+      const up=['청두','다롄','인천','페낭'].includes(name);
       const tx=x+(east?20:-21), ty=y+(up?-22:41);
       ctx.font='bold 30px "Noto Sans KR",sans-serif';ctx.textAlign=east?'left':'right';
       ctx.strokeStyle='#112f39';ctx.lineWidth=8;ctx.lineJoin='round';

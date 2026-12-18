@@ -14,7 +14,7 @@ def build(read, write, load, hub_tour, base):
     hub = re.sub(r'<!-- issue:start -->.*?<!-- issue:end -->', '', hub, flags=re.S)
     banner = f'''<!-- issue:start --><a class="atlas-banner" href="{name}">
 <img src="{cover}" alt="" fetchpriority="high"><div><small>2026 여행 특집</small><strong>{escape(data['title'])}</strong>
-<span>윈난의 새벽부터 청두의 식탁까지</span></div><b>사진 여행 떠나기 →</b></a><!-- issue:end -->'''
+<span>중국과 말레이시아에서 보낸 34일</span></div><b>사진 여행 떠나기 →</b></a><!-- issue:end -->'''
     hub, n = re.subn(r'<!-- joyhouse:hub-tour -->.*?<!-- /joyhouse:hub-tour -->',
                      lambda _: banner+'<!-- joyhouse:hub-tour -->'+hub_tour('travel')+'<!-- /joyhouse:hub-tour -->', hub, flags=re.S)
     assert n == 1
