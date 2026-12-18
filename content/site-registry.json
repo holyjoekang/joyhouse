@@ -184,6 +184,12 @@
       "summary": "도시와 사람을 만나며 넓어진 시선."
     },
     {
+      "href": "travel-2026.html",
+      "title": "2026 여행 특집 · 다섯 번의 중국",
+      "group": "travel",
+      "summary": "윈난에서 충칭, 다롄(대련), 웨이하이를 거쳐 다시 충칭과 청두까지. 26일의 여행을 사진 22장과 3D 지구본으로 돌아봅니다."
+    },
+    {
       "href": "china.html",
       "title": "중국관",
       "group": "travel",
@@ -285,6 +291,10 @@
       ]
     ],
     "travel.html": [
+      [
+        "travel-2026.html",
+        "2026 여행 특집 · 다섯 번의 중국"
+      ],
       [
         "china.html",
         "중국관"
