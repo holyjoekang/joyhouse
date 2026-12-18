@@ -1,4 +1,11 @@
 # Joyhouse — Toripapa-house
+## 2026-12-19 · 여행 특집 [다섯 번의 중국](https://holyjoekang.github.io/joyhouse/travel-2026.html)
+
+- 여행·중국 첫 화면과 토리의 첫 정거장, 메뉴, 통합 검색, 사이트맵에 연결한다. 다섯 여정의 일수는 출발일과 도착일을 포함한다.
+- 원고와 사진 순서, 원문 글 번호, 주요 지점 좌표는 [여행 데이터](content/travel-2026.json)에서 관리한다. 사진은 토리아빠가 네이버 블로그에 공개한 여행 사진 22장을 WebP로 변환해 저장했다. 원본 일지와 비공개 링크는 배포하지 않는다.
+- ChatGPT가 원고 편집, 사진 선별, 화면과 3D 경로 구현을 도왔다. 지구본은 기존 data/world_land.json의 경계를 이용하며 실제 항로와 교통수단을 표시하지 않는다.
+- python scripts/build_living_lab.py 실행 후 python scripts/upgrade_site_discovery.py로 검색 엔진용 사이트맵을 생성한다.
+
 ## 2026-12-17 · 아이디어 랩과 Keep121
 
 [아이디어 랩](https://holyjoekang.github.io/joyhouse/ideas.html#keep121)의 기존 36개 캔버스 앞에 9개 서비스의 쓰임과 검증할 사업 모델을 추가했다. KeepSignal의 해외영업 수업은 [실험 계획](https://holyjoekang.github.io/joyhouse/experiment.html?id=export-reply)과 연결된다. 서비스 설명과 계획은 [포트폴리오 데이터](content/keep-portfolio.json), 측정 기준은 [실험 기록](content/living-lab.json)에서 관리한다. 실적은 아직 미측정이다.

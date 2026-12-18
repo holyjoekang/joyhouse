@@ -4,6 +4,7 @@ from html import escape
 import json
 import re
 import site_chrome
+import build_travel_2026
 from courtyard_home import specials
 from build_lifeon_research import build as build_lifeon_research
 from courtyard_home import home_chapters, hub_head, garden_hero, home_footer, home_header, identity_strip, menu_groups, season_boot, season_hero
@@ -282,6 +283,7 @@ def main():
  generate_pages(data,registry); generate_navigation(registry); generate_downloads(data)
  update_discovery(registry); update_making()
  build_keep_section()
+ build_travel_2026.build(read, write, load, hub_tour, BASE)
  build_idea_search_index()
  build_lifeon_research()
  site_chrome.apply()  # one footer and font set on every page
