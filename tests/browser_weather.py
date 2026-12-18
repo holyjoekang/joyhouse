@@ -23,9 +23,14 @@ def check(page):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda msg: errors.append(msg.text) if "Shader Error" in msg.text else None)
     page.context.route("https://fonts.**/*", lambda r: r.abort())
-    page.route("https://api.open-meteo.com/**", lambda r: r.fulfill(json={"current":{
-        "weather_code":61 if "latitude=35.18" in r.request.url else 0,
-        "is_day":0, "temperature_2m":-3, "wind_speed_10m":8}}))
+    def report(route):
+        # Include a cold API response while the renderer is downloading.
+        from time import sleep
+        sleep(1.2)
+        route.fulfill(json={"current":{
+            "weather_code":61 if "latitude=35.18" in route.request.url else 0,
+            "is_day":0, "temperature_2m":-3, "wind_speed_10m":8}})
+    page.route("https://api.open-meteo.com/**", report)
     page.clock.set_fixed_time("2026-12-18T13:00:00Z")
     page.goto(base)
     hero = page.locator("#season-hero")

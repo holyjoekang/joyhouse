@@ -80,7 +80,7 @@ export function weather(hero, data, theme, sleigh) {
     clearTimeout(timer);
     request?.abort();
     const controller = request = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6500);
+    const timeout = setTimeout(() => controller.abort(), 15000);
     const [lat,lon] = data.cities[city];
     pending = true;
     paint();
@@ -106,7 +106,7 @@ export function weather(hero, data, theme, sleigh) {
   }
   document.addEventListener("visibilitychange", () => {if (!document.hidden) refresh();});
   window.addEventListener("online",refresh);
-  refresh();
+  const initialWeather = refresh();
   function play() {
     pause.innerHTML = icon(paused ? "M7 4v16l13-8Z" : "M8 5v14M16 5v14");
     pause.title = paused ? "움직임 재생" : "움직임 멈춤";
@@ -120,7 +120,11 @@ export function weather(hero, data, theme, sleigh) {
   motion.addEventListener("change", () => {paused = motion.matches;play();});
   play();
   if (navigator.connection?.saveData || ["slow-2g","2g"].includes(navigator.connection?.effectiveType)) return;
-  import("./weather-scene.js").then(({mount}) => {
+  // Download in parallel. Give the network a chance to finish before synchronous
+  // WebGL driver startup, which can block fetch callbacks on a cold first visit.
+  const ready = Promise.race([initialWeather, new Promise(resolve => setTimeout(resolve, 2500))]);
+  import("./weather-scene.js").then(async ({mount}) => {
+    await ready;
     scene = mount(holder,festive,paused);
     if (festive) holder.insertAdjacentHTML("beforeend",'<svg class="flight" viewBox="-95 -100 310 165">'+sleigh()+'</svg>');
     paint();
