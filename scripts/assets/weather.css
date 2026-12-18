@@ -23,9 +23,29 @@ html[data-front] [data-sky=storm]{--sky:#120f2d;--air:#382a66;--haze:#8566ac;--g
 [data-front] .hero-art::after{background:linear-gradient(90deg,#07122887,transparent 59%),linear-gradient(0deg,#050e22cc,transparent 22%);z-index:1}
 [data-front] .hero-art canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 [data-front] .hero-art canvas:active{cursor:grabbing}
-[data-front] .hero-art.live>svg:not(.flight),[data-front] .hero-art:not(.live)>.flight{display:none}
-[data-front] .hero-art .flight{top:12%;left:46%;width:clamp(130px,14vw,230px);height:auto;overflow:visible;animation:drift 10s ease-in-out infinite alternate;pointer-events:none}
-@keyframes drift{from{transform:translate(-15%,10%) rotate(-8deg)}to{transform:translate(24%,-8%) rotate(-3deg)}}
+[data-front] .hero-art.live>svg{display:none}
+[data-front] .hero-art.live::before{background:radial-gradient(ellipse 23% 3% at 72% 87%,#010922bb,transparent),radial-gradient(ellipse 58% 13% at 66% 84%,var(--glow),transparent 75%),radial-gradient(ellipse 50% 12% at 62% 27%,#43ebd92b,transparent)}
+[data-front] .hero-art.live::after{background:radial-gradient(circle at 88% var(--sun-y,18%),#fffde8 0 2.3vw,#ffda8166 2.4vw,transparent 8vw),linear-gradient(90deg,#07122887,transparent 59%),linear-gradient(0deg,#050e22cc,transparent 22%);z-index:0}
+[data-front] .hero-art.live canvas{z-index:1}
+[data-front] [data-phase=night] .hero-art.live::after{background:radial-gradient(circle at 89% 19%,#f0faff 0 2vw,#88c5ef70 2.1vw,transparent 7vw),linear-gradient(90deg,#07122887,transparent 59%),linear-gradient(0deg,#050e22cc,transparent 22%)}
+[data-front] [data-phase=dusk][data-light=morning]{--air:#405783;--haze:#ffbe86}
+[data-front] [data-phase=night] .hero-art:not(.live) svg{background:#08112e}
+[data-front] .hero-art:not(.live) svg>rect:first-of-type{opacity:.15}
+[data-front] [data-phase=day] .hero-art .stars{opacity:.08}
+[data-front] [data-phase=day] .hero-art .aurora{display:none}
+[data-front] .hero-art .depth-far{animation:parallax 14s ease-in-out infinite alternate}
+[data-front] .hero-art:not(.live)::after{background:linear-gradient(90deg,#06142bc7 5%,#0e183649 49%,transparent 75%),linear-gradient(0deg,#061630c9,transparent 18%)}
+[data-front] [data-phase=day] .hero-art:not(.live) .depth-far{opacity:.64}
+[data-front] [data-phase=day] .hero-art:not(.live) svg>circle{fill:#ffe47c}
+[data-front] [data-phase=day] .hero-art:not(.live) svg>circle:first-of-type{opacity:.14}
+[data-front] .hero-art:not(.live) svg .sleigh{filter:drop-shadow(0 5px 6px #21173444)}
+[data-front] .hero-art .depth-tree{animation:parallax 14s ease-in-out infinite alternate;--travel:9px}
+[data-front] .hero-art .depth-town{animation:parallax 14s ease-in-out infinite alternate;--travel:16px}
+[data-front] .hero-art .depth-near{animation:parallax 14s ease-in-out infinite alternate;--travel:32px}
+[data-front] .hero-art .sleigh-body{animation:lift 8s ease-in-out infinite alternate}
+[data-front] .hero-art .bulb{filter:drop-shadow(0 0 7px var(--c));animation-duration:1.65s}
+@keyframes parallax{from{transform:translateX(calc(-1 * var(--travel,4px)))}to{transform:translateX(var(--travel,4px))}}
+@keyframes lift{from{transform:scale(.71)}to{transform:scale(1.35)}}
 [data-front] .hero-art.live{background:radial-gradient(ellipse 42% 10% at 92% 31%,#ffeae42b,transparent),radial-gradient(ellipse 40% 7% at 59% 67%,#fadff538,transparent)}
 [data-front] :is([data-sky=fog],[data-sky=cloud],[data-sky=storm]) .hero-art::after{
   background:linear-gradient(90deg,#0b1b33aa,transparent 70%),linear-gradient(0deg,#091631d9,transparent 22%),
@@ -99,7 +119,9 @@ html[data-front] [data-sky=storm]{--sky:#120f2d;--air:#382a66;--haze:#8566ac;--g
   html[data-front] .season-hero{--edge:5%;min-height:740px}
   [data-front] .hero-art::after{background:linear-gradient(0deg,#071329eb 0%,#07132955 40%,transparent 60%)}
   [data-front] .hero-art::before{background:radial-gradient(ellipse 35% 3% at 50% 52%,#000a26bf,transparent),radial-gradient(ellipse 60% 24% at 50% 35%,var(--glow),transparent)}
-  [data-front] .hero-art .flight{width:24%;top:12%;left:6%}
+  [data-front] .hero-art.live::after{background:linear-gradient(0deg,#071329eb 0%,#07132955 40%,transparent 60%)}
+  [data-front] .hero-art:not(.live)::after{background:linear-gradient(0deg,#061329 2%,#081533dc 32%,#06132855 53%,transparent 64%)}
+  [data-front] .hero-art:not(.live)>svg{height:68%;mask-image:linear-gradient(#000 65%,transparent)}
   [data-front] .hero-copy{top:53%;bottom:auto;left:5%;width:90%;text-align:center;transform:none}
   [data-front] .hero-eyebrow{font-size:12px;margin-bottom:9px;justify-content:center}
   [data-front] .hero-eyebrow::before{display:none}

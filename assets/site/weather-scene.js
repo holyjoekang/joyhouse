@@ -10,10 +10,12 @@ function randomSequence() {
 function village(festive,month) {
   const group = new T.Group(), rand = randomSequence();
   const box = new T.BoxGeometry(), sphere = new T.SphereGeometry(1,12,9);
+  const bead = new T.IcosahedronGeometry(1,0);
   const cone = new T.ConeGeometry(1,1,12), drum = new T.CylinderGeometry(1,1,1,64);
   const taper = new T.CylinderGeometry(.36,1,1,12);
   const batches = new Map(), glow = [];
   const ivory = 0xfff1ce, gold = 0xffb63c, snow = 0xf5fcff, wood = 0x612f2f, ink = 0x192039;
+  const bulbs = [0xff355e,0xffec8b,0x57e6ff,0x4af9ba,0xff76c5,0xffc142];
   const frame = new T.Object3D(), part = new T.Object3D();
   function place(x=0,y=0,z=0,turn=0,s=1) {
     frame.position.set(x,y,z);
@@ -30,7 +32,7 @@ function village(festive,month) {
     if (!batches.has(geo)) batches.set(geo,[[],[]]);
     batches.get(geo)[+lit].push({matrix,color});
   }
-  const ball = (c,x,y,z,r,lit=false) => put(sphere,c,x,y,z,r,r,r,0,lit);
+  const ball = (c,x,y,z,r,lit=false) => put(r*frame.scale.x<.087?bead:sphere,c,x,y,z,r,r,r,0,lit);
   function light(x,y,z,size) {
     const p = new T.Vector3(x,y,z).applyMatrix4(frame.matrix);
     glow.push(p.x,p.y,p.z,size*frame.scale.x);
@@ -64,7 +66,7 @@ function village(festive,month) {
       put(box,roof,.51*side,1.8,0,1.53,.17,1.81,a);
       for (let i=0;i<8;i++) {
         const u = i*.126;
-        ball(i%2?gold:ivory,u*side,2.14-u,.91,.038,true);
+        ball(bulbs[i%bulbs.length],u*side,2.14-u,.91,.05,true);
         light(u*side,2.14-u,.91,.32);
       }
       put(box,wood,side*.72,.66,.68,.11,1.34,.09);
@@ -85,6 +87,12 @@ function village(festive,month) {
     ball(wood,0,1.58,.68,.242);
     ball(ivory,0,1.58,.82,.18,true);
     light(0,1.58,.9,.95);
+    // Spruce wreaths and ribbon on both lit doors.
+    for(let i=0;i<18;i++){
+      const a=i*tau/18;
+      ball(i%3?0x147753:0xd71338,.13*Math.sin(a),.7+.13*Math.cos(a),.812,.046);
+    }
+    for(const s of [-1,1]) put(sphere,0xef1c39,s*.068,.86,.845,.079,.05,.05,s*.4);
   }
   function hanok(x,z,turn,scale) {
     place(x,floor,z,turn,scale);
@@ -161,9 +169,12 @@ function village(festive,month) {
       for (let k=0;k<n;k++) {
         const a = k*tau/n+i, u = Math.sin(a), v=Math.cos(a);
         const x=r*.99*u, z=r*.99*v, b=y+.021+.019*Math.cos(4*a);
-        ball(k%3 ? 0xffd277 : 0xfffbe3,x,b,z,.009,true);
-        light(x,b,z,.10);
-        if (!(k%2)) ball([0xe21b38,0xffb322,0x3486d3,0xd83267][Math.floor(rand()*4)],x*.95,b+.035,z*.95,.018);
+        ball(k%3 ? 0xffd277 : 0xfffbe3,x,b,z,.011,true);
+        light(x,b,z,.139);
+        if (!(k%2)) {
+          ball(bulbs[(i+k)%bulbs.length],x*.95,b+.037,z*.95,.022,true);
+          light(x*.98,b+.044,z*.98,.105);
+        }
       }
     }
     if (main) {
@@ -179,6 +190,30 @@ function village(festive,month) {
   }
   for (const p of [[-2.34,-.83,2.1],[-1.94,-1.49,2.5],[2.33,-.72,2.31],[1.95,-1.45,2.68],[-.44,-2.34,2.92],[.4,-2.35,2.35],[-2.18,1.03,1.05],[2.12,1.15,1.29]]) pine(...p);
   if (festive) pine(0,-.17,3.64,true);
+  if (festive) {
+    // Festoon lights between the eaves and along the rim of the music box.
+    place();
+    for(const side of [-1,1]) {
+      for(let i=0;i<22;i++){
+        const u=i/21,x=side*(.48+1.69*u),y=1.14-.49*u-.34*Math.sin(u*Math.PI),z=.48+.15*u;
+        ball(bulbs[i%6],x,y,z,.039,true);
+        light(x,y,z,.34);
+        if (i<21) put(box,gold,x+side*.04,y-.012,z+.004,.11,.012,.016,-side*(.26+.52*Math.cos(u*Math.PI)));
+      }
+      // Candy canes with curved tops beside the front path.
+      place(side*1.27,floor,2.015);
+      for(let k=0;k<19;k++) {
+        const a=Math.max(0,k-10)*Math.PI/8;
+        ball(k%4<2?0xd41b3d:snow,.11*side*(1-Math.cos(a)),Math.min(k,10)*.055+.11*Math.sin(a),0,.046);
+      }
+      place();
+    }
+    for(let i=0;i<72;i++){
+      const a=i*tau/72,x=2.878*Math.sin(a),z=2.878*Math.cos(a),y=-1.82-.092*Math.cos(12*a);
+      ball(bulbs[i%6],x,y,z,.046,true);
+      light(x,y,z,.41);
+    }
+  }
   for (let i=0;festive && i<7;i++) {
     const a=rand()*tau;
     place(Math.cos(a)*1.11,floor,Math.sin(a)*.39+1.01,a,.17+.21*rand());
@@ -246,13 +281,13 @@ function lights(points) {
   geometry.setAttribute("diameter",new T.InterleavedBufferAttribute(buffer,1,3));
   return new T.Points(geometry,new T.ShaderMaterial({
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    uniforms:{pixels:{value:1},time:{value:0}},
+    uniforms:{pixels:{value:1},time:{value:0},strength:{value:1}},
     vertexShader:`
       attribute float diameter;
-      uniform float pixels,time;
+      uniform float pixels,time,strength;
       varying float pulse;
       void main(){
-        pulse=.8+.2*sin(time*2.+position.x*8.+position.y*21.);
+        pulse=strength*(.77+.23*sin(time*3.+position.x*8.+position.y*21.));
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
         gl_PointSize=diameter*pixels;
       }`,
@@ -336,6 +371,112 @@ function particles() {
   return points;
 }
 
+// Santa, harness and two reindeer. Coordinates are local to the sleigh.
+function sleighRide() {
+  const ride = new T.Group();
+  ride.name="santa";
+  const red=0xe01638, white=0xfff6dc, gold=0xffbc40, hide=0xa55929, dark=0x372028;
+  const sphere=new T.SphereGeometry(1,12,9), block=new T.BoxGeometry(), cone=new T.ConeGeometry(1,1,14);
+  const part=new T.Object3D(), parts=new Map(), moving=[];
+  function shape(geometry,c,x,y,z,w,h,d,a=0,lit=false,leg=0) {
+    part.position.set(x,y,z);
+    part.scale.set(w,h,d);
+    part.rotation.z=a;
+    part.updateMatrix();
+    if(!parts.has(geometry))parts.set(geometry,[[],[]]);
+    parts.get(geometry)[+lit].push({matrix:part.matrix.clone(),c,leg});
+  }
+  const ball=(c,x,y,z,r,lit=false)=>shape(sphere,c,x,y,z,r,r,r,0,lit);
+  // Red lacquered sleigh with brass runners, parcels, hat and beard.
+  shape(block,red,-1.03,-.11,0,1.35,.36,.68);
+  for(const s of [-1,1]){
+    shape(block,gold,-.93,-.37,.29*s,1.63,.054,.06,0,true);
+    shape(block,gold,-.09,-.28,.29*s,.25,.062,.06,.78,true);
+    shape(block,gold,-1.03,.065,.349*s,1.38,.053,.05,0,true);
+    shape(block,red,-1.61,.17,.28*s,.18,.54,.13,.38);
+    ball(gold,-1.71,.43,.28*s,.062,true);
+    for (const x of [-1.38,-.64]) shape(block,gold,x,-.31,.29*s,.045,.16,.05);
+    for(let i=0;i<5;i++)ball(white,-1.52+i*.242,-.1,.35*s,.038,true);
+    shape(block,0xffbc43,-1.34,.26,.1*s,.38,.42,.3);
+    shape(block,0x10885d,-1.34,.26,.26*s,.08,.43,.04);
+  }
+  ball(red,-.83,.32,0,.357);
+  ball(0xffc38b,-.77,.77,0,.273);
+  ball(white,-.61,.61,.04,.202);
+  ball(0xff9b75,-.51,.77,.061,.072);
+  for(const s of [-1,1]){
+    ball(dark,-.589,.812,s*.16,.034);
+    shape(sphere,red,-.56,.368,.244*s,.25,.102,.104,.37);
+    ball(white,-.39,.432,.24*s,.094);
+    ball(0x16473f,-.31,.47,.24*s,.09);
+  }
+  shape(cone,red,-.89,1.094,0,.294,.55,.28,.55);
+  shape(sphere,white,-.8,.953,0,.318,.083,.297,.14);
+  ball(white,-1.05,1.317,0,.10);
+  for(let i=0;i<2;i++) {
+    const x=.38+i*1.32,y=.08+i*.19;
+    shape(sphere,hide,x,y,0,.46,.224,.192,.08);
+    shape(sphere,hide,x+.311,y+.265,0,.157,.34,.152,-.41);
+    shape(sphere,hide,x+.494,y+.532,0,.254,.183,.176);
+    ball(white,x-.43,y+.116,0,.094);
+    ball(i?0xff1a29:dark,x+.736,y+.515,0,i?.099:.069,!!i);
+    shape(sphere,red,x+.32,y+.272,0,.19,.066,.19,.32);
+    ball(gold,x+.45,y+.2,.103,.053,true);
+    for(const s of [-1,1]){
+      ball(dark,x+.524,y+.566,.153*s,.037);
+      shape(sphere,hide,x+.256,y+.62,.083*s,.153,.064,.09,-.47);
+      shape(block,0x753a16,x+.31,y+.845,.124*s,.05,.49,.058,.58);
+      shape(block,0x753a16,x+.338,y+.976,.124*s,.045,.25,.045,-.283);
+      shape(block,0x753a16,x+.197,y+.873,.124*s,.244,.046,.05,-.16);
+      // The paired legs pivot at the shoulder and hip.
+      for(const side of [-1,1]){
+        shape(sphere,hide,x+side*.275,y-.128,.098*s,.066,.237,.065,0,false,side*s);
+      }
+      shape(block,gold,x-.464,y+.033,.2*s,1.55,.018,.018,.124,true);
+    }
+  }
+  for(const [geo,sets] of parts)sets.forEach((items,lit)=>{
+    if(!items.length)return;
+    const mesh=new T.InstancedMesh(geo,lit?new T.MeshBasicMaterial():new T.MeshStandardMaterial(),items.length);
+    items.forEach(({matrix,c,leg},i)=>{
+      mesh.setMatrixAt(i,matrix);
+      mesh.setColorAt(i,new T.Color(c));
+      if(leg)moving.push({mesh,i,matrix,leg});
+    });
+    ride.add(mesh);
+  });
+  const trail=[2.441,.785,0,.88];
+  for(let i=0;i<57;i++)trail.push(-1.8-i*.044,Math.cos(i*1.58)*.12-.005*i,Math.sin(i*.6)*.09,.21*(1-i/63));
+  const sparks=lights(trail);
+  sparks.frustumCulled=false;
+  ride.add(sparks);
+  const pivot=new T.Matrix4(), offset=new T.Matrix4();
+  // Sweep across the sky and turn behind the village along an inclined ellipse.
+  return {ride,fly(t,camera,px,compact) {
+    const a=t*tau/22-.49, near=Math.cos(a), depth=(near+1)/2;
+    const w=camera.right-camera.left,h=camera.top-camera.bottom;
+    const sx=compact?.5+.41*Math.sin(a):.584+.364*Math.sin(a);
+    const sy=(compact?.203:.235)+.047*Math.sin(a*2)+.014*Math.cos(2.7*t)+.053*(1-depth);
+    const z=near*4.4;
+    const localY=camera.top-sy*h;
+    ride.position.set(camera.left+sx*w,localY*.967+z*.254,z*.967-localY*.254);
+    ride.rotation.set(-.145,a,-.086*Math.cos(a*2)+.068*Math.sin(2.7*t),"YXZ");
+    const size=Math.min(w*(compact?.075:.069),h*.102)*(.56+.44*depth);
+    ride.scale.setScalar(size);
+    sparks.material.uniforms.pixels.value=px*size;
+    sparks.material.uniforms.time.value=t;
+    for(const {mesh,i,matrix,leg} of moving){
+      const angle=leg*(.55+.53*Math.sin(7*t+matrix.elements[12]*.72));
+      offset.makeRotationZ(angle);
+      offset.setPosition(.2*Math.sin(angle),-.2*Math.cos(angle),0);
+      pivot.makeTranslation(matrix.elements[12],matrix.elements[13],matrix.elements[14]);
+      pivot.multiply(offset).scale(part.scale.set(.066,.237,.065));
+      mesh.setMatrixAt(i,pivot);
+      mesh.instanceMatrix.needsUpdate=true;
+    }
+  }};
+}
+
 export function mount(host, festive, paused) {
   const renderer = new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
   const canvas = renderer.domElement;
@@ -351,19 +492,24 @@ export function mount(host, festive, paused) {
   const back = new T.DirectionalLight(0x98cdff,2);
   back.position.set(-4,3,-5);
   scene.add(town,shell,bits,ambient,light,back);
+  const santa=festive ? sleighRide() : null;
+  if (santa) scene.add(santa.ride);
+  let compact=false,tilt=0,resolution=1,slow=0;
   let width,height,visible=true,failed=false,frame=0,last=0,time=0,drag=null,yaw=0,target=0,rest=0;
   function draw() {
-    town.rotation.y=yaw+.105*Math.sin(time*.44);
+    town.rotation.y=yaw+.265*Math.sin(time*.39);
+    town.rotation.x=tilt+.027*Math.cos(time*.53);
+    santa?.fly(time,camera,glow.pixels.value,compact);
     glow.time.value=drops.time.value=time;
     renderer.render(scene,camera);
   }
   function size() {
     width=host.clientWidth; height=host.clientHeight;
     if (!width || !height || failed) return;
-    const ratio=Math.min(devicePixelRatio,1.65,1750/Math.max(width,height));
+    const ratio=resolution*Math.min(devicePixelRatio,1.65,1750/Math.max(width,height));
     renderer.setPixelRatio(ratio);
     renderer.setSize(width,height,false);
-    const compact=matchMedia("(max-width: 760px), (max-aspect-ratio: 10/11)").matches;
+    compact=matchMedia("(max-width: 760px), (max-aspect-ratio: 10/11)").matches;
     const px=compact ? Math.min(width*.129,height*.058) : Math.min(width*.073,height*.099);
     const cx=width*(compact?.5:.718), cy=height*(compact?.326:.514);
     Object.assign(camera,{left:-cx/px,right:(width-cx)/px,top:cy/px,bottom:(cy-height)/px});
@@ -376,7 +522,13 @@ export function mount(host, festive, paused) {
     frame=0;
     if (!visible || paused || document.hidden || failed) return;
     if (now-last>=32) {
-      time+=Math.min(.08,(now-last)/1000);
+      const delta=now-last;
+      if(delta>65 && ++slow>=5 && resolution>.55){
+        resolution*=.72;
+        slow=0;
+        size();
+      }
+      time+=Math.min(.2,delta/1000);
       last=now;
       yaw+=(target-yaw)*.14;
       draw();
@@ -403,6 +555,7 @@ export function mount(host, festive, paused) {
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove",e=>{
+    if (!paused) tilt=(e.clientY/height-.5)*.136;
     if (drag) target=drag.yaw+(e.clientX-drag.x)*.009;
     else if (e.pointerType==="mouse" && !paused) target=rest+.6*(e.clientX/width-.68);
     if (paused && drag) {yaw=target;draw();}
@@ -418,10 +571,13 @@ export function mount(host, festive, paused) {
       const rain = sky==="rain" || sky==="storm";
       drops.mode.value=rain?2:sky==="snow"?1:0;
       drops.wind.value=Math.min(35,wind);
-      drops.count.value=rain?1450:sky==="snow"?900:sky==="clear"?530:160;
+      drops.count.value=rain?1450:sky==="snow"?900:sky==="clear"?(phase==="day"?85:720):160;
       ambient.color.set(rain?0xa3c4fe:sky==="fog"?0xffffff:0xddeaff);
       light.color.set(phase==="dusk"?0xffbb85:rain?0xb6d8ff:0xffebcf);
-      light.intensity=phase==="day"?2.45:1.87;
+      light.intensity=phase==="day"?2.75:phase==="night"?1.19:1.83;
+      light.position.x=phase==="day"?5:-4;
+      ambient.intensity=phase==="night"?1.05:1.65;
+      glow.strength.value=phase==="day"?.58:phase==="night"?1.65:1.14;
       if (!failed) draw();
     }
   };

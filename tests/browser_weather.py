@@ -39,7 +39,21 @@ def check(page):
     expect(page.locator(".home-chapters")).to_be_hidden()
     expect(page.locator(".garden-cover")).to_be_hidden()
     expect(page.locator("#place")).to_contain_text("서울 · 맑음 -3°C")
+    expect(hero).to_have_attribute("data-phase","night")
+    sky_patch = {"x":250,"y":85,"width":1100,"height":160}
     page.locator("#motion").click()
+    before = page.screenshot(clip=sky_patch)
+    page.evaluate("""() => new Promise(resolve => {
+      const control = document.getElementById('motion');
+      control.click();
+      let frames = 0;
+      function check() {
+        if (++frames < 8) requestAnimationFrame(check);
+        else { control.click(); resolve(); }
+      }
+      requestAnimationFrame(check);
+    })""")
+    assert page.screenshot(clip=sky_patch)!=before, "Sleigh and lights should animate"
     for width,height in [(1440,900),(390,844),(320,680),(768,1024),(1024,720)]:
         page.set_viewport_size({"width":width,"height":height})
         page.wait_for_timeout(320)
@@ -78,17 +92,29 @@ def check(page):
     page.goto(base)
     expect(page.locator("#place")).to_contain_text("날씨 연결 안 됨")
     expect(hero.locator("h1")).to_have_text("토리의 별빛 정원")
+    expect(hero).to_have_attribute("data-phase","day")
     expect(hero.locator("canvas")).to_be_visible()
     page.screenshot(path=out/"sky-day.png")
     # A fresh visit without the renderer also checks that no prior module cache is needed.
     fallback = page.context.new_page()
     page.close()
     fallback.on("pageerror",lambda error: errors.append(str(error)))
+    fallback.clock.set_fixed_time("2026-12-18T03:00:00Z")
     fallback.route("https://api.open-meteo.com/**",lambda r:r.abort())
     fallback.route("**/weather-scene.js*",lambda r:r.abort())
     fallback.goto(base,wait_until="domcontentloaded")
     expect(fallback.locator("#season-hero")).to_have_attribute("data-fallback","true")
     expect(fallback.locator(".hero-art>svg").first).to_be_visible()
+    expect(fallback.locator(".sleigh animateMotion").first).to_be_attached()
+    expect(fallback.locator("#season-hero")).to_have_attribute("data-phase","day")
+    fallback.screenshot(path=out/"street-day.png")
+    start = fallback.locator(".hero-art .sleigh").bounding_box()
+    fallback.wait_for_timeout(450)
+    assert fallback.locator(".hero-art .sleigh").bounding_box()["x"] != start["x"]
+    fallback.clock.set_fixed_time("2026-12-18T13:00:00Z")
+    fallback.locator('[data-sky="snow"][type=button]').click()
+    expect(fallback.locator("#season-hero")).to_have_attribute("data-phase","night")
+    fallback.screenshot(path=out/"street-night.png")
     expect(fallback.locator(".hero-secondary")).to_have_attribute("href","#themes")
     fallback.close()
     assert not errors,errors

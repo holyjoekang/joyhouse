@@ -231,7 +231,9 @@ function christmasArt(wide, motion, banner) {
   let bokeh = "";
   for (let i = 0; i < 26; i++) { const c = BULBS[i % BULBS.length]; bokeh += `<circle class="bokeh" cx="${f(rand() * 1600)}" cy="${f(380 + rand() * 480)}" r="${f(8 + rand() * 22)}" fill="${c}" style="animation-delay:${f(rand() * 8)}s"/>`; }
   const snowBanks = `<path d="M0 900 L0 830 Q120 790 260 828 Q330 846 ${vp - 520} 900Z" fill="#f4f7fb"/><path d="M1600 900 L1600 820 Q1480 786 1340 826 Q1270 846 ${vp + 520} 900Z" fill="#f4f7fb"/>`;
-  return sky + skyline + ground + tree + houses + lights + ban + `<g class="bokeh-layer">${bokeh}</g>` + fore + snowBanks + sleigh;
+  const layer = (name,body) => '<g class="depth-'+name+'">'+body+'</g>';
+  return sky + layer("far",skyline) + ground + layer("tree",tree) + layer("town",houses+lights) + ban +
+    `<g class="bokeh-layer">${bokeh}</g>` + layer("near",fore+snowBanks) + sleigh;
 }
 
 /* ---------- snowfall ---------- */
@@ -289,6 +291,18 @@ function renderArt(theme) {
     svg.setAttribute("preserveAspectRatio", wide ? "xMidYMid slice" : "xMidYMax slice");
     svg.setAttribute("focusable", "false");
     svg.innerHTML = body;
+    if (root.hasAttribute("data-front") && theme.art==="christmas") {
+      const flight = svg.querySelector(".sleigh");
+      flight.removeAttribute("transform");
+      const path = document.createElementNS(NS,"animateMotion");
+      const start = wide ? 810 : 720;
+      path.setAttribute("path", "M"+start+" 195 C"+(start+340)+" 70 1500 310 1940 105 M-360 230 Q220 135 "+start+" 195");
+      path.setAttribute("dur","17s");
+      path.setAttribute("repeatCount","indefinite");
+      path.setAttribute("rotate","auto");
+      flight.append(path);
+      if (reduced.matches || hero.classList.contains("still")) svg.pauseAnimations();
+    }
     holder.querySelector("svg")?.remove();
     holder.prepend(svg);
     holder.dataset.wide = String(wide);
@@ -365,7 +379,7 @@ async function start() {
   renderArt({...theme, decorations:[]});
   try {
     const {weather} = await import("./weather.js");
-    weather(hero, data, theme, sleighGroup);
+    weather(hero, data, theme);
   } catch { /* The original illustrated cover remains usable. */ }
 }
 start();

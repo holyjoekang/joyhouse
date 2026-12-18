@@ -20,7 +20,23 @@ export function skyFor(code) {
   return null;
 }
 
-export function weather(hero, data, theme, sleigh) {
+// Solar altitude at the selected city. Uses KST and the calendar even when offline.
+export function sunlight(lat, lon, now = Date.now()) {
+  const local = new Date(now + 9*3600000);
+  const year = local.getUTCFullYear();
+  const day = Math.floor((local.getTime()-Date.UTC(year,0,1))/86400000)+1;
+  const minute = local.getUTCHours()*60 + local.getUTCMinutes();
+  const rad = Math.PI/180;
+  const b = (day-81)*2*Math.PI/365;
+  const equation = 9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b);
+  const hour = (minute + 4*(lon-135) + equation)/60;
+  const tilt = 23.44*rad*Math.sin(b);
+  const elevation = Math.asin(Math.sin(lat*rad)*Math.sin(tilt)+
+    Math.cos(lat*rad)*Math.cos(tilt)*Math.cos((hour-12)*15*rad))/rad;
+  return {phase:elevation < -6 ? "night" : elevation < 6 ? "dusk" : "day",hour,elevation};
+}
+
+export function weather(hero, data, theme) {
   const find = s => hero.querySelector(s);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const holder = find(".hero-art"), dialog = find("#locations"), pause = find("#motion");
@@ -62,9 +78,9 @@ export function weather(hero, data, theme, sleigh) {
     dialog.querySelector("div").append(b);
   }
   function paint() {
-    const hour = new Date(Date.now()+32400000).getUTCHours();
-    const day = report ? report.is_day === 1 : hour >= 7 && hour < 18;
-    const phase = [6,7,17,18].includes(hour) ? "dusk" : day ? "day" : "night";
+    const {hour,phase,elevation} = sunlight(...data.cities[city]);
+    hero.style.setProperty("--sun-y", (14+6*(1-Math.max(0,elevation)/80))+"%");
+    hero.dataset.light = hour < 12 ? "morning" : "evening";
     const sky = preview || skyFor(report?.weather_code) || "clear";
     const label = preview ? icons[sky][0]+" 미리보기" : report ?
       city+" · "+icons[sky][0]+" "+Math.round(report.temperature_2m)+"°C" :
@@ -106,6 +122,7 @@ export function weather(hero, data, theme, sleigh) {
   }
   document.addEventListener("visibilitychange", () => {if (!document.hidden) refresh();});
   window.addEventListener("online",refresh);
+  setInterval(() => { if (!document.hidden) paint(); },60000);
   const initialWeather = refresh();
   function play() {
     pause.innerHTML = icon(paused ? "M7 4v16l13-8Z" : "M8 5v14M16 5v14");
@@ -126,7 +143,6 @@ export function weather(hero, data, theme, sleigh) {
   import("./weather-scene.js").then(async ({mount}) => {
     await ready;
     scene = mount(holder,festive,paused);
-    if (festive) holder.insertAdjacentHTML("beforeend",'<svg class="flight" viewBox="-95 -100 310 165">'+sleigh()+'</svg>');
     paint();
     play();
   }).catch(() => {hero.dataset.fallback = "true";});
