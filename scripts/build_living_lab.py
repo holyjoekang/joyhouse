@@ -5,6 +5,8 @@ import json
 import re
 import site_chrome
 import build_travel_2026
+import build_yearbook
+import build_directory
 from courtyard_home import specials
 from build_lifeon_research import build as build_lifeon_research
 from courtyard_home import home_chapters, hub_head, garden_hero, home_footer, home_header, identity_strip, menu_groups, season_boot, season_hero
@@ -82,7 +84,7 @@ def generate_pages(data,registry):
 <link rel="stylesheet" href="assets/site/fieldnotes.css">{cover_style}{hub_head() if page in HUB_TOUR_PAGES else ""}
 <script type="module" src="assets/site/{entry}.js"></script>{'<script type="module" src="assets/site/season.js"></script><script type="module" src="assets/site/home-tours.js"></script>' if home else ""}{'<script type="module" src="assets/site/hub-tour.js"></script>' if page in HUB_TOUR_PAGES else ""}<script type="module" src="assets/site/living-lab.js"></script>
 </head><body class="living-lab" data-lab-page="{page}">
-{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) + specials(load("content/season.json"),registry) if home else ""}{hub_tour(page)}<div id="lab-app">
+{home_header(registry) if home else ""}<main id="main" class="lab-container" tabindex="-1">{garden}{identity_strip(profile) + specials(load("content/season.json"),registry,load("content/yearbook.json")) if home else ""}{hub_tour(page)}<div id="lab-app">
 <section class="lab-fallback"><p class="lab-eyebrow">JOE KANG’S LIVING AI LAB</p>
 {"" if home else "<h1>"+escape(title.split(" · ")[0])+"</h1>"}
 <p>{escape(description)}</p>{contact_fallback(profile) if page=="contact" else ""}
@@ -197,7 +199,7 @@ def update_discovery(registry):
  guide["intro"]="토리아빠가 30년 일과 삶의 기록을 모아 둔 개인 홈페이지입니다. 소개부터 읽거나 관심 있는 방부터 둘러보세요."
  path={"id":"ai-lab","title":"AI와 만드는 방법을 배우고 싶어요","text":"실험 기록에서 질문과 검증 과정을 읽고, 예제와 요청문으로 직접 만들어 봅니다.","image":"assets/photos/desk-notebook.webp","links":[{"href":"lab.html","label":"AI 실험실"},{"href":"learn.html","label":"따라 하는 실습"},{"href":"updates.html","label":"업데이트 기록"}]}
  guide["paths"]=[path]+[p for p in guide["paths"] if p["id"]!="ai-lab"]
- new=[p for p in registry["pages"] if p["href"] in PAGES and p["href"]!="index.html"]
+ new=[p for p in registry["pages"] if (p["href"] in PAGES or p["href"] == build_yearbook.PAGE) and p["href"]!="index.html"]
  targets={p["href"] for p in new}
  guide["entries"]=[[p["href"],p["title"],"tools" if p["group"] in ("lab","learn","work","search") else "life","공개 안내",p["summary"],p["summary"]] for p in new]+[e for e in guide["entries"] if e[0] not in targets]
  for e in guide["entries"]:
@@ -247,7 +249,7 @@ def build_idea_search_index():
     services = [s for group in portfolio["groups"] for s in group["services"]]
     records.append({
         "title": portfolio["title"], "summary": portfolio["headline"],
-        "keywords": " ".join(["킵시그널 킵엑스퍼트 킵가이드 킵뉴스 킵트렌드 킵홈 중국 물류 수출 AI 강의",
+        "keywords": " ".join(["킵시그널 킵엑스퍼트 킵가이드 킵뉴스 킵트렌드 킵홈 킵머니 킵로샤 중국 물류 수출 AI 강의",
                               *(" ".join(s[:3]) for s in services)]),
         "category": "idea", "href": "ideas.html#keep121",
     })
@@ -265,7 +267,7 @@ def build_keep_section():
         assert anchor in page
         page = page.replace(anchor, '<section id="keep121" class="wrap" data-render="keepPortfolio" aria-labelledby="keep-heading"></section>\n'+anchor, 1)
     title = '아이디어 랩 · Keep121과 창업 아이디어 36 — Joyhouse'
-    desc = 'KeepSignal 해외영업 실습과 Keep121 관련 서비스 아홉 가지의 활용 계획, 창업 노트 36편의 사업 모델과 검증 과제를 살펴봅니다.'
+    desc = 'KeepSignal 해외영업 실습과 Keep121 관련 서비스 열한 가지의 활용 계획, 창업 노트 36편의 사업 모델과 검증 과제를 살펴봅니다.'
     page = re.sub(r'<title>.*?</title>', '<title>'+title+'</title>', page)
     for key, text in [('name="description"',desc), ('property="og:description"',desc), ('property="og:title"',title)]:
         page = re.sub(r'<meta '+key+r' content="[^"]*">','<meta '+key+' content="'+text+'">',page)
@@ -284,6 +286,8 @@ def main():
  update_discovery(registry); update_making()
  build_keep_section()
  build_travel_2026.build(read, write, load, hub_tour, BASE)
+ build_yearbook.build(write, load, BASE)
+ build_directory.build(registry, data)
  build_idea_search_index()
  build_lifeon_research()
  site_chrome.apply()  # one footer and font set on every page

@@ -6,52 +6,58 @@
       "intro": "토리아빠의 삶과 일, 기록으로 이어지는 입구입니다.",
       "pages": [
         {
+          "href": "yearbook.html",
+          "title": "2026 결산 · 2027 새해 특집",
+          "description": "윈난의 새벽과 12월 블로그 다섯 편, Keep121에서 만난 새해 준비 도구와 해외영업 실험 계획. 나만의 새해 편지도 써 보세요.",
+          "art": 0
+        },
+        {
           "href": "about.html",
           "title": "토리아빠 · 소개",
           "description": "배움 채움 나눔, 지금 하는 일, 커리어와 다음 30년",
-          "art": 0
+          "art": 1
         },
         {
           "href": "contact.html",
           "title": "연락·협업 제안",
           "description": "사업 상담, 멘토링, AI 워크숍·강연 제안을 이메일로 받습니다",
-          "art": 1
+          "art": 2
         },
         {
           "href": "lab.html",
           "title": "AI 실험실",
           "description": "ChatGPT Claude 실험 비교 검증 기술 레이더",
-          "art": 2
+          "art": 3
         },
         {
           "href": "work.html",
           "title": "직접 만든 프로젝트",
           "description": "앱 도구 운영 상태 시제품 체험 만드는 법",
-          "art": 3
+          "art": 4
         },
         {
           "href": "learn.html",
           "title": "배움과 실습",
           "description": "AI 교육 요청문 프롬프트 30분 실습 강의",
-          "art": 4
+          "art": 5
         },
         {
           "href": "journal.html",
           "title": "서재와 글",
           "description": "서재의 책, 블로그, 그림, 준비 중인 책",
-          "art": 5
+          "art": 6
         },
         {
           "href": "updates.html",
           "title": "업데이트 기록",
           "description": "업데이트 릴리스 개선 이력",
-          "art": 6
+          "art": 7
         },
         {
           "href": "search.html",
           "title": "통합 검색",
           "description": "페이지 프로젝트 실험 수업 검색",
-          "art": 7
+          "art": 8
         },
         {
           "href": "index.html",

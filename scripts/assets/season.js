@@ -339,7 +339,8 @@ async function start() {
     return;
   }
   const front = root.hasAttribute("data-front");
-  const date = new Date(Date.now()+9*3600000).toISOString().slice(5,10);
+  const today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const date = today.slice(5);
   const current = data.themes.find(t => t.dates ? t.dates.includes(date) : t.months?.includes(+date.slice(0,2)));
   const choice = front ? current : data.themes.find(t => t.id === root.dataset.season);
   const theme = {...data.default, ...choice};
@@ -349,7 +350,22 @@ async function start() {
     root.dataset.cover = theme.id;
     theme.lede = theme.homeLede || theme.lede;
     theme.cta = "3D 정원 산책";
-    theme.secondary = {href:"#themes", label:"특집 테마"};
+    theme.secondary = {href:"#themes", label:"특집 모음"};
+    const issue = data.yearbook;
+    if (issue && today >= issue.start && today <= issue.end) {
+      theme.eyebrow = "";
+      const entry = document.createElement("a");
+      entry.className = "hero-issue";
+      entry.href = issue.href;
+      entry.textContent = issue.label + " →";
+      hero.querySelector(".hero-eyebrow").replaceChildren(entry);
+      if (today >= issue.newYearCover) {
+        theme.title = issue.title;
+        theme.lede = issue.lede;
+        theme.art = data.default.art;
+        root.dataset.cover = data.default.id;
+      }
+    }
     const go = hero.querySelector(".hero-cta");
     go.href = "index.html?season=none#garden-frame";
     go.querySelector("b").textContent = "→";
