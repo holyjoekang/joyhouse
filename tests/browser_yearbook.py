@@ -48,8 +48,11 @@ def check(browser, base):
         if w <= 1080:
             page.keyboard.press("Escape")
             expect(toggle).to_be_focused()
-    page.locator(".yb-index a").last.click()
-    expect(page.locator("#note")).to_be_in_viewport()
+    for anchor in ("memory", "posts", "keep", "plan", "note"):
+        page.locator(f'.yb-index a[href="#{anchor}"]').click()
+        expect(page.locator(f"#{anchor} h2")).to_be_in_viewport()
+        top = page.locator("#"+anchor).bounding_box()["y"]
+        assert 64 <= top <= 100, (anchor, top)
     for i, text in enumerate(("설산의 아침","함께 걷기")):
         page.locator("textarea").nth(i).fill(text)
     with page.expect_download() as dl:
