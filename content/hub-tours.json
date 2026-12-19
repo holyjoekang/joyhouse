@@ -168,6 +168,12 @@
       "accent": "#ffc06e",
       "stations": [
         {
+          "href": "yearbook.html",
+          "label": "연말연시 특집",
+          "color": "#397467",
+          "say": "사진 한 장과 글 다섯 편으로 2026년을 돌아보고 새해의 나에게 편지를 써요."
+        },
+        {
           "href": "library.html",
           "label": "나의 서재",
           "color": "#a17549",

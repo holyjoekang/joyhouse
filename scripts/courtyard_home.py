@@ -127,10 +127,11 @@ def season_hero(season):
 </section>'''
 
 
-def specials(season, registry):
+def specials(season, registry, issue):
     """Archive links are plain HTML so even a slow connection can enter a tour."""
     names = dict(registry["navigation"]) | {"learn.html": "배움"}
-    cards = []
+    from build_yearbook import teaser
+    cards = [teaser(issue)]
     for theme in season["themes"]:
         key = theme["id"]
         if not key.isascii() or not key.replace("-", "").isalnum() or key == "none":
@@ -144,7 +145,7 @@ def specials(season, registry):
 <div><h3>{escape(theme["title"])}</h3><p>{escape(theme["lede"])}</p>
 <a class="special-start" href="{url}">{escape(theme["name"])} 특집 처음부터 보기 →</a>
 <nav aria-label="{escape(theme["name"])} 장면"><a href="{url}#garden-frame">3D 정원</a>{links}</nav></div></article>''')
-    return '<section id="themes" tabindex="-1"><h2>특집 테마</h2>' + "".join(cards) + '</section>'
+    return '<section id="themes" tabindex="-1"><h2>특집 모아보기</h2>' + "".join(cards) + '</section>'
 
 
 CHAPTERS = ["about", "journal", "travel", "work", "faith", "lab", "learn"]  # menu order

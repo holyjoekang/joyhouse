@@ -16,6 +16,7 @@ export function wireNavigation(here, parent) {
     if (nav.classList.contains("open")) closeMenu();
     else {
       nav.classList.add("open");
+      nav.scrollTop = 0;
       toggle.setAttribute("aria-expanded", "true");
     }
   });
@@ -45,7 +46,7 @@ export function wireNavigation(here, parent) {
   }
   for (const link of nav.querySelectorAll("a")) {
     const target = new URL(link.href);
-    if (target.pathname.endsWith("/" + here) && target.search === location.search && !target.hash)
+    if (target.origin === location.origin && target.pathname.endsWith("/" + here) && target.search === location.search && !target.hash)
       link.setAttribute("aria-current", "page");
   }
   nav.addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });

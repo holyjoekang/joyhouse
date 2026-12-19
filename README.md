@@ -1,4 +1,12 @@
 # Joyhouse — Toripapa-house
+
+## 2026-12-19 · [한 해를 접고, 첫 장을 펴며](https://holyjoekang.github.io/joyhouse/yearbook.html)
+
+- 2026년 윈난 여행 사진, 12월 11일과 13일의 네이버 글 5편, Keep121 공개 서비스 6곳과 2027년 회신 실험 계획을 엮었다. 원고와 원문 번호는 [특집 데이터](content/yearbook.json)에 보관해 최신 RSS가 바뀌어도 유지한다. ChatGPT가 자료 대조와 편집, 구현, 검증을 도왔다.
+- [표지 기간](content/season.json)은 한국 시간 기준이다. 12월 19일부터 바로가기를 표시하고 26일부터 2027년 1월 말까지 새해 표지를 쓴다. 홈 특집 모음과 서재와 글에서는 기간과 관계없이 접근한다. 편지는 브라우저에서만 작성하고 TXT로 내려받는다.
+- 여섯 주 메뉴와 각 공간의 목록은 [메뉴 원본](content/site-registry.json)에서 함께 생성한다. 작업실 서비스는 [포트폴리오](content/keep-portfolio.json)에서 관리한다.
+- [기본 검사](docs/living-ai-lab-principles.md)와 함께 `python tests/browser_yearbook.py`로 메뉴, 날짜 전환, 검색, 편지 내려받기를 검사한다.
+
 ## 2026-12-19 · 여행 특집 [여섯 번의 여행](https://holyjoekang.github.io/joyhouse/travel-2026.html)
 
 - 여행·중국 첫 화면과 토리의 첫 정거장, 메뉴, 통합 검색, 사이트맵에 연결한다. 여섯 여정의 일수는 출발일과 도착일을 포함한다.

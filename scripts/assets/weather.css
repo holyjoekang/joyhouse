@@ -153,3 +153,17 @@ html[data-front] [data-sky=storm]{--sky:#120f2d;--air:#382a66;--haze:#8566ac;--g
   [data-front] .hero-eyebrow{margin-bottom:6px}
   .sky-bar:not([hidden]){bottom:max(10px,env(safe-area-inset-bottom));gap:2px}
 }
+
+/* The date-limited cover links to a permanent feature. */
+[data-front] .hero-issue{display:inline-flex;align-items:center;min-height:44px;pointer-events:auto;color:inherit;letter-spacing:.035em;text-underline-offset:6px}
+[data-front] .hero-eyebrow:has(.hero-issue){margin-bottom:8px}
+#themes{scroll-margin-top:88px}
+#themes .issue-preview{background:#163e39}
+#themes .issue-preview small,#themes .issue-open{color:#ffdc95;font-weight:700}
+#themes .issue-preview h3{margin-top:10px}
+.issue-preview img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+#themes nav a{line-height:44px}
+@media(max-width:760px),(max-aspect-ratio:10/11){
+  [data-front] .hero-eyebrow:has(.hero-issue){margin:-12px 0 0;font-size:14px}
+  #themes .issue-preview .special-art{min-height:0;aspect-ratio:16/9}
+}

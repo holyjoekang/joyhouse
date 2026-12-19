@@ -15,7 +15,7 @@ export function searchEntries(entries, query, category = "all") {
 }
 export function buildSearchIndex(data, registry) {
   const entries = [
-    ...registry.pages.map(p => ({...p, category:"page", keywords:p.group})),
+    ...registry.pages.map(p => ({...p, category:"page", keywords:[p.group,p.keywords].join(" ")})),
     ...data.projects.map(p => ({title:p.title,summary:p.summary,href:p.href,category:"project",keywords:[p.tag,p.status,p.runtime,...p.tools].join(" ")})),
     ...data.experiments.map(e => ({title:e.title,summary:e.summary,href:"experiment.html?id="+encodeURIComponent(e.id),category:"experiment",keywords:[e.topic,e.status,...e.tools].join(" ")})),
     ...data.lessons.map(l => ({title:l.title,summary:l.summary,href:"lesson.html?id="+encodeURIComponent(l.id),category:"lesson",keywords:l.level+" 교육 실습"}))

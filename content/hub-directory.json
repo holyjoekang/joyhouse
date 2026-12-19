@@ -1,5 +1,5 @@
 {
-  "note": "scripts/hub_pages_season.py가 site-registry.json과 living-lab.json에서 생성합니다. 직접 고치지 마세요.",
+  "note": "scripts/build_directory.py가 site-registry.json과 living-lab.json에서 생성합니다. 직접 고치지 마세요.",
   "hubs": {
     "about": {
       "eyebrow": "ABOUT",
@@ -9,6 +9,16 @@
         {
           "title": "",
           "items": [
+            {
+              "href": "guide.html",
+              "title": "처음 오신 분께",
+              "summary": "서비스 시안 운영 안내"
+            },
+            {
+              "href": "index.html#themes",
+              "title": "특집 모아보기",
+              "summary": "연말연시 특집과 크리스마스 마을, 여행 사진을 다시 만납니다."
+            },
             {
               "href": "vision.html",
               "title": "다음 30년 비전",
@@ -23,11 +33,6 @@
               "href": "contact.html",
               "title": "연락·협업",
               "summary": "사업 상담, 멘토링, AI 워크숍·강연 제안을 이메일로 받습니다"
-            },
-            {
-              "href": "guide.html",
-              "title": "처음 오신 분께",
-              "summary": "서비스 시안 운영 안내"
             },
             {
               "href": "sitemap.html",
@@ -67,14 +72,19 @@
           "title": "",
           "items": [
             {
-              "href": "library.html",
-              "title": "나의 서재",
-              "summary": "읽고 생각하며 쌓아 온 배움의 기록."
+              "href": "yearbook.html",
+              "title": "2026 결산 · 2027 새해 특집",
+              "summary": "윈난의 새벽과 12월 블로그 다섯 편, Keep121에서 만난 새해 준비 도구와 해외영업 실험 계획. 나만의 새해 편지도 써 보세요."
             },
             {
               "href": "blog.html",
               "title": "블로그",
               "summary": "오십 이후의 일, 배움과 생각을 씁니다."
+            },
+            {
+              "href": "library.html",
+              "title": "나의 서재",
+              "summary": "읽고 생각하며 쌓아 온 배움의 기록."
             },
             {
               "href": "gallery.html",
@@ -92,6 +102,16 @@
               "summary": "집 책장에 꽂힌 책과 블로그에 쓴 독후감을 한데 모았습니다. 2D 책장을 펼치거나 3D 서고를 걸으며 책을 골라 보세요."
             }
           ]
+        },
+        {
+          "title": "더 둘러보기",
+          "items": [
+            {
+              "href": "global-sales-intro.html",
+              "title": "AI 플러스 해외영업 · 집필 배경과 목차",
+              "summary": "책 집필 배경 목적 독자 목차 실습 안내"
+            }
+          ]
         }
       ]
     },
@@ -105,7 +125,7 @@
           "items": [
             {
               "href": "travel-2026.html",
-              "title": "2026 여행 특집 · 여섯 번의 여행",
+              "title": "2026 특집 · 여섯 번의 여행",
               "summary": "중국 윈난과 충칭, 다롄(대련), 웨이하이, 말레이시아 쿠알라룸푸르와 페낭, 다시 충칭과 청두까지. 34일의 여행을 사진 28장과 3D 지구본으로 돌아봅니다."
             },
             {
@@ -146,6 +166,11 @@
               "summary": "Keep50+ Keep121 이음브릿지"
             },
             {
+              "href": "ideas.html#keep121",
+              "title": "Keep121 서비스와 실험",
+              "summary": "서비스별 쓰임을 살펴보고 해외영업 회신 실험 계획을 읽습니다."
+            },
+            {
               "href": "ideas.html",
               "title": "사업 아이디어",
               "summary": "사업모델 창업 아이디어 캔버스"
@@ -182,7 +207,7 @@
             },
             {
               "href": "https://keep121.co.kr/",
-              "title": "Keep121",
+              "title": "Keep121 공식 사이트",
               "summary": "단체 이동과 생활 안전을 위한 서비스의 문제와 해결 방향을 소개합니다."
             },
             {
@@ -233,6 +258,11 @@
           "title": "",
           "items": [
             {
+              "href": "faith-series.html",
+              "title": "말씀 연재 전체",
+              "summary": "Joyhouse 신앙 방 — 쉽게 읽는 성경 · 성경 이야기 연재 전체 목록."
+            },
+            {
               "href": "family.html",
               "title": "가족의 방",
               "summary": "고향과 가족, 다음 세대에 남기는 이야기."
@@ -241,16 +271,6 @@
               "href": "legacy.html",
               "title": "자녀에게 쓰는 편지",
               "summary": "시간을 건너 전하고 싶은 마음."
-            }
-          ]
-        },
-        {
-          "title": "더 둘러보기",
-          "items": [
-            {
-              "href": "faith-series.html",
-              "title": "말씀 연재 전체",
-              "summary": "Joyhouse 신앙 방 — 쉽게 읽는 성경 · 성경 이야기 연재 전체 목록."
             }
           ]
         }
@@ -268,6 +288,11 @@
               "href": "learn.html",
               "title": "배움과 실습",
               "summary": "AI 교육 요청문 프롬프트 30분 실습 강의"
+            },
+            {
+              "href": "experiment.html?id=export-reply",
+              "title": "해외영업 회신 실험",
+              "summary": "KeepSignal 실습 후, 수출팀이 실제 업무에서 준비 시간과 누락을 줄이는지 확인합니다."
             },
             {
               "href": "experiment.html?id=weekly-ranking",

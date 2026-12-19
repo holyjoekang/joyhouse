@@ -177,7 +177,7 @@ try:
    page.set_viewport_size({"width":width,"height":900})
    go("search.html?q=KeepSignal&type=idea")
    page.locator('#search-results a[href="ideas.html#keep121"]').click()
-   expect(page.locator("#keep121 a.keep-service")).to_have_count(9)
+   expect(page.locator("#keep121 a.keep-service")).to_have_count(11)
    expect(page.locator(".idea-card")).to_have_count(36)
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
    page.locator("#keep121").screenshot(path=str(OUT/f"keep-portfolio-{width}.png"))

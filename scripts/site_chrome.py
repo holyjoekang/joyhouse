@@ -46,8 +46,8 @@ COLUMNS = [
     ("토리아빠의 집", [("about.html", "소개"), ("journal.html", "서재와 글"), ("travel.html", "여행·중국"),
                     ("work.html", "작업실"), ("faith.html", "신앙·가족"), ("lab.html", "AI 실험실")]),
     ("삶과 경험", [("contact.html", "연락·협업 제안"), ("vision.html", "다음 30년 비전"), ("gallery.html#career", "커리어 일곱 장면"),
-               ("family.html", "자녀에게 쓰는 편지"), ("about.html#english", "English introduction")]),
-    ("다른 길로", [("search.html", "통합 검색"), ("sitemap.html", "수채화 사이트맵"), ("3d.html", "3D 투어"),
+               ("legacy.html", "자녀에게 쓰는 편지"), ("about.html#english", "English introduction")]),
+    ("다른 길로", [("index.html#themes", "특집 모아보기"), ("search.html", "통합 검색"), ("sitemap.html", "수채화 사이트맵"), ("3d.html", "3D 투어"),
                ("https://blog.naver.com/joekang", "네이버 블로그"), ("https://github.com/holyjoekang/joyhouse", "공개 소스")]),
 ]
 FONTS = "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap"

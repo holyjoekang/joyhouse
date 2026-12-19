@@ -42,6 +42,7 @@ jobs:
       - name: Test real browser journeys
         run: |
           python tests/browser_living_lab.py
+          python tests/browser_yearbook.py
           python tests/browser_courtyard.py
           python tests/browser_global_sales_book.py
       - uses: actions/upload-artifact@v4
